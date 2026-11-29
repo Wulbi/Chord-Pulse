@@ -14,6 +14,13 @@ public struct ArrangementState
     public int FeverVariant;
     /// <summary>Chord progression of the step's phrase (progressions.py, <see cref="ProgressionSelector"/>).</summary>
     public int Progression;
+    /// <summary>
+    /// The step lies in the last bar of a phrase whose next phrase moves the bed to another rotating style (not into or
+    /// out of a breath phrase; outside fever): the transition effect plays then (<see cref="PatternClip.Transition"/>).
+    /// </summary>
+    public bool Transition;
+    /// <summary>Sound of the synthpop bass (pattern_bed.py BASS_VOICES; 0 = the original 101 bass, also in fever).</summary>
+    public int BassVoice;
 }
 
 /// <summary>The state that should sound at a step, without lookahead. Implemented by SoundManager.</summary>
@@ -40,6 +47,10 @@ public static class PatternMatch
         if (s.FeverVariant < 0 || s.FeverVariant > 7 || (c.FeverVariantMask & (1 << s.FeverVariant)) == 0)
             return false;
         if (s.Progression < 0 || s.Progression > 15 || (c.ProgressionMask & (1 << s.Progression)) == 0)
+            return false;
+        if (c.Transition && !s.Transition)
+            return false;
+        if (s.BassVoice < 0 || s.BassVoice > 7 || (c.BassVoiceMask & (1 << s.BassVoice)) == 0)
             return false;
         return c.SectionPhrase == 0 || c.SectionPhrase == s.SectionPhrase;
     }

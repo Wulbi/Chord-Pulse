@@ -31,8 +31,17 @@ LATIN_PERC_BUS = "Music Bed/Layers/Latin Perc"
 DRUMS = Inst("Drums", samples.PERC, LAYERS_BUS, 0, 0, max_pitch=0)
 LATIN_DRUMS = Inst("Drums", samples.PERC, LATIN_PERC_BUS, 0, 0, max_pitch=0)
 
-SYNTHPOP, LATIN, FUNK, DREAMY = 0, 1, 2, 3
-assert STYLE_COUNT == 4
+SYNTHPOP, LATIN, FUNK, DREAMY, ROCK, LOFI = 0, 1, 2, 3, 4, 5
+assert STYLE_COUNT == 6
+# Rock / lo-fi (2026-11-29): acoustic kits (samples.ROCK_KIT / LOFI_KIT, General MIDI numbers, pitch 0). Lo-fi replaced a
+# swung jazz style the same day: its triplet ride and walking bass stood out against the straight electronic grid.
+# Acoustic hits ring for seconds (a crash 17 s): each hit stops after KIT_LENGTH beats with a 250 ms release, so the
+# kits do not pile up voices (and Max Instances stays far below FMOD's limit).
+ROCK_DRUMS = Inst("RockKit", samples.ROCK_KIT, LAYERS_BUS, 0, 250, max_pitch=0)
+LOFI_DRUMS = Inst("LofiKit", samples.LOFI_KIT, LAYERS_BUS, 0, 250, max_pitch=0)
+CYMBALS = {46, 49, 51, 52, 53}
+KIT_RMS = {id(samples.ROCK_KIT): {s[1]: s[2] for s in samples.ROCK_KIT},
+           id(samples.LOFI_KIT): {s[1]: s[2] for s in samples.LOFI_KIT}}
 CORE_BACKBEAT_STYLES = tuple(s for s in range(STYLE_COUNT) if STYLE_USES_CORE_BACKBEAT[s])
 NOT_IN_BUILD = ("None", "Impact", "Fever", "Outro")
 
@@ -46,6 +55,7 @@ LAYERS = [
     Layer("Clap layer", "Clap layer"), Layer("Snare variations", "Snare variations"), Layer("Combo hats", "Combo hats"),
     Layer("Latin perc", "Latin perc"), Layer("Latin shaker", "Latin shaker"), Layer("Funk drums", "Funk drums"),
     Layer("Dreamy perc", "Dreamy perc"),
+    Layer("Rock drums", "Rock drums"), Layer("Lofi drums", "Lofi drums"),
 ]
 TRACK_OF = {l.name: l.legacy_track for l in LAYERS}
 
@@ -171,8 +181,56 @@ def dreamy_claves(bar):
 
 
 I1, I2, I3 = 0.5, 1.5, 2.5   # old Intensity conditions [0.5, 3] / [1.5, 3] / [2.5, 3]
+
+# ===== rock / jazz kits (2026-11-29) ===================================================================================
+KIT_TARGET = {"rock": -35.5, "lofi": -37.0}   # rock bed at the other styles' level (offline renders)
+
+
+def kit(table, style, rows):
+    """rows: (beat in bar, GM number, accent dB) -> (beat, number, note dB) at the style's loudness target."""
+    r = KIT_RMS[id(table)]
+    return [(b, n, KIT_TARGET[style] - r[n] + a) for b, n, a in rows]
+
+
+def kit_bars(layer, pattern, inst):
+    """bars() for the acoustic kits: cymbals 3 beats, drums 1 beat (then the release)."""
+    return [N(bar * 4 + x, m, 3.0 if m in CYMBALS else 1.0, v, inst)
+            for bar in range(BARS) for x, m, v in pattern(bar)]
+
+
+def rock_beat(bar):
+    """Kick 1 and 3 (+ a push on the and of 3), snare 2 and 4, 8th hats; a crash opens the phrase, a tom fill ends it."""
+    rows = [(0.0, 36, 0.0), (2.0, 36, -1.0), (2.5, 36, -4.0), (1.0, 38, 0.0), (3.0, 38, 0.0)]
+    rows += [(i * 0.5, 42, -3.0 if i % 2 else 0.0) for i in range(8) if not (bar == 3 and i >= 6)]
+    if bar == 0:
+        rows.append((0.0, 49, -2.0))
+    if bar == 3:
+        rows += [(3.0, 47, -2.0), (3.25, 43, -3.0), (3.5, 41, -2.0)]
+    return kit(samples.ROCK_KIT, "rock", rows)
+
+
+def rock_open_hat(bar):
+    return kit(samples.ROCK_KIT, "rock", [(1.5, 46, -4.0), (3.5, 46, -4.0)] if bar != 3 else [(1.5, 46, -4.0)])
+
+
+def lofi_beat(bar):
+    """Lazy straight boom-bap: kick on 1 and the and of 3 (a late kick in bar 2 / 4), snare 2 and 4, soft 8th hats."""
+    rows = [(0.0, 36, 0.0), (2.5, 36, -2.0), (1.0, 38, 0.0), (3.0, 38, 0.0)]
+    if bar % 2 == 1:
+        rows.append((1.75, 36, -4.0))
+    rows += [(i * 0.5, 42, (0.0, -6.0, -3.0, -7.0)[i % 4]) for i in range(8) if not (bar == 3 and i == 7)]
+    return kit(samples.LOFI_KIT, "lofi", rows)
+
+
+def lofi_extras(bar):
+    """Cross-stick ghost before beat 4, an open hat at the end of every second bar."""
+    rows = [(2.75, 37, -6.0)]
+    if bar % 2 == 1 and bar != 3:
+        rows.append((3.5, 46, -6.0))
+    return kit(samples.LOFI_KIT, "lofi", rows)
 CLIPS = [
-    Clip("CoreKick", "Core kick", bars("Core kick", core_kick), fever=NOT_IN_BUILD),
+    Clip("CoreKick", "Core kick", bars("Core kick", core_kick), fever=NOT_IN_BUILD,
+         styles=tuple(s for s in range(STYLE_COUNT) if s != LOFI)),
     Clip("CoreSnare", "Core snare", bars("Core snare", core_snare), styles=CORE_BACKBEAT_STYLES),
     Clip("CoreHat", "Core hat", bars("Core hat", core_hat), styles=CORE_BACKBEAT_STYLES),
     Clip("OpenHat", "Open hat", bars("Open hat", open_hat), styles=(SYNTHPOP,), intensity=I2),
@@ -194,4 +252,8 @@ CLIPS = [
     Clip("FunkOpenHat", "Funk drums", bars("Funk drums", funk_open_hat), styles=(FUNK,), intensity=I2),
     Clip("DreamyClaves", "Dreamy perc", bars("Dreamy perc", dreamy_claves), styles=(DREAMY,)),
     Clip("DreamyShaker", "Dreamy perc", bars("Dreamy perc", eighth_shaker(T["d_shaker"], -3.0)), styles=(DREAMY,)),
+    Clip("RockBeat", "Rock drums", kit_bars("Rock drums", rock_beat, ROCK_DRUMS), styles=(ROCK,)),
+    Clip("RockOpenHat", "Rock drums", kit_bars("Rock drums", rock_open_hat, ROCK_DRUMS), styles=(ROCK,), intensity=I2),
+    Clip("LofiBeat", "Lofi drums", kit_bars("Lofi drums", lofi_beat, LOFI_DRUMS), styles=(LOFI,)),
+    Clip("LofiExtras", "Lofi drums", kit_bars("Lofi drums", lofi_extras, LOFI_DRUMS), styles=(LOFI,)),
 ]

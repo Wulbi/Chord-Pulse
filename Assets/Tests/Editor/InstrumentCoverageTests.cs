@@ -104,7 +104,8 @@ public class InstrumentCoverageTests
     /// clarinet and flute draw as the whistle (sax, horn and trombone as the trumpet).</summary>
     public static FeatureSelector.Instrument FeatureFlag(PatternNote n)
     {
-        if (n.Bus == OutputBus.Winds && (n.Instrument == Instrument.Clarinet || n.Instrument == Instrument.Flute))
+        if (n.Bus == OutputBus.Winds && (n.Instrument == Instrument.Clarinet || n.Instrument == Instrument.Flute ||
+                                         n.Instrument == Instrument.BreathFlute || n.Instrument == Instrument.SynthFlute))
             return FeatureSelector.Instrument.Whistle;
         return FeatureFlag(n.Bus);
     }
@@ -118,9 +119,11 @@ public class InstrumentCoverageTests
     public void FeatureLoopNotes_MatchPatternData()
     {
         // 12 phrase loops, 6 fever guests (ids 13-18), 13 phrase loops with the new instruments (19-31), 2 fever (32-33)
-        Assert.AreEqual(33, FeatureLoopNotes.Loops.Length);
+        // ... wave 1 / 2 loops 34-50 (2026-11-29; fever 34, 45, 46)
+        Assert.AreEqual(50, FeatureLoopNotes.Loops.Length);
         for (int id = 1; id <= FeatureLoopNotes.Loops.Length; id++)
-            Assert.AreEqual((id >= 13 && id <= 18) || id >= 32, FeatureLoopNotes.Loops[id - 1].Fever, $"loop {id} fever flag");
+            Assert.AreEqual((id >= 13 && id <= 18) || id == 32 || id == 33 || id == 34 || id == 45 || id == 46,
+                FeatureLoopNotes.Loops[id - 1].Fever, $"loop {id} fever flag");
         for (int id = 1; id <= FeatureLoopNotes.Loops.Length; id++)
         {
             var onsets = new SortedDictionary<(float beat, int flag), (int midi, int voices)>();

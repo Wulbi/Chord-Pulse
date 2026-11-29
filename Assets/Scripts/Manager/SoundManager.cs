@@ -72,6 +72,7 @@ public sealed class SoundManager : SingletonBehaviour<SoundManager>, IKillBedSta
     // Variant and guest loop of the queued / playing fever (chosen when fever is queued).
     FeverSelector _fever = new FeverSelector(0);
     ProgressionSelector _progressions = new ProgressionSelector(0);
+    BassVoiceSelector _bassVoices = new BassVoiceSelector(0);
     float _tension;
     bool _danger;
     Coroutine _fadeRoutine;
@@ -98,8 +99,25 @@ public sealed class SoundManager : SingletonBehaviour<SoundManager>, IKillBedSta
     bool _hurtPending;
     // Bed style per phrase (0 synthpop, 1 latin, 2 funk, 3 dreamy),
     // chosen one phrase ahead and held for a few phrases so the arrangement does not flip-flop.
-    public const int StyleSynthpop = 0, StyleLatin = 1, StyleFunk = 2, StyleDreamy = 3;
-    const int RotatingStyles = 3;   // synthpop, latin, funk; dreamy is only for breath phrases
+    public const int StyleSynthpop = 0, StyleLatin = 1, StyleFunk = 2, StyleDreamy = 3, StyleRock = 4, StyleLofi = 5;
+    // Styles the bed rotates through (rock since 2026-11-29); dreamy and lo-fi are the two breath styles. A change goes
+    // only to a neighbour, so the mood moves step by step: synthpop - funk - rock, synthpop - latin - funk. Rock is
+    // likelier when the round is hot.
+    static readonly int[][] StyleNeighbours =
+    {
+        new[] { StyleFunk, StyleLatin },                // from synthpop
+        new[] { StyleSynthpop, StyleFunk },             // from latin
+        new[] { StyleSynthpop, StyleRock, StyleLatin }, // from funk
+        new[] { StyleSynthpop },                        // from dreamy (not used: breath resumes the style before)
+        new[] { StyleFunk, StyleSynthpop },             // from rock
+        new[] { StyleSynthpop },                        // from lo-fi (not used, as dreamy)
+    };
+
+    /// <summary>Dreamy and lo-fi are breath styles: a breath phrase plays one of them, then the style before resumes.</summary>
+    public static bool IsBreathStyle(int style) => style == StyleDreamy || style == StyleLofi;
+
+    // The rotating style being played (during a breath, the one it resumes).
+    int RotatingStyle => IsBreathStyle(_styleCurrent) ? _styleBeforeBreath : _styleCurrent;
     const int LatinGrooveLoopId = 7;
     System.Random _styleRandom = new System.Random();
     int _styleCurrent;
@@ -108,6 +126,7 @@ public sealed class SoundManager : SingletonBehaviour<SoundManager>, IKillBedSta
     int _phrasesInStyle;
     int _styleDwell;
     int _styleBeforeBreath;
+    int _lastBreathStyle = -1;
     int _phraseCount;
     int _lastPhrase = -1;
     int _phraseStartStep;
@@ -231,7 +250,7 @@ public sealed class SoundManager : SingletonBehaviour<SoundManager>, IKillBedSta
     /// <summary>The core was hit: the accompaniment loses its lows and dips for about 0.6 s.</summary>
     public void Hurt() => _hurtPending = true;
     /// <summary>Bed style FMOD is playing: <see cref="StyleSynthpop"/>, <see cref="StyleLatin"/>,
-    /// <see cref="StyleFunk"/> or <see cref="StyleDreamy"/> (breath phrases).</summary>
+    /// <see cref="StyleFunk"/>, <see cref="StyleRock"/>, or a breath style: <see cref="StyleDreamy"/> / <see cref="StyleLofi"/>.</summary>
     public int CurrentStyle => Running ? Math.Max(0, _appliedStyle) : StyleSynthpop;
     /// <summary>Bed style already chosen for the phrase starting at <see cref="NextPhraseStep"/>.</summary>
     public int UpcomingStyle => _styleNext;
@@ -244,7 +263,7 @@ public sealed class SoundManager : SingletonBehaviour<SoundManager>, IKillBedSta
     // --- Values for visuals: these follow what is being heard. ---
 
     /// <summary>Bed style of the phrase being heard (changes on the heard phrase downbeat, not ahead of it).</summary>
-    public int HeardStyle => !Running || FeverBuilding || FeverActive ? StyleSynthpop : _styleCurrent;
+    public int HeardStyle => !Running ? StyleSynthpop : _styleCurrent;
     /// <summary>Pattern variation of the phrase being heard (0 in build-up and fever, like the music).</summary>
     public int HeardVariation => !Running || FeverBuilding || FeverActive ? 0 : _variationCurrent;
     /// <summary>Pattern variation already chosen for the phrase starting at <see cref="NextPhraseStep"/>.</summary>
@@ -324,6 +343,7 @@ public sealed class SoundManager : SingletonBehaviour<SoundManager>, IKillBedSta
         _features = new FeatureSelector(sectionSeed);
         _fever = new FeverSelector(sectionSeed);
         _progressions = new ProgressionSelector(sectionSeed);
+        _bassVoices = new BassVoiceSelector(sectionSeed);
         _variationRandom = sectionSeed == 0 ? new System.Random() : new System.Random(unchecked(sectionSeed * 31 + 5));
         _variationCurrent = _variationNext = 0;
         _comboCount = 0;
@@ -335,6 +355,7 @@ public sealed class SoundManager : SingletonBehaviour<SoundManager>, IKillBedSta
         _phrasesInStyle = _phraseCount = 0;
         _styleDwell = 4;
         _styleBeforeBreath = StyleSynthpop;
+        _lastBreathStyle = -1;
         _hurtPending = false;
         _appliedVariation = -1;
         _tension = 0f;
@@ -347,6 +368,7 @@ public sealed class SoundManager : SingletonBehaviour<SoundManager>, IKillBedSta
         _sectionPhraseNext = ArrangementTimeline.NextSectionPhrase(_sections.Current.Section, 1, _sections.Next.Section);
         _arrangementValid = false;
         _killPlanner.Clear();
+        _lastMissBeat = double.NegativeInfinity;
         _startRoutine = StartCoroutine(LoadAndStartMusic());
     }
 
@@ -620,7 +642,12 @@ public sealed class SoundManager : SingletonBehaviour<SoundManager>, IKillBedSta
         if (feverStart - FeverBuildSteps < earliest || loopInBuildBar)
             feverStart += StepsPerPhrase;
         _feverStart = feverStart;
-        _fever.Choose();
+        // Fever keeps the style it starts from (2026-11-29): the fever phrase plays that bed at full intensity, and its
+        // bed variant and guest come from the same family. A breath (dreamy) phrase hands over to the style before it.
+        int feverStyle = RotatingStyle;
+        if (feverStart == NextPhraseStep)
+            _styleNext = feverStyle;
+        _fever.Choose(feverStyle);
 
         // Kill beats already queued from the build-up bar on were voiced for the old bed; re-voice them as fever's sound.
         {
@@ -669,6 +696,44 @@ public sealed class SoundManager : SingletonBehaviour<SoundManager>, IKillBedSta
         int target = _killPlanner.Queue(now, colorIndex, chordStep, this, _killNotes);
         ScheduleKillNotes();
         return target;
+    }
+
+    // Miss "ti-rik" (MissVoicer): started at once, not on the beat; misses closer together than this play once.
+    const double MissMergeSeconds = 0.08;
+    const double MissLeadSeconds = 0.02;
+    readonly List<MissNote> _missNotes = new List<MissNote>();
+    readonly object _missOwner = new object();
+    double _lastMissBeat = double.NegativeInfinity;
+
+    /// <summary>
+    /// A pulse missed (it killed nothing, the combo broke): plays a quick wrong note on the kill instrument of the
+    /// enemy colour that blocked it (-1: the pulse hit nothing) in the bed style, on the chord playing now. Returns false
+    /// if nothing was played (music not running, or another miss just played).
+    /// </summary>
+    public bool PlayMiss(int colorIndex, int lostCombo)
+    {
+        if (!Running || !_clock.BeatAt(FmodClock.MasterDsp(), out double now))
+            return false;
+        double beatsPerSecond = (_transport.Running ? _transport.Bpm : 108.0) / 60.0;
+        if (now - _lastMissBeat < MissMergeSeconds * beatsPerSecond)
+            return false;
+        _lastMissBeat = now;
+
+        var bed = (IKillBedState)this;
+        int beat = (int)Math.Floor(now);
+        int style = bed.StyleAt(beat);
+        _missNotes.Clear();
+        MissVoicer.Voice(style, colorIndex, bed.ChordAt(beat), lostCombo, _missNotes);
+        double lengthBeats = KillChordTable.MissLengthSeconds * beatsPerSecond;
+        bool any = false;
+        foreach (var n in _missNotes)
+        {
+            double onset = InstrumentTable.OnsetSeconds(n.Instrument, n.Midi);
+            double at = now + (MissLeadSeconds + onset + n.DelaySeconds) * beatsPerSecond;
+            any |= Shots.Schedule(new OneShotNote(n.Instrument, OutputBus.Sfx, n.Midi, at, lengthBeats, 0.0, n.GainDb, onset),
+                _missOwner, 1.0);
+        }
+        return any;
     }
 
     /// <summary>The one-shot scheduler shared by the kill chords and the pattern layers.</summary>
@@ -734,6 +799,8 @@ public sealed class SoundManager : SingletonBehaviour<SoundManager>, IKillBedSta
             FeverGuest = _feverStart >= 0 && _fever.Guest != null ? _fever.Guest.Id : 0,
             ProgressionCurrent = _progressions.Current,
             ProgressionNext = _progressions.Next,
+            BassVoiceCurrent = _bassVoices.Current,
+            BassVoiceNext = _bassVoices.Next,
         };
     }
 
@@ -866,12 +933,13 @@ public sealed class SoundManager : SingletonBehaviour<SoundManager>, IKillBedSta
         _styleNext = ChooseStyle(next.Breath, feverNext);
         _variationCurrent = _variationNext;
         _variationNext = ChooseVariation(next.Breath);
-        _progressions.Advance(next.Breath, feverNext, _tension, _styleNext == StyleDreamy);
+        _progressions.Advance(next.Breath, feverNext, _tension, IsBreathStyle(_styleNext));
+        _bassVoices.Advance(_styleNext);
         // The latin bed already is a percussion groove: the Latin Groove guest would only double it.
         // A pinned arrangement (measurement scenes) uses rung 3 (30% guests, closest to the former fixed 32%).
         bool pinned = _pinIntensity >= 0 || _pinCombo >= 0;
         _features.Advance(next, _intensity, allowed: !feverNext, rung: pinned ? 3 : LadderRung,
-            excludeId: _styleNext == StyleLatin ? LatinGrooveLoopId : 0);
+            excludeId: _styleNext == StyleLatin ? LatinGrooveLoopId : 0, style: _styleNext);
     }
 
     // Fever (with its build-up bar) is the highlight: no guest loop plays over any part of it.
@@ -962,44 +1030,72 @@ public sealed class SoundManager : SingletonBehaviour<SoundManager>, IKillBedSta
         return 0;
     }
 
-    // Synthpop for the first four phrases, then each style is held 2-4 phrases before it may move to another of
-    // synthpop / latin / funk. Breath phrases are dreamy and the style resumes afterwards; fever phrases are
-    // synthpop (fever's arrangement is built on it).
+    // Synthpop for the first four phrases, then each style is held 3-6 phrases before it may move to a neighbour
+    // (StyleNeighbours). Breath phrases are dreamy and the style resumes afterwards; fever phrases keep the style they
+    // start from (a breath hands over to the style before it).
     int ChooseStyle(bool breath, bool fever)
     {
         _phraseCount++;
         if (fever)
-            return SwitchTo(StyleSynthpop);
+            return SwitchTo(RotatingStyle);
         if (breath)
         {
-            if (_styleCurrent != StyleDreamy)
+            if (!IsBreathStyle(_styleCurrent))
                 _styleBeforeBreath = _styleCurrent;
-            return StyleDreamy;
+            // A breath is dreamy or lo-fi (2026-11-29), never the same one twice in a row; lo-fi a little likelier
+            // when the round is still warm, so the breath keeps some groove.
+            if (IsBreathStyle(_styleCurrent))
+                return _styleCurrent;
+            int breathStyle = _lastBreathStyle == StyleDreamy ? StyleLofi
+                : _lastBreathStyle == StyleLofi ? StyleDreamy
+                : _styleRandom.NextDouble() < (_intensity >= 2 ? 0.65 : 0.45) ? StyleLofi : StyleDreamy;
+            _lastBreathStyle = breathStyle;
+            return breathStyle;
         }
-        int style = _styleCurrent == StyleDreamy ? _styleBeforeBreath : _styleCurrent;
+        int style = RotatingStyle;
         _phrasesInStyle++;
         if (_phraseCount >= 4 && _phrasesInStyle >= _styleDwell && _styleRandom.NextDouble() < 0.6)
-            style = (style + 1 + _styleRandom.Next(RotatingStyles - 1)) % RotatingStyles;
+            style = NeighbourStyle(style);
         return SwitchTo(style);
+    }
+
+    int NeighbourStyle(int style)
+    {
+        var options = StyleNeighbours[Math.Max(0, Math.Min(style, StyleNeighbours.Length - 1))];
+        double total = 0;
+        var weights = new double[options.Length];
+        for (int i = 0; i < options.Length; i++)
+        {
+            double w = 1.0;
+            if (options[i] == StyleRock)
+                w = _intensity >= 2 ? 2.0 : 0.4;
+            weights[i] = w;
+            total += w;
+        }
+        double roll = _styleRandom.NextDouble() * total;
+        for (int i = 0; i < options.Length; i++)
+        {
+            roll -= weights[i];
+            if (roll < 0)
+                return options[i];
+        }
+        return options[options.Length - 1];
     }
 
     int SwitchTo(int style)
     {
-        int from = _styleCurrent == StyleDreamy ? _styleBeforeBreath : _styleCurrent;
+        int from = RotatingStyle;
         if (style != from)
         {
             _phrasesInStyle = 0;
-            _styleDwell = _styleRandom.Next(2, 5);
+            _styleDwell = _styleRandom.Next(3, 7);
         }
         return style;
     }
 
     void UpdateStyle(double step)
     {
-        int style = step >= NextPhraseStep ? _styleNext : _styleCurrent;
-        if (FeverOverlaps(step, step))
-            style = StyleSynthpop;
-        _appliedStyle = style;
+        _appliedStyle = step >= NextPhraseStep ? _styleNext : _styleCurrent;
     }
 
     void UpdateHurt()

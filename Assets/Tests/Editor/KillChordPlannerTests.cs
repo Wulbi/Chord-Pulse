@@ -88,14 +88,17 @@ public class KillChordPlannerTests
     }
 
     // The notes KillChordVoicer.Voice gives for colours at voicings (style 0, combo 0, tension 0), as OneShot (instrument, midi, gain) keys.
-    static List<string> Expected(int chordIndex, params (int color, int voicing)[] chord)
+    static List<string> Expected(int chordIndex, params (int color, int voicing)[] chord) =>
+        ExpectedFor(0, chordIndex, chord);
+
+    static List<string> ExpectedFor(int style, int chordIndex, params (int color, int voicing)[] chord)
     {
         var keys = new List<string>();
         var notes = new List<KillNote>();
         foreach (var (color, voicing) in chord)
         {
             notes.Clear();
-            KillChordVoicer.Voice(0, color, chordIndex, voicing, 0, 0f, notes);
+            KillChordVoicer.Voice(style, color, chordIndex, voicing, 0, 0f, notes);
             foreach (var n in notes) keys.Add($"{n.Instrument}/{n.Midi}/{n.LengthBeats}/{n.GainDb}");
         }
         keys.Sort();
@@ -111,21 +114,22 @@ public class KillChordPlannerTests
     }
 
     [Test]
-    public void Queue_FeverZone_PlaysStyle0Combo0Tension0()
+    public void Queue_FeverZone_KeepsTheStyle_Combo0Tension0()
     {
+        // Fever keeps its style (2026-11-29): the style's instruments, without the combo / tension extras.
         _bed.Style = 2;
         _bed.Combo = 3;
         _bed.Tension = 0.9f;
         _bed.Fever.Add(20);
         _planner.Queue(19.0, 0, -1, _bed, _into);
         Assert.AreEqual(3, _into.Count);
-        Assert.AreEqual(Expected(1, (0, 1)), Keys(_into));
+        Assert.AreEqual(ExpectedFor(2, 1, (0, 1)), Keys(_into));
         foreach (var n in _into)
-            Assert.AreEqual(Instrument.OrigRed, n.Instrument);
+            Assert.AreEqual(Instrument.Brass, n.Instrument);
     }
 
     [Test]
-    public void Restate_FeverQueuedAfterKill_RevoicesAsSynthpop()
+    public void Restate_FeverQueuedAfterKill_RevoicesInTheSameStyle()
     {
         _bed.Style = 2;
         _planner.Queue(19.0, 0, -1, _bed, _into);
@@ -137,7 +141,7 @@ public class KillChordPlannerTests
         Assert.AreEqual(3, _into.Count);
         foreach (var n in _into)
         {
-            Assert.AreEqual(Instrument.OrigRed, n.Instrument);
+            Assert.AreEqual(Instrument.Brass, n.Instrument);
             Assert.AreEqual(20.0, n.Beat);
         }
     }
@@ -188,7 +192,7 @@ public class KillChordPlannerTests
         _into.Clear();
         _bed.Fever.Add(24);
         Assert.AreEqual(24, _planner.Restate(23.0, 24, _bed, _into));
-        Assert.AreEqual(Expected(2, (0, 2), (1, 3)), Keys(_into));
+        Assert.AreEqual(ExpectedFor(2, 2, (0, 2), (1, 3)), Keys(_into));
         foreach (var n in _into) Assert.AreEqual(24.0, n.Beat);
     }
 
@@ -203,7 +207,7 @@ public class KillChordPlannerTests
         _into.Clear();
         Assert.AreEqual(40, _planner.Queue(19.1, 0, 40, _bed, _into));
         Assert.AreEqual(1, _into.Count);
-        Assert.AreEqual(Instrument.OrigRed, _into[0].Instrument);
+        Assert.AreEqual(Instrument.Brass, _into[0].Instrument);
         Assert.AreEqual(69, _into[0].Midi); // Am octave voice, chord index 1
     }
 

@@ -212,11 +212,22 @@ PLUCK_INST = Inst("FeverPluck", samples.PLUCK, HARMONY, 0, 0, max_pitch=24)
 BASS_INST = Inst("Bass", samples.BASS, LAYERS_BUS, 0, 0)
 DRUMS_INST = Inst("FeverDrums", FEVER_DRUMS_TABLE, LAYERS_BUS, 0, 0, max_pitch=4)
 
+# Impact gong (2026-11-29): it sounds C, so it rings only when fever's first chord holds a C (C, Am, F).
+GONG_INST = Inst("Gong", samples.GONG, LAYERS_BUS, 0, 0)
+GONG_DB = -12.0
+
+
+def _gong(p):
+    first = P.chords(p)[0]
+    return [N(0.0, 24, 0, GONG_DB, GONG_INST)] if 0 in P.chord_tones(first) else []
+
+
 FEVER_ON = ("Impact", "Fever", "Outro")   # the old Fever parameter: on for the whole fever phrase
 
 LAYERS = [Layer(t, t) for t in ("Fever lead", "Fever shaker", "Fever bass fifths", "Fever build roll",
                                 "Fever build riser", "Fever impact", "Fever outro fall", "Fever outro snare")]
 LAYERS.append(Layer("Fever comp", "Fever comp"))   # variant chord / arpeggio parts (no old timeline track)
+LAYERS.append(Layer("Fever gong", "Fever gong"))   # impact gong (2026-11-29; empty on progressions without a C)
 
 
 def fits(inst):
@@ -258,7 +269,9 @@ TONES = P.derive({"C": (72, 76, 79), "Am": (72, 76, 81), "F": (72, 77, 81), "G":
                  lambda v: max(v) <= 84 and fits(LEAD_INST)(v))
 ARP_BASE = P.derive({"C": (60, 64, 67), "Am": (57, 60, 64), "F": (57, 60, 65), "G": (55, 59, 62)},
                     lambda v: fits(PLUCK_INST)(list(v) + [v[0] + 24, v[2] + 12]))
-VARIANT_NAMES = ["Fever Classic", "Disco Drive", "Anthem", "Arp Rush"]
+VARIANT_NAMES = ["Fever Classic", "Disco Drive", "Anthem", "Arp Rush", "Band Lift"]
+# Variant 4 "Band Lift" (2026-11-29) has no clips of its own: fever keeps the style it starts from, and for latin, rock
+# and lo-fi the fever is that style's bed at full intensity plus the impact, outro and guest (FeverSelector.VariantStyles).
 
 
 def per_bar(make, p):
@@ -360,6 +373,7 @@ CLIPS = [c for group in (
     expand("FeverBuildRiser", "Fever build riser", melody("Fever build riser", BUILD_RISER, PLUCK_INST),
            fever=("Build",)),
     [Clip("FeverImpact", "Fever impact", every_bar("Fever impact", IMPACT, lambda f: _BY_FILE[f]), fever=("Impact",))],
+    expand("FeverImpactGong", "Fever gong", _gong, fever=("Impact",)),
     expand("FeverOutroFall", "Fever outro fall", melody("Fever outro fall", OUTRO_FALL, PLUCK_INST), fever=("Outro",)),
     [Clip("FeverOutroSnare", "Fever outro snare", every_bar("Fever outro snare", OUTRO_SNARE, snare_note),
           fever=("Outro",))],

@@ -71,7 +71,43 @@ INSTRUMENTS = {
     "chipbass": ("Feature chip", _inst("ChipBass", samples.CHIP_BASS, CHIP_BUS), -26.0, True, 0.0),
     "acid": ("Feature acid", _inst("AcidLine", samples.ACID_LINE, ACID_BUS), -28.0, True, 0.0),
     "twang": ("Feature guitar", _inst("Twang", samples.TWANG, GUITAR_BUS), -30.0, False, 0.9),
+    # wave 1 loops (2026-11-29)
+    "fatsaw": ("Feature synth", _inst("FatSaw", samples.FAT_SAW, SYNTH_BUS), -31.0, True, 0.0),
+    "breathflute": ("Feature winds", _inst("BreathFlute", samples.BREATH_FLUTE, WINDS_BUS), -31.0, True, 0.0),
+    "synthflute": ("Feature winds", _inst("SynthFlute", samples.SYNTH_FLUTE, WINDS_BUS), -31.0, True, 0.0),
+    "choir": ("Feature voice", _inst("HighChoir", samples.HIGH_CHOIR, VOICE_BUS), -31.0, True, 0.0),
+    "resopluck": ("Feature keys", _inst("ResoPluck", samples.RESO_PLUCK, KEYS_BUS), -31.0, False, 0.3),
+    "diguitar": ("Feature guitar", _inst("DIGuitar", samples.DI_GUITAR, GUITAR_BUS), -30.0, False, 0.9),
+    # wave 1b / 2 (2026-11-29)
+    "vibemallet": ("Feature keys", _inst("VibeMallet", samples.VIBE_MALLET, KEYS_BUS), -30.0, False, 0.9),
+    "cowsynth": ("Feature chip", _inst("CowSynth", samples.COW_SYNTH, CHIP_BUS), -32.0, True, 0.0),
+    "fuzz": ("Feature guitar", _inst("FuzzPower", samples.FUZZ_POWER, GUITAR_BUS), -30.0, True, 0.0),
+    "harmonic": ("Feature guitar", _inst("GuitarHarmonic", samples.HARMONIC_BELL, GUITAR_BUS), -31.0, False, 1.5),
+    "jazz": ("Feature perc", _inst("JazzKit", samples.JAZZ_KIT, PERC_BUS, max_pitch=0), -32.0, False, 0.6),
+    "rock": ("Feature perc", _inst("RockKit", samples.ROCK_KIT, PERC_BUS, max_pitch=0), -31.0, False, 0.6),
+    "chiparp_maj": ("Feature chip", _inst("ChipArpMajor", samples.CHIP_ARP_MAJOR, CHIP_BUS), -34.0, True, 0.0),
+    "chiparp_min": ("Feature chip", _inst("ChipArpMinor", samples.CHIP_ARP_MINOR, CHIP_BUS), -34.0, True, 0.0),
+    "organ": ("Feature keys", _inst("OrganPower", samples.ORGAN_POWER, KEYS_BUS), -31.0, True, 0.0),
+    "hammer": ("Feature keys", _inst("HammerMinor", samples.HAMMER_MINOR, KEYS_BUS), -30.0, True, 0.0),
+    "hornmin": ("Feature winds", _inst("HornSectionMinor", samples.HORN_MINOR, WINDS_BUS), -30.0, True, 0.0),
+    "funktine": ("Feature keys", _inst("FunkTineMinor7", samples.FUNK_TINE_MINOR7, KEYS_BUS), -30.0, True, 0.0),
+    "emstrum": ("Feature guitar", _inst("StrumMinor", samples.EM_STRUM, GUITAR_BUS), -30.0, False, 1.2),
 }
+# Unpitched instruments: a note names its sound (PERC / KIT_NAMES) and never moves with the chords.
+KIT_NAMES = {
+    "jazz": {"kick": 36, "cross": 37, "snare": 38, "rim": 40, "tom_lo": 43, "hh": 42, "pedal": 44, "open": 46,
+             "tom_hi": 48, "crash": 49, "ride": 51, "bell": 53, "roll": 100},
+    "rock": {"kick": 36, "cross": 37, "snare": 38, "rim": 40, "tom_floor": 41, "hh": 42, "tom_lo": 43, "open": 46,
+             "tom_hi": 47, "crash": 49, "ride": 51, "china": 52, "bell": 53},
+}
+UNPITCHED = {"perc"} | set(KIT_NAMES)
+# Chord-sample parts (wave 2): the sample holds a whole chord, so a note plays the bar's chord root with the sample of
+# the chord's quality: written key -> (instrument key on a major bar, on a minor bar; None = rest). The written MIDI is
+# only the register (the root is placed nearest to it).
+CHORDAL = {"chiparp": ("chiparp_maj", "chiparp_min"), "organ_stab": ("organ", "organ"),
+           "minor_stab": ("organ", "hammer"), "minor_horn": (None, "hornmin"), "minor7": (None, "funktine"),
+           "strum": ("diguitar", "emstrum")}
+MINOR_CHORDS = {"Am", "Dm", "Em"}
 # The held trumpet note (hold=True) plays the sustain sample, gated at its written length.
 TRUMPET_SUSTAIN = _inst("TrumpetSustain", samples.TRUMPET_SUSTAIN, TRUMPET_BUS)
 # Old track faders (the one-shot path has none: folded into the note's dB).
@@ -81,12 +117,36 @@ FLAGS = {"trumpet": 1, "whistle": 2, "marimba": 4, "xylo": 4, "glock": 4, "perc"
          # the new instruments share the six visual families: brass-like = trumpet, airy = whistle, keys = mallets,
          # chip / acid = synth
          "sax": 1, "horn": 1, "trombone": 1, "clarinet": 2, "flute": 2, "lala": 2, "fmpiano": 4, "tine": 4, "mbira": 4,
-         "chiplead": 16, "chippluck": 16, "chipbass": 16, "acid": 16, "twang": 32}
+         "chiplead": 16, "chippluck": 16, "chipbass": 16, "acid": 16, "twang": 32,
+         "fatsaw": 16, "breathflute": 2, "synthflute": 2, "choir": 2, "resopluck": 4, "diguitar": 32,
+         "vibemallet": 4, "cowsynth": 16, "fuzz": 32, "harmonic": 32, "jazz": 8, "rock": 8,
+         "chiparp": 16, "chiparp_maj": 16, "chiparp_min": 16, "organ_stab": 4, "organ": 4, "minor_stab": 4,
+         "hammer": 4, "minor_horn": 1, "hornmin": 1, "minor7": 4, "funktine": 4, "strum": 32, "emstrum": 32}
 # Percussion sound name -> its General MIDI number in samples.FEATURE_PERC.
 PERC = {"cowbell": 56, "cowbell_mute": 55, "agogo_hi": 67, "agogo_lo": 68, "claves": 75, "bongo_hi": 60, "bongo_lo": 61,
         "conga": 63, "conga_slap": 62, "tumba": 64, "guiro": 73,
         "tamb": 54, "sleigh": 83, "triangle": 81, "triangle_mute": 80, "wood": 76, "log_hi": 77, "log_lo": 45,
-        "slapstick": 84, "whistle_up": 71, "whistle_down": 72, "anvil": 86}
+        "slapstick": 84, "whistle_up": 71, "whistle_down": 72, "anvil": 86,
+        "brake": 53, "ratchet": 58, "flexatone": 85, "didg": 87, "didg_down": 88, "train": 78,
+        "handbell": 89, "handbell_hi": 90, "tamb_roll": 91, "sleigh_shake": 92,
+        "cowbell_rr": 94, "claves_rr": 95, "conga_rr": 96}
+# Percussion round-robin (2026-11-29): in every loop, every second hit of these sounds (in beat order) plays the
+# partner take, so repeated hits do not sound machine-gunned. Levels follow each take's RMS like any note.
+# (The second agogo take is too quiet for the note level limit, so the agogo keeps one take.)
+ROUND_ROBIN = {"cowbell": "cowbell_rr", "claves": "claves_rr", "conga": "conga_rr"}
+
+
+def _round_robin(notes):
+    count = {}
+    out = []
+    for n in sorted(notes, key=lambda n: n[1]):
+        if n[0] == "perc" and n[2] in ROUND_ROBIN:
+            k = count.get(n[2], 0)
+            count[n[2]] = k + 1
+            if k % 2:
+                n = n[:2] + (ROUND_ROBIN[n[2]],) + n[3:]
+        out.append(n)
+    return out
 
 C4, D4, E4, F4, G4, A4, B4 = 60, 62, 64, 65, 67, 69, 71
 C5, D5, E5, F5, G5, A5, B5 = 72, 74, 76, 77, 79, 81, 83
@@ -311,10 +371,13 @@ LOOPS += FEVER_LOOPS
 # Fever guests play over the densest bed (intensity 3 + a fever variant): per-loop trim (dB) so each part sits near
 # -36 dB RMS on its own (offline renders at 124 BPM, 2026-11-27: whistle -33, fanfare / carnival -37, glock / scream /
 # power chords -40 before the trim).
-FEVER_GUEST_DB = {13: 1.0, 14: -2.5, 15: 4.0, 16: 3.5, 17: 3.5, 18: 1.0, 32: 1.0, 33: 0.0}
+FEVER_GUEST_DB = {13: 1.0, 14: -2.5, 15: 4.0, 16: 3.5, 17: 3.5, 18: 1.0, 32: 1.0, 33: 0.0, 34: 5.0, 45: 6.0, 46: 4.0}
 # Phrase loops built on the shared percussion instrument: per-loop trim (dB) so the part sits near the other loops
 # (-36 dB RMS over its bars on its own, offline renders at 124 BPM, 2026-11-27).
-LOOP_DB = {28: 3.0, 29: 1.5}
+LOOP_DB = {28: 3.0, 29: 1.5,
+           # wave 1 / 2 loops (2026-11-29): to the same -36.5 dB part level (Tom Parade less: its hits already peak high)
+           35: 3.5, 36: 5.5, 37: 3.0, 39: 1.5, 40: 6.5, 41: 2.5, 42: 2.0, 43: 2.5, 44: 10.5, 47: 13.5, 48: 8.0,
+           49: 8.5, 50: 5.0}
 
 LAYER_ORDER = ["Feature trumpet", "Feature whistle", "Feature mallets", "Feature perc", "Feature synth", "Feature guitar",
                "Feature winds", "Feature keys", "Feature chip", "Feature voice", "Feature acid"]
@@ -329,6 +392,8 @@ def note(inst_key, beat, midi, length, vol, hold, trim=0.0):
         inst = TRUMPET_SUSTAIN
     if inst_key == "perc":
         midi = PERC[midi]
+    elif inst_key in KIT_NAMES:
+        midi = KIT_NAMES[inst_key][midi]
     s, pitch = inst.sample(midi)
     ratio = 2 ** (pitch / 12.0)
     raw = target - s[2] + vol + trim
@@ -356,10 +421,11 @@ def moved_notes(notes, p):
     """A loop's notes on progression p: each bar's pitched notes shifted together from the original chord to the
     progression's (progressions.steps_between, smallest first, skipping shifts that leave an instrument's range)."""
     target = PR.chords(p)
+    notes = _chordal(notes, target)
     out = list(notes)
     for bar in range(4):
         src, dst = PR.ORIGINAL[bar], target[bar]
-        idx = [i for i, n in enumerate(notes) if int(n[1] // 4) == bar and n[0] != "perc"]
+        idx = [i for i, n in enumerate(notes) if int(n[1] // 4) == bar and n[0] not in UNPITCHED and not n[6:]]
         if not idx or src == dst:
             continue
         for k in PR.steps_between(src, dst):
@@ -370,7 +436,33 @@ def moved_notes(notes, p):
             raise ValueError(f"loop note out of range on progression {p}, bar {bar}")
         for i, m in moved.items():
             out[i] = notes[i][:2] + (m,) + notes[i][3:]
+    return [n[:6] for n in out]
+
+
+def _chordal(notes, target):
+    """Chord-sample notes resolved for the bar's chord: the quality's instrument on the chord root placed nearest to the
+    written MIDI (rests dropped). Resolved notes get a 7th item (True) so moved_notes does not move them again."""
+    out = []
+    for n in notes:
+        if n[0] not in CHORDAL:
+            out.append(n)
+            continue
+        chord = target[int(n[1] // 4)]
+        key = CHORDAL[n[0]][1 if chord in MINOR_CHORDS else 0]
+        if key is None:
+            continue
+        pc = PR.SCALE[PR.DEGREE[chord]]
+        cands = sorted((n[2] // 12 + o) * 12 + pc for o in (-1, 0, 1))
+        cands = [m for m in cands if _in_range(key, False, m)]
+        assert cands, (n, chord)
+        midi = min(cands, key=lambda m: (abs(m - n[2]), m))
+        out.append((key, n[1], midi) + tuple(n[3:6]) + (True,))
     return out
+
+
+def resolved_notes(lp, p=0):
+    """A loop's notes as they play on progression p (round-robin percussion, chord samples, moved pitches)."""
+    return moved_notes(_round_robin([tuple(x) for x in lp["notes"]]), p)
 
 
 # ===== guest loops 19+ (2026-11-27): the instruments that had no part yet ==============================================
@@ -495,12 +587,12 @@ NEW_LOOPS = [
                last=[(0.0, 67, 0.4, 1.0), (0.5, 71, 0.3, 0.0), (1.0, 74, 0.3, 0.0), (1.5, 77, 0.4, 1.0),
                      (2.0, 79, 0.9, 2.0), (3.0, 74, 0.3, -1.0), (3.5, 71, 0.3, -1.0)])),
 
-    # 2 bars, bars 1-2 (C, Am): swung clarinet tune.
-    loop(20, "Clarinet Swing", 0, 2,
-         X("clarinet", 0.0, 76), X("clarinet", 0.67, 79, vol=-2.0), X("clarinet", 1.0, 76), X("clarinet", 1.67, 72, vol=-2.0),
-         X("clarinet", 2.0, 74), X("clarinet", 2.67, 76, vol=-2.0), X("clarinet", 3.0, 79, 0.9, 1.0),
-         X("clarinet", 4.0, 81, vol=1.0), X("clarinet", 4.67, 79, vol=-2.0), X("clarinet", 5.0, 76),
-         X("clarinet", 5.67, 72, vol=-2.0), X("clarinet", 6.0, 76, 1.5, 1.0), X("clarinet", 7.5, 72, vol=-2.0)),
+    # 2 bars, bars 1-2 (C, Am): a bouncy clarinet tune in straight 8ths (was swung; 2026-11-29 everything is straight).
+    loop(20, "Clarinet Bounce", 0, 2,
+         X("clarinet", 0.0, 76), X("clarinet", 0.5, 79, vol=-2.0), X("clarinet", 1.0, 76), X("clarinet", 1.5, 72, vol=-2.0),
+         X("clarinet", 2.0, 74), X("clarinet", 2.5, 76, vol=-2.0), X("clarinet", 3.0, 79, 0.9, 1.0),
+         X("clarinet", 4.0, 81, vol=1.0), X("clarinet", 4.5, 79, vol=-2.0), X("clarinet", 5.0, 76),
+         X("clarinet", 5.5, 72, vol=-2.0), X("clarinet", 6.0, 76, 1.5, 1.0), X("clarinet", 7.5, 72, vol=-2.0)),
 
     # 4 bars: a light flute line high above the bed, answered by itself an octave down in bar 4.
     loop(21, "Flute Breeze", 0, 4,
@@ -579,13 +671,228 @@ NEW_LOOPS = [
     loop(33, "Fever Chip Rush", 0, 4, *_fever_chip(), fever=True),
 ]
 LOOPS += NEW_LOOPS
+
+
+# ===== wave 1 loops (2026-11-29) =======================================================================================
+def _wild_west():
+    """Clip-clop hooves (wood click / log drum gallop), brake-drum hits, a ratchet crank, a flexatone wobble, a
+    didgeridoo bark and the train whistle to finish."""
+    events = []
+    for bar in range(4):
+        o = bar * 4
+        for b in range(4):
+            events.append(P(o + b, "wood", vol=0.0 if b % 2 == 0 else -2.0))
+            events.append(P(o + b + 0.75, "log_hi", vol=-3.0))
+        if bar < 3:
+            events.append(P(o, "brake", vol=-4.5))
+            events.append(P(o + 2.5, "ratchet"))
+    events.append(P(6.0, "didg_down", length=2.0))
+    events.append(P(8.0, "flexatone", vol=2.0, length=3.0))
+    events.append(P(12.0, "brake"))
+    events.append(P(13.0, "didg", vol=-2.0))
+    events.append(P(14.0, "train", length=1.5))
+    return events
+
+
+def _handbells():
+    """Handbells ring each bar in, a sleigh shake over the first bar, a tambourine roll swelling into the next phrase."""
+    events = [P(0.0, "sleigh_shake", vol=-2.0, length=4.0)]
+    for bar in range(4):
+        o = bar * 4
+        events.append(P(o, "handbell"))
+        events.append(P(o + 1.5, "handbell_hi", vol=-2.0))
+        events.append(P(o + 2.5, "handbell_hi", vol=-4.0))
+        events.append(P(o + 3.0, "triangle_mute", vol=-6.0))
+    events.append(P(13.0, "tamb_roll", vol=-2.0, length=2.5))
+    return events
+
+
+WAVE1_LOOPS = [
+    # Fever: a fat saw lead singing long notes over the whole fever.
+    loop(34, "Fever Saw Anthem", 0, 4,
+         *riff("fatsaw", [(0.0, 72, 1.4, 0.0), (1.5, 74, 0.4, -2.0), (2.0, 76, 1.4, 0.0), (3.5, 79, 0.4, -1.0)],
+               last=[(0.0, 74, 1.4, 0.0), (1.5, 77, 0.4, -1.0), (2.0, 79, 1.4, 1.0), (3.5, 74, 0.2, -2.0)]),
+         fever=True),
+
+    # 4 bars: two flutes trade phrases - the breathy one calls (bars 1, 3), the synth flute answers (bars 2, 4).
+    loop(35, "Pan Flute Duet", 0, 4,
+         X("breathflute", 0.0, 76, 0.9), X("breathflute", 1.0, 79, 0.45), X("breathflute", 1.5, 76, 0.45),
+         X("breathflute", 2.0, 72, 1.4),
+         X("synthflute", 4.5, 72, 0.45), X("synthflute", 5.0, 76, 0.45), X("synthflute", 5.5, 81, 0.9),
+         X("synthflute", 6.5, 79, 0.45), X("synthflute", 7.0, 76, 0.9),
+         X("breathflute", 8.0, 77, 0.9), X("breathflute", 9.0, 81, 0.45), X("breathflute", 9.5, 77, 0.45),
+         X("breathflute", 10.0, 72, 1.4),
+         X("synthflute", 12.5, 71, 0.45), X("synthflute", 13.0, 74, 0.45), X("synthflute", 13.5, 79, 0.9),
+         X("synthflute", 14.5, 74, 0.45), X("synthflute", 15.0, 71, 0.7)),
+
+    # 4 bars: a high choir descant in long notes.
+    loop(36, "Angel Voices", 0, 4,
+         X("choir", 0.0, 79, 1.9), X("choir", 2.0, 76, 1.9),
+         X("choir", 4.0, 81, 1.9), X("choir", 6.0, 76, 1.9),
+         X("choir", 8.0, 81, 1.9), X("choir", 10.0, 77, 1.9),
+         X("choir", 12.0, 79, 1.9), X("choir", 14.0, 83, 1.7)),
+
+    # 4 bars: a resonant synth pluck racing through each chord in 16ths.
+    loop(37, "Reso Pluck Rush", 0, 4,
+         *riff("resopluck", [(i * 0.25, m, 0.2, 0.0 if i % 4 == 0 else -4.0)
+                             for i, m in enumerate([60, 64, 67, 72, 67, 64, 60, 64, 67, 72, 76, 72, 67, 64, 67, 72])
+                             if i < 15])),
+
+    # 4 bars: clean electric guitar picking up and down each chord, a ringing harmonic on each bar's first beat.
+    loop(38, "Clean Guitar Arp", 0, 4,
+         *riff("diguitar", [(0.0, 48, 0.45, 0.0), (0.5, 55, 0.45, -3.0), (1.0, 60, 0.45, -2.0), (1.5, 64, 0.45, -3.0),
+                            (2.0, 67, 0.45, -1.0), (2.5, 64, 0.45, -3.0), (3.0, 60, 0.45, -2.0), (3.5, 55, 0.45, -3.0)]),
+         *riff("harmonic", [(0.0, 72, 1.5, -2.0)])),
+
+    # 4 bars: a comic western - hooves, brake drum, ratchet, flexatone, didgeridoo and a train whistle.
+    loop(39, "Wild West", 0, 4, *_wild_west()),
+
+    # 4 bars: handbells, sleigh shake and a tambourine roll.
+    loop(40, "Handbell Shimmer", 0, 4, *_handbells()),
+]
+LOOPS += WAVE1_LOOPS
+
+
+# ===== wave 1b / 2 loops (2026-11-29) ==================================================================================
+def J(beat, *names, vol=0.0, length=0.5):
+    return [("jazz", beat, n, length, vol, False) for n in names]
+
+
+def RK(beat, *names, vol=0.0, length=0.5):
+    return [("rock", beat, n, length, vol, False) for n in names]
+
+
+def _jazz_ride():
+    """Straight 8th ride (bell on the beats), hi-hat pedal on 2 and 4, cross-stick on 4, a tom answer at the end."""
+    events = []
+    for bar in range(4):
+        o = bar * 4
+        for i in range(8):
+            if bar == 3 and i >= 6:
+                continue
+            events.append(J(o + i * 0.5, "ride", vol=0.0 if i % 2 == 0 else -4.0))
+        events.append(J(o + 1, "pedal", vol=-1.0) + J(o + 3, "pedal", vol=-1.0))
+        events.append(J(o + 3, "cross", vol=-2.0))
+    events.append(J(12.0, "bell", vol=-2.0))
+    events.append(J(15.0, "tom_hi", vol=-4.0) + J(15.5, "tom_lo", vol=-3.0))
+    return events
+
+
+def _tom_parade():
+    """Bars 3-4: rock toms roll from high to floor, crash on the last push."""
+    events = [RK(8.0, "crash", vol=-4.0, length=2.0)]
+    seq = ["tom_hi", "tom_hi", "tom_lo", "tom_hi", "tom_lo", "tom_lo", "tom_floor", "tom_lo"]
+    for i, t in enumerate(seq):
+        events.append(RK(8.0 + i * 0.5, t, vol=0.0 if i % 2 == 0 else -3.0))
+    for i in range(12):
+        t = ("tom_hi", "tom_lo", "tom_floor")[i // 4]
+        events.append(RK(12.0 + i * 0.25, t, vol=-1.0 if i % 4 == 0 else -4.0))
+    events.append(RK(15.0, "kick", "crash", vol=0.0, length=1.0))
+    events.append(RK(15.5, "tom_floor", "kick", vol=-2.0))
+    return events
+
+
+def _stomp_clap():
+    """Fever: a stadium stomp - rock kick on every beat, rimshot claps on 2 and 4, tambourine 8ths, a tom fill to end.
+    (Replaced a "hey!" shout loop on 2026-11-29: the voices sounded out of place.)"""
+    events = []
+    for bar in range(4):
+        o = bar * 4
+        for b in range(4):
+            if bar == 3 and b == 3:
+                continue
+            events.append(RK(o + b, "kick", vol=0.0 if b % 2 == 0 else -2.0))
+            if b in (1, 3):
+                events.append(RK(o + b, "rim", vol=-1.0))
+        for i in range(8):
+            if not (bar == 3 and i >= 6):
+                events.append(P(o + i * 0.5, "tamb", vol=-3.0 if i % 2 else -1.0))
+    events.append(RK(15.0, "tom_hi", vol=-1.0) + RK(15.25, "tom_lo", vol=-2.0) + RK(15.5, "tom_floor", vol=-1.0))
+    return events
+
+
+def _chord_hits(key, beats, ref, length=0.5, vol=0.0):
+    """Chord-sample hits on the given beats of every bar (CHORDAL resolves the bar's chord)."""
+    return [[(key, bar * 4 + b, ref, length, vol - (0.0 if b == beats[0] else 2.0), False)]
+            for bar in range(4) for b in beats if bar * 4 + b < 15.75]
+
+
+WAVE1B_LOOPS = [
+    # 4 bars: a straight ride-cymbal groove with hi-hat pedal and cross-stick.
+    loop(41, "Ride Groove", 0, 4, *_jazz_ride()),
+
+    # 2 bars, bars 3-4: rock toms rolling down into a crash.
+    loop(42, "Tom Parade", 2, 2, *_tom_parade()),
+
+    # 4 bars: soft vibraphone comping on the off-beats.
+    loop(43, "Vibe Comp", 0, 4,
+         *riff("vibemallet", [(0.5, 64, 0.9, 0.0), (0.5, 67, 0.9, -2.0), (1.5, 72, 0.4, -3.0), (2.5, 64, 0.9, -1.0),
+                              (2.5, 67, 0.9, -3.0), (3.5, 71, 0.4, -4.0)])),
+
+    # 4 bars: a cheeky tuned cow-synth tune.
+    loop(44, "Cow Synth Hook", 0, 4,
+         *riff("cowsynth", [(0.0, 72, 0.25, 0.0), (0.5, 76, 0.25, -2.0), (1.0, 79, 0.4, 0.0), (2.0, 76, 0.25, -2.0),
+                            (2.5, 72, 0.25, -2.0), (3.0, 74, 0.4, -1.0)],
+               last=[(0.0, 74, 0.25, 0.0), (0.5, 79, 0.25, -2.0), (1.0, 76, 0.4, 0.0), (2.0, 74, 0.25, -1.0),
+                     (2.5, 71, 0.6, 0.0)])),
+
+    # Fever: fuzz guitar power-chord riff, chugging 8ths with a push into each bar.
+    loop(45, "Fever Fuzz Riff", 0, 4,
+         *riff("fuzz", [(0.0, 48, 0.35, 0.0), (0.5, 48, 0.2, -4.0), (1.0, 48, 0.35, -1.0), (1.5, 48, 0.2, -4.0),
+                        (2.0, 48, 0.35, 0.0), (2.75, 48, 0.2, -3.0), (3.0, 50, 0.35, -1.0), (3.5, 48, 0.3, -2.0)],
+               last=[(0.0, 43, 0.35, 0.0), (0.5, 43, 0.2, -4.0), (1.0, 43, 0.35, -1.0), (1.5, 43, 0.2, -4.0),
+                     (2.0, 43, 0.35, 0.0), (2.5, 45, 0.35, 0.0), (3.0, 47, 0.35, 1.0), (3.5, 43, 0.2, -2.0)]),
+         fever=True),
+
+    # Fever: stadium stomp - kicks on every beat, rimshot claps, tambourine.
+    loop(46, "Fever Stomp Clap", 0, 4, *_stomp_clap(), fever=True),
+
+    # 4 bars (wave 2): 8-bit arpeggio chords - the chip's own major / minor chord samples on every beat.
+    loop(47, "Chip Arp Chords", 0, 4, *_chord_hits("chiparp", (0.0, 1.0, 2.0, 2.5, 3.0), 57, 0.45)),
+
+    # 4 bars (wave 2): gospel-ish organ power stabs on the off-beats.
+    loop(48, "Organ Stabs", 0, 4, *_chord_hits("organ_stab", (0.5, 1.5, 2.5, 3.5), 48, 0.35, -1.0)),
+
+    # 4 bars (wave 2): minor bars get hammered minor stabs, a minor-7 tine and the horn section; major bars only an
+    # organ hit - so the loop answers the progression.
+    loop(49, "Minor Stabs", 0, 4,
+         *_chord_hits("minor_stab", (0.0, 1.5), 57, 0.4),
+         *_chord_hits("minor7", (2.5,), 57, 0.6, -2.0),
+         *_chord_hits("minor_horn", (3.0,), 57, 0.5, -1.0)),
+
+    # 4 bars (wave 2): a clean minor strum on minor bars, a single clean root note on major ones.
+    loop(50, "Moody Strum", 0, 4, *_chord_hits("strum", (0.0, 2.5), 45, 1.4, -1.0)),
+]
+LOOPS += WAVE1B_LOOPS
+
+
 assert [l["id"] for l in LOOPS] == list(range(1, len(LOOPS) + 1)), "loop ids must be 1..N"
+
+# Bed styles each loop fits (2026-11-29): a guest only plays over these (clip styles; FeatureSelector / FeverSelector
+# pick only fitting loops), so a guest never drags the mood away from the bed. Styles: 0 synthpop (electronic),
+# 1 latin, 2 funk, 4 rock, 5 lo-fi (3 dreamy = breath phrases, which have no guest). Fever guests fit the style the
+# fever keeps (the one before it).
+S_, L_, F_, R_, O_ = 0, 1, 2, 4, 5
+LOOP_STYLES = {
+    1: (S_, L_, F_), 2: (S_, L_, F_, R_), 3: (S_, L_), 4: (S_, L_), 5: (L_, F_), 6: (S_, L_, F_), 7: (S_, F_),
+    8: (S_, L_, O_), 9: (S_, L_, O_), 10: (S_, F_, R_), 11: (S_, F_, R_), 12: (S_, L_),
+    13: (L_, F_), 14: (S_, L_), 15: (S_, O_), 16: (S_, R_), 17: (F_, R_), 18: (L_,),
+    19: (F_, L_, O_), 20: (L_, O_), 21: (S_, L_, O_), 22: (L_, F_, R_), 23: (S_, F_), 24: (S_, R_), 25: (S_, O_),
+    26: (S_, O_), 27: (L_, O_), 28: (S_, L_), 29: (S_, L_), 30: (S_, F_), 31: (F_, R_),
+    32: (L_, F_, O_), 33: (S_, R_), 34: (S_, R_),
+    35: (L_, O_), 36: (S_, O_), 37: (S_, F_), 38: (S_, R_, O_), 39: (L_, R_), 40: (S_, O_), 41: (F_, R_, O_),
+    42: (F_, R_), 43: (F_, O_), 44: (S_, L_), 45: (R_,), 46: (L_, F_, R_),
+    47: (S_, R_), 48: (L_, F_, R_), 49: (F_, R_), 50: (R_, O_),
+}
+assert set(LOOP_STYLES) == {l["id"] for l in LOOPS}, "every loop needs its styles"
+for _l in LOOPS:
+    _l["styles"] = LOOP_STYLES[_l["id"]]
 
 
 def _clips():
     out = []
     for lp in LOOPS:
-        layers = {INSTRUMENTS[n[0]][0] for n in lp["notes"]}
+        layers = {INSTRUMENTS[n[0]][0] for p in PR.ALL_PROGRESSIONS for n in resolved_notes(lp, p)}
         fever = ("Impact", "Fever", "Outro") if lp["fever"] else ("None", "Build", "Impact", "Fever", "Outro")
         for layer in LAYER_ORDER:
             if layer not in layers:
@@ -593,14 +900,15 @@ def _clips():
 
             def make(p, lp=lp, layer=layer):
                 notes = []
-                for n in moved_notes([tuple(x) for x in lp["notes"]], p):
+                for n in resolved_notes(lp, p):
                     lay, pn = note(*n, trim=FEVER_GUEST_DB.get(lp["id"], LOOP_DB.get(lp["id"], 0.0)))
                     if lay == layer:
                         notes.append(pn)
                 return notes
 
             name = f"Loop{lp['id']:02d}{layer.split()[1].capitalize()}"
-            out += expand(name, layer, make, feature_loop=lp["id"], legacy_shift="onset_not_beat0", fever=fever)
+            out += expand(name, layer, make, feature_loop=lp["id"], legacy_shift="onset_not_beat0", fever=fever,
+                          styles=lp["styles"])
     return out
 
 

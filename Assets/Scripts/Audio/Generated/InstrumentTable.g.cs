@@ -8,6 +8,9 @@ public enum Instrument
     BassEnv,
     Bells,
     Brass,
+    BreathFlute,
+    ChipArpMajor,
+    ChipArpMinor,
     ChipBass,
     ChipLead,
     ChipPluck,
@@ -15,40 +18,67 @@ public enum Instrument
     Clarinet,
     Clav,
     ClavHigh,
+    CowSynth,
+    DIGuitar,
+    DeepRootBass,
     Drums,
     FMPiano,
+    FatSaw,
     FeatureMarimba,
     FeaturePerc,
     FeverDrums,
     FeverLead,
     FeverPluck,
     Flute,
+    FormantBass,
+    FunkTineMinor7,
+    FuzzPower,
     Glass,
     GlassPad,
     Glock,
+    Gong,
     Guitar,
+    GuitarHarmonic,
+    HammerMinor,
     Harp,
+    HighChoir,
     Horn,
+    HornSectionMinor,
+    HotBoxBass,
+    JazzKit,
     LaLa,
+    LofiBass,
+    LofiKeys,
+    LofiKit,
     Marimba,
     Mbira,
+    OrganPower,
     OrigBlue,
     OrigRed,
     OrigYellow,
     Pluck,
     PowerChord,
+    ResoPluck,
+    RockBass,
+    RockGuitar,
+    RockKit,
     Rubber,
     Sax,
     ScreamLead,
+    ScreamerBass,
     SineSub,
     SpikeClick,
     Strings,
+    StrumMinor,
     Sub,
+    SynthFlute,
+    Thunder,
     TinePiano,
     Trombone,
     Trumpet,
     TrumpetSustain,
     Twang,
+    VibeMallet,
     Vibes,
     Whistle,
     Xylo,
@@ -61,6 +91,7 @@ public enum OutputBus
     MusicBed,
     Harmony,
     Feature,
+    Sfx,
     Bass,
     TensionStrings,
     TensionSub,
@@ -96,6 +127,7 @@ public static class InstrumentTable
             case OutputBus.MusicBed: return "bus:/Music Bed/Layers";
             case OutputBus.Harmony: return "bus:/Music Bed/Harmony";
             case OutputBus.Feature: return "bus:/Feature";
+            case OutputBus.Sfx: return "bus:/SFX";
             case OutputBus.Bass: return "bus:/Music Bed/Layers/Bass";
             case OutputBus.TensionStrings: return "bus:/Music Bed/Layers/Tension Strings";
             case OutputBus.TensionSub: return "bus:/Music Bed/Layers/Tension Sub";
@@ -134,43 +166,81 @@ public static class InstrumentTable
         if (instrument == Instrument.Bells && bus == OutputBus.KillChords) return "event:/Inst/KillChords/Bells";
         if (instrument == Instrument.Bells && bus == OutputBus.Harmony) return "event:/Inst/Harmony/Bells";
         if (instrument == Instrument.Bells && bus == OutputBus.DreamyBells) return "event:/Inst/DreamyBells/Bells";
+        if (instrument == Instrument.Bells && bus == OutputBus.Sfx) return "event:/Inst/Sfx/Bells";
         if (instrument == Instrument.Brass && bus == OutputBus.KillChords) return "event:/Inst/KillChords/Brass";
+        if (instrument == Instrument.Brass && bus == OutputBus.Sfx) return "event:/Inst/Sfx/Brass";
+        if (instrument == Instrument.BreathFlute && bus == OutputBus.Winds) return "event:/Inst/Winds/BreathFlute";
+        if (instrument == Instrument.ChipArpMajor && bus == OutputBus.Chip) return "event:/Inst/Chip/ChipArpMajor";
+        if (instrument == Instrument.ChipArpMinor && bus == OutputBus.Chip) return "event:/Inst/Chip/ChipArpMinor";
         if (instrument == Instrument.ChipBass && bus == OutputBus.Chip) return "event:/Inst/Chip/ChipBass";
         if (instrument == Instrument.ChipLead && bus == OutputBus.Chip) return "event:/Inst/Chip/ChipLead";
         if (instrument == Instrument.ChipPluck && bus == OutputBus.Chip) return "event:/Inst/Chip/ChipPluck";
         if (instrument == Instrument.Choir && bus == OutputBus.DreamyChoir) return "event:/Inst/DreamyChoir/Choir";
         if (instrument == Instrument.Clarinet && bus == OutputBus.Winds) return "event:/Inst/Winds/Clarinet";
         if (instrument == Instrument.Clav && bus == OutputBus.KillChords) return "event:/Inst/KillChords/Clav";
+        if (instrument == Instrument.Clav && bus == OutputBus.Sfx) return "event:/Inst/Sfx/Clav";
         if (instrument == Instrument.ClavHigh && bus == OutputBus.FunkKeys) return "event:/Inst/FunkKeys/ClavHigh";
+        if (instrument == Instrument.CowSynth && bus == OutputBus.Chip) return "event:/Inst/Chip/CowSynth";
+        if (instrument == Instrument.DIGuitar && bus == OutputBus.Guitar) return "event:/Inst/Guitar/DIGuitar";
+        if (instrument == Instrument.DeepRootBass && bus == OutputBus.Bass) return "event:/Inst/Bass/DeepRootBass";
         if (instrument == Instrument.Drums && bus == OutputBus.MusicBed) return "event:/Inst/MusicBed/Drums";
         if (instrument == Instrument.Drums && bus == OutputBus.LatinPerc) return "event:/Inst/LatinPerc/Drums";
         if (instrument == Instrument.FMPiano && bus == OutputBus.Keys) return "event:/Inst/Keys/FMPiano";
+        if (instrument == Instrument.FatSaw && bus == OutputBus.Synth) return "event:/Inst/Synth/FatSaw";
         if (instrument == Instrument.FeatureMarimba && bus == OutputBus.Mallets) return "event:/Inst/Mallets/FeatureMarimba";
         if (instrument == Instrument.FeaturePerc && bus == OutputBus.Perc) return "event:/Inst/Perc/FeaturePerc";
         if (instrument == Instrument.FeverDrums && bus == OutputBus.MusicBed) return "event:/Inst/MusicBed/FeverDrums";
         if (instrument == Instrument.FeverLead && bus == OutputBus.Harmony) return "event:/Inst/Harmony/FeverLead";
         if (instrument == Instrument.FeverPluck && bus == OutputBus.Harmony) return "event:/Inst/Harmony/FeverPluck";
         if (instrument == Instrument.Flute && bus == OutputBus.Winds) return "event:/Inst/Winds/Flute";
+        if (instrument == Instrument.FormantBass && bus == OutputBus.Bass) return "event:/Inst/Bass/FormantBass";
+        if (instrument == Instrument.FunkTineMinor7 && bus == OutputBus.Keys) return "event:/Inst/Keys/FunkTineMinor7";
+        if (instrument == Instrument.FuzzPower && bus == OutputBus.Guitar) return "event:/Inst/Guitar/FuzzPower";
         if (instrument == Instrument.Glass && bus == OutputBus.KillChords) return "event:/Inst/KillChords/Glass";
+        if (instrument == Instrument.Glass && bus == OutputBus.Sfx) return "event:/Inst/Sfx/Glass";
         if (instrument == Instrument.GlassPad && bus == OutputBus.ComboPad) return "event:/Inst/ComboPad/GlassPad";
         if (instrument == Instrument.Glock && bus == OutputBus.Mallets) return "event:/Inst/Mallets/Glock";
         if (instrument == Instrument.Glock && bus == OutputBus.KillChords) return "event:/Inst/KillChords/Glock";
+        if (instrument == Instrument.Glock && bus == OutputBus.Sfx) return "event:/Inst/Sfx/Glock";
+        if (instrument == Instrument.Gong && bus == OutputBus.MusicBed) return "event:/Inst/MusicBed/Gong";
         if (instrument == Instrument.Guitar && bus == OutputBus.KillChords) return "event:/Inst/KillChords/Guitar";
         if (instrument == Instrument.Guitar && bus == OutputBus.FunkGuitar) return "event:/Inst/FunkGuitar/Guitar";
+        if (instrument == Instrument.Guitar && bus == OutputBus.Sfx) return "event:/Inst/Sfx/Guitar";
+        if (instrument == Instrument.GuitarHarmonic && bus == OutputBus.Guitar) return "event:/Inst/Guitar/GuitarHarmonic";
+        if (instrument == Instrument.HammerMinor && bus == OutputBus.Keys) return "event:/Inst/Keys/HammerMinor";
         if (instrument == Instrument.Harp && bus == OutputBus.KillChords) return "event:/Inst/KillChords/Harp";
+        if (instrument == Instrument.Harp && bus == OutputBus.Sfx) return "event:/Inst/Sfx/Harp";
+        if (instrument == Instrument.HighChoir && bus == OutputBus.Voice) return "event:/Inst/Voice/HighChoir";
         if (instrument == Instrument.Horn && bus == OutputBus.Winds) return "event:/Inst/Winds/Horn";
+        if (instrument == Instrument.HornSectionMinor && bus == OutputBus.Winds) return "event:/Inst/Winds/HornSectionMinor";
+        if (instrument == Instrument.HotBoxBass && bus == OutputBus.Bass) return "event:/Inst/Bass/HotBoxBass";
+        if (instrument == Instrument.JazzKit && bus == OutputBus.Perc) return "event:/Inst/Perc/JazzKit";
         if (instrument == Instrument.LaLa && bus == OutputBus.Voice) return "event:/Inst/Voice/LaLa";
+        if (instrument == Instrument.LofiBass && bus == OutputBus.Bass) return "event:/Inst/Bass/LofiBass";
+        if (instrument == Instrument.LofiKeys && bus == OutputBus.FunkKeys) return "event:/Inst/FunkKeys/LofiKeys";
+        if (instrument == Instrument.LofiKit && bus == OutputBus.MusicBed) return "event:/Inst/MusicBed/LofiKit";
         if (instrument == Instrument.Marimba && bus == OutputBus.KillChords) return "event:/Inst/KillChords/Marimba";
         if (instrument == Instrument.Marimba && bus == OutputBus.LatinMarimba) return "event:/Inst/LatinMarimba/Marimba";
+        if (instrument == Instrument.Marimba && bus == OutputBus.Sfx) return "event:/Inst/Sfx/Marimba";
         if (instrument == Instrument.Mbira && bus == OutputBus.Keys) return "event:/Inst/Keys/Mbira";
+        if (instrument == Instrument.OrganPower && bus == OutputBus.Keys) return "event:/Inst/Keys/OrganPower";
         if (instrument == Instrument.OrigBlue && bus == OutputBus.KillChords) return "event:/Inst/KillChords/OrigBlue";
+        if (instrument == Instrument.OrigBlue && bus == OutputBus.Sfx) return "event:/Inst/Sfx/OrigBlue";
         if (instrument == Instrument.OrigRed && bus == OutputBus.KillChords) return "event:/Inst/KillChords/OrigRed";
+        if (instrument == Instrument.OrigRed && bus == OutputBus.Sfx) return "event:/Inst/Sfx/OrigRed";
         if (instrument == Instrument.OrigYellow && bus == OutputBus.KillChords) return "event:/Inst/KillChords/OrigYellow";
+        if (instrument == Instrument.OrigYellow && bus == OutputBus.Sfx) return "event:/Inst/Sfx/OrigYellow";
         if (instrument == Instrument.Pluck && bus == OutputBus.Harmony) return "event:/Inst/Harmony/Pluck";
         if (instrument == Instrument.PowerChord && bus == OutputBus.Guitar) return "event:/Inst/Guitar/PowerChord";
+        if (instrument == Instrument.ResoPluck && bus == OutputBus.Keys) return "event:/Inst/Keys/ResoPluck";
+        if (instrument == Instrument.RockBass && bus == OutputBus.Bass) return "event:/Inst/Bass/RockBass";
+        if (instrument == Instrument.RockGuitar && bus == OutputBus.FunkGuitar) return "event:/Inst/FunkGuitar/RockGuitar";
+        if (instrument == Instrument.RockKit && bus == OutputBus.Perc) return "event:/Inst/Perc/RockKit";
+        if (instrument == Instrument.RockKit && bus == OutputBus.MusicBed) return "event:/Inst/MusicBed/RockKit";
         if (instrument == Instrument.Rubber && bus == OutputBus.Bass) return "event:/Inst/Bass/Rubber";
         if (instrument == Instrument.Sax && bus == OutputBus.Winds) return "event:/Inst/Winds/Sax";
         if (instrument == Instrument.ScreamLead && bus == OutputBus.Synth) return "event:/Inst/Synth/ScreamLead";
+        if (instrument == Instrument.ScreamerBass && bus == OutputBus.Bass) return "event:/Inst/Bass/ScreamerBass";
         if (instrument == Instrument.SineSub && bus == OutputBus.MusicBed) return "event:/Inst/MusicBed/SineSub";
         if (instrument == Instrument.SineSub && bus == OutputBus.TensionSub) return "event:/Inst/TensionSub/SineSub";
         if (instrument == Instrument.SpikeClick && bus == OutputBus.KillChords) return "event:/Inst/KillChords/SpikeClick";
@@ -179,13 +249,18 @@ public static class InstrumentTable
         if (instrument == Instrument.SpikeClick && bus == OutputBus.MusicBed) return "event:/Inst/MusicBed/SpikeClick";
         if (instrument == Instrument.SpikeClick && bus == OutputBus.Bass) return "event:/Inst/Bass/SpikeClick";
         if (instrument == Instrument.Strings && bus == OutputBus.TensionStrings) return "event:/Inst/TensionStrings/Strings";
+        if (instrument == Instrument.StrumMinor && bus == OutputBus.Guitar) return "event:/Inst/Guitar/StrumMinor";
         if (instrument == Instrument.Sub && bus == OutputBus.KillChords) return "event:/Inst/KillChords/Sub";
+        if (instrument == Instrument.SynthFlute && bus == OutputBus.Winds) return "event:/Inst/Winds/SynthFlute";
+        if (instrument == Instrument.Thunder && bus == OutputBus.MusicBed) return "event:/Inst/MusicBed/Thunder";
         if (instrument == Instrument.TinePiano && bus == OutputBus.Keys) return "event:/Inst/Keys/TinePiano";
         if (instrument == Instrument.Trombone && bus == OutputBus.Winds) return "event:/Inst/Winds/Trombone";
         if (instrument == Instrument.Trumpet && bus == OutputBus.Trumpet) return "event:/Inst/Trumpet/Trumpet";
         if (instrument == Instrument.TrumpetSustain && bus == OutputBus.Trumpet) return "event:/Inst/Trumpet/TrumpetSustain";
         if (instrument == Instrument.Twang && bus == OutputBus.Guitar) return "event:/Inst/Guitar/Twang";
+        if (instrument == Instrument.VibeMallet && bus == OutputBus.Keys) return "event:/Inst/Keys/VibeMallet";
         if (instrument == Instrument.Vibes && bus == OutputBus.KillChords) return "event:/Inst/KillChords/Vibes";
+        if (instrument == Instrument.Vibes && bus == OutputBus.Sfx) return "event:/Inst/Sfx/Vibes";
         if (instrument == Instrument.Whistle && bus == OutputBus.Whistle) return "event:/Inst/Whistle/Whistle";
         if (instrument == Instrument.Xylo && bus == OutputBus.Mallets) return "event:/Inst/Mallets/Xylo";
         return null;
@@ -350,6 +425,26 @@ public static class InstrumentTable
             }
             return false;
         }
+        if (instrument == Instrument.Bells && bus == OutputBus.Sfx)
+        {
+            switch (midi)
+            {
+                case 68: return true;
+                case 69: return true;
+                case 70: return true;
+                case 71: return true;
+                case 72: return true;
+                case 73: return true;
+                case 74: return true;
+                case 75: return true;
+                case 76: return true;
+                case 77: return true;
+                case 78: return true;
+                case 79: return true;
+                case 80: return true;
+            }
+            return false;
+        }
         if (instrument == Instrument.Brass && bus == OutputBus.KillChords)
         {
             switch (midi)
@@ -371,6 +466,65 @@ public static class InstrumentTable
                 case 74: return true;
                 case 76: return true;
                 case 79: return true;
+            }
+            return false;
+        }
+        if (instrument == Instrument.Brass && bus == OutputBus.Sfx)
+        {
+            switch (midi)
+            {
+                case 56: return true;
+                case 57: return true;
+                case 58: return true;
+                case 59: return true;
+                case 60: return true;
+                case 61: return true;
+                case 62: return true;
+                case 63: return true;
+                case 64: return true;
+                case 65: return true;
+                case 66: return true;
+                case 67: return true;
+                case 68: return true;
+            }
+            return false;
+        }
+        if (instrument == Instrument.BreathFlute && bus == OutputBus.Winds)
+        {
+            switch (midi)
+            {
+                case 62: return true;
+                case 64: return true;
+                case 65: return true;
+                case 67: return true;
+                case 69: return true;
+                case 71: return true;
+                case 72: return true;
+                case 74: return true;
+                case 76: return true;
+                case 77: return true;
+                case 79: return true;
+                case 81: return true;
+            }
+            return false;
+        }
+        if (instrument == Instrument.ChipArpMajor && bus == OutputBus.Chip)
+        {
+            switch (midi)
+            {
+                case 53: return true;
+                case 55: return true;
+                case 60: return true;
+            }
+            return false;
+        }
+        if (instrument == Instrument.ChipArpMinor && bus == OutputBus.Chip)
+        {
+            switch (midi)
+            {
+                case 52: return true;
+                case 57: return true;
+                case 62: return true;
             }
             return false;
         }
@@ -503,6 +657,26 @@ public static class InstrumentTable
             }
             return false;
         }
+        if (instrument == Instrument.Clav && bus == OutputBus.Sfx)
+        {
+            switch (midi)
+            {
+                case 68: return true;
+                case 69: return true;
+                case 70: return true;
+                case 71: return true;
+                case 72: return true;
+                case 73: return true;
+                case 74: return true;
+                case 75: return true;
+                case 76: return true;
+                case 77: return true;
+                case 78: return true;
+                case 79: return true;
+                case 80: return true;
+            }
+            return false;
+        }
         if (instrument == Instrument.ClavHigh && bus == OutputBus.FunkKeys)
         {
             switch (midi)
@@ -513,6 +687,77 @@ public static class InstrumentTable
                 case 77: return true;
                 case 79: return true;
                 case 81: return true;
+            }
+            return false;
+        }
+        if (instrument == Instrument.CowSynth && bus == OutputBus.Chip)
+        {
+            switch (midi)
+            {
+                case 64: return true;
+                case 65: return true;
+                case 67: return true;
+                case 69: return true;
+                case 71: return true;
+                case 72: return true;
+                case 74: return true;
+                case 76: return true;
+                case 77: return true;
+                case 79: return true;
+                case 81: return true;
+                case 83: return true;
+                case 84: return true;
+                case 86: return true;
+                case 88: return true;
+            }
+            return false;
+        }
+        if (instrument == Instrument.DIGuitar && bus == OutputBus.Guitar)
+        {
+            switch (midi)
+            {
+                case 40: return true;
+                case 41: return true;
+                case 43: return true;
+                case 45: return true;
+                case 47: return true;
+                case 48: return true;
+                case 50: return true;
+                case 52: return true;
+                case 53: return true;
+                case 55: return true;
+                case 57: return true;
+                case 59: return true;
+                case 60: return true;
+                case 62: return true;
+                case 64: return true;
+                case 65: return true;
+                case 67: return true;
+                case 69: return true;
+                case 71: return true;
+                case 72: return true;
+                case 74: return true;
+                case 76: return true;
+            }
+            return false;
+        }
+        if (instrument == Instrument.DeepRootBass && bus == OutputBus.Bass)
+        {
+            switch (midi)
+            {
+                case 28: return true;
+                case 29: return true;
+                case 31: return true;
+                case 33: return true;
+                case 35: return true;
+                case 36: return true;
+                case 38: return true;
+                case 40: return true;
+                case 41: return true;
+                case 43: return true;
+                case 45: return true;
+                case 48: return true;
+                case 50: return true;
             }
             return false;
         }
@@ -562,6 +807,26 @@ public static class InstrumentTable
             }
             return false;
         }
+        if (instrument == Instrument.FatSaw && bus == OutputBus.Synth)
+        {
+            switch (midi)
+            {
+                case 60: return true;
+                case 62: return true;
+                case 64: return true;
+                case 65: return true;
+                case 67: return true;
+                case 69: return true;
+                case 71: return true;
+                case 72: return true;
+                case 74: return true;
+                case 76: return true;
+                case 77: return true;
+                case 79: return true;
+                case 81: return true;
+            }
+            return false;
+        }
         if (instrument == Instrument.FeatureMarimba && bus == OutputBus.Mallets)
         {
             switch (midi)
@@ -590,9 +855,11 @@ public static class InstrumentTable
             switch (midi)
             {
                 case 45: return true;
+                case 53: return true;
                 case 54: return true;
                 case 55: return true;
                 case 56: return true;
+                case 58: return true;
                 case 60: return true;
                 case 61: return true;
                 case 62: return true;
@@ -606,11 +873,22 @@ public static class InstrumentTable
                 case 75: return true;
                 case 76: return true;
                 case 77: return true;
+                case 78: return true;
                 case 80: return true;
                 case 81: return true;
                 case 83: return true;
                 case 84: return true;
+                case 85: return true;
                 case 86: return true;
+                case 87: return true;
+                case 88: return true;
+                case 89: return true;
+                case 90: return true;
+                case 91: return true;
+                case 92: return true;
+                case 94: return true;
+                case 95: return true;
+                case 96: return true;
             }
             return false;
         }
@@ -716,6 +994,54 @@ public static class InstrumentTable
             }
             return false;
         }
+        if (instrument == Instrument.FormantBass && bus == OutputBus.Bass)
+        {
+            switch (midi)
+            {
+                case 28: return true;
+                case 29: return true;
+                case 31: return true;
+                case 33: return true;
+                case 35: return true;
+                case 36: return true;
+                case 38: return true;
+                case 40: return true;
+                case 41: return true;
+                case 43: return true;
+                case 45: return true;
+                case 48: return true;
+                case 50: return true;
+            }
+            return false;
+        }
+        if (instrument == Instrument.FunkTineMinor7 && bus == OutputBus.Keys)
+        {
+            switch (midi)
+            {
+                case 50: return true;
+                case 52: return true;
+                case 57: return true;
+            }
+            return false;
+        }
+        if (instrument == Instrument.FuzzPower && bus == OutputBus.Guitar)
+        {
+            switch (midi)
+            {
+                case 40: return true;
+                case 41: return true;
+                case 43: return true;
+                case 45: return true;
+                case 47: return true;
+                case 48: return true;
+                case 50: return true;
+                case 52: return true;
+                case 53: return true;
+                case 55: return true;
+                case 57: return true;
+            }
+            return false;
+        }
         if (instrument == Instrument.Glass && bus == OutputBus.KillChords)
         {
             switch (midi)
@@ -737,6 +1063,26 @@ public static class InstrumentTable
                 case 74: return true;
                 case 76: return true;
                 case 79: return true;
+            }
+            return false;
+        }
+        if (instrument == Instrument.Glass && bus == OutputBus.Sfx)
+        {
+            switch (midi)
+            {
+                case 56: return true;
+                case 57: return true;
+                case 58: return true;
+                case 59: return true;
+                case 60: return true;
+                case 61: return true;
+                case 62: return true;
+                case 63: return true;
+                case 64: return true;
+                case 65: return true;
+                case 66: return true;
+                case 67: return true;
+                case 68: return true;
             }
             return false;
         }
@@ -808,6 +1154,34 @@ public static class InstrumentTable
             }
             return false;
         }
+        if (instrument == Instrument.Glock && bus == OutputBus.Sfx)
+        {
+            switch (midi)
+            {
+                case 80: return true;
+                case 81: return true;
+                case 82: return true;
+                case 83: return true;
+                case 84: return true;
+                case 85: return true;
+                case 86: return true;
+                case 87: return true;
+                case 88: return true;
+                case 89: return true;
+                case 90: return true;
+                case 91: return true;
+                case 92: return true;
+            }
+            return false;
+        }
+        if (instrument == Instrument.Gong && bus == OutputBus.MusicBed)
+        {
+            switch (midi)
+            {
+                case 24: return true;
+            }
+            return false;
+        }
         if (instrument == Instrument.Guitar && bus == OutputBus.KillChords)
         {
             switch (midi)
@@ -844,6 +1218,65 @@ public static class InstrumentTable
             }
             return false;
         }
+        if (instrument == Instrument.Guitar && bus == OutputBus.Sfx)
+        {
+            switch (midi)
+            {
+                case 44: return true;
+                case 45: return true;
+                case 46: return true;
+                case 47: return true;
+                case 48: return true;
+                case 49: return true;
+                case 50: return true;
+                case 51: return true;
+                case 52: return true;
+                case 53: return true;
+                case 54: return true;
+                case 55: return true;
+                case 56: return true;
+                case 57: return true;
+                case 58: return true;
+                case 59: return true;
+                case 60: return true;
+                case 61: return true;
+                case 62: return true;
+                case 63: return true;
+                case 64: return true;
+                case 65: return true;
+                case 66: return true;
+                case 67: return true;
+                case 68: return true;
+            }
+            return false;
+        }
+        if (instrument == Instrument.GuitarHarmonic && bus == OutputBus.Guitar)
+        {
+            switch (midi)
+            {
+                case 64: return true;
+                case 65: return true;
+                case 67: return true;
+                case 69: return true;
+                case 72: return true;
+                case 74: return true;
+                case 76: return true;
+                case 77: return true;
+                case 79: return true;
+                case 81: return true;
+            }
+            return false;
+        }
+        if (instrument == Instrument.HammerMinor && bus == OutputBus.Keys)
+        {
+            switch (midi)
+            {
+                case 52: return true;
+                case 57: return true;
+                case 62: return true;
+            }
+            return false;
+        }
         if (instrument == Instrument.Harp && bus == OutputBus.KillChords)
         {
             switch (midi)
@@ -868,6 +1301,55 @@ public static class InstrumentTable
             }
             return false;
         }
+        if (instrument == Instrument.Harp && bus == OutputBus.Sfx)
+        {
+            switch (midi)
+            {
+                case 56: return true;
+                case 57: return true;
+                case 58: return true;
+                case 59: return true;
+                case 60: return true;
+                case 61: return true;
+                case 62: return true;
+                case 63: return true;
+                case 64: return true;
+                case 65: return true;
+                case 66: return true;
+                case 67: return true;
+                case 68: return true;
+                case 69: return true;
+                case 70: return true;
+                case 71: return true;
+                case 72: return true;
+                case 73: return true;
+                case 74: return true;
+                case 75: return true;
+                case 76: return true;
+                case 77: return true;
+                case 78: return true;
+                case 79: return true;
+                case 80: return true;
+            }
+            return false;
+        }
+        if (instrument == Instrument.HighChoir && bus == OutputBus.Voice)
+        {
+            switch (midi)
+            {
+                case 67: return true;
+                case 69: return true;
+                case 71: return true;
+                case 72: return true;
+                case 74: return true;
+                case 76: return true;
+                case 77: return true;
+                case 79: return true;
+                case 81: return true;
+                case 83: return true;
+            }
+            return false;
+        }
         if (instrument == Instrument.Horn && bus == OutputBus.Winds)
         {
             switch (midi)
@@ -883,6 +1365,49 @@ public static class InstrumentTable
                 case 69: return true;
                 case 71: return true;
                 case 72: return true;
+            }
+            return false;
+        }
+        if (instrument == Instrument.HornSectionMinor && bus == OutputBus.Winds)
+        {
+            switch (midi)
+            {
+                case 52: return true;
+                case 57: return true;
+                case 62: return true;
+            }
+            return false;
+        }
+        if (instrument == Instrument.HotBoxBass && bus == OutputBus.Bass)
+        {
+            switch (midi)
+            {
+                case 28: return true;
+                case 29: return true;
+                case 31: return true;
+                case 33: return true;
+                case 35: return true;
+                case 36: return true;
+                case 38: return true;
+                case 40: return true;
+                case 41: return true;
+                case 43: return true;
+                case 45: return true;
+                case 48: return true;
+                case 50: return true;
+            }
+            return false;
+        }
+        if (instrument == Instrument.JazzKit && bus == OutputBus.Perc)
+        {
+            switch (midi)
+            {
+                case 37: return true;
+                case 43: return true;
+                case 44: return true;
+                case 48: return true;
+                case 51: return true;
+                case 53: return true;
             }
             return false;
         }
@@ -902,6 +1427,48 @@ public static class InstrumentTable
                 case 72: return true;
                 case 74: return true;
                 case 76: return true;
+            }
+            return false;
+        }
+        if (instrument == Instrument.LofiBass && bus == OutputBus.Bass)
+        {
+            switch (midi)
+            {
+                case 28: return true;
+                case 29: return true;
+                case 31: return true;
+                case 33: return true;
+                case 35: return true;
+                case 36: return true;
+                case 38: return true;
+            }
+            return false;
+        }
+        if (instrument == Instrument.LofiKeys && bus == OutputBus.FunkKeys)
+        {
+            switch (midi)
+            {
+                case 57: return true;
+                case 59: return true;
+                case 60: return true;
+                case 62: return true;
+                case 64: return true;
+                case 65: return true;
+                case 67: return true;
+                case 69: return true;
+                case 71: return true;
+            }
+            return false;
+        }
+        if (instrument == Instrument.LofiKit && bus == OutputBus.MusicBed)
+        {
+            switch (midi)
+            {
+                case 36: return true;
+                case 37: return true;
+                case 38: return true;
+                case 42: return true;
+                case 46: return true;
             }
             return false;
         }
@@ -945,6 +1512,26 @@ public static class InstrumentTable
             }
             return false;
         }
+        if (instrument == Instrument.Marimba && bus == OutputBus.Sfx)
+        {
+            switch (midi)
+            {
+                case 56: return true;
+                case 57: return true;
+                case 58: return true;
+                case 59: return true;
+                case 60: return true;
+                case 61: return true;
+                case 62: return true;
+                case 63: return true;
+                case 64: return true;
+                case 65: return true;
+                case 66: return true;
+                case 67: return true;
+                case 68: return true;
+            }
+            return false;
+        }
         if (instrument == Instrument.Mbira && bus == OutputBus.Keys)
         {
             switch (midi)
@@ -963,6 +1550,21 @@ public static class InstrumentTable
                 case 81: return true;
                 case 84: return true;
                 case 86: return true;
+            }
+            return false;
+        }
+        if (instrument == Instrument.OrganPower && bus == OutputBus.Keys)
+        {
+            switch (midi)
+            {
+                case 43: return true;
+                case 45: return true;
+                case 48: return true;
+                case 50: return true;
+                case 52: return true;
+                case 53: return true;
+                case 55: return true;
+                case 60: return true;
             }
             return false;
         }
@@ -990,6 +1592,38 @@ public static class InstrumentTable
             }
             return false;
         }
+        if (instrument == Instrument.OrigBlue && bus == OutputBus.Sfx)
+        {
+            switch (midi)
+            {
+                case 44: return true;
+                case 45: return true;
+                case 46: return true;
+                case 47: return true;
+                case 48: return true;
+                case 49: return true;
+                case 50: return true;
+                case 51: return true;
+                case 52: return true;
+                case 53: return true;
+                case 54: return true;
+                case 55: return true;
+                case 56: return true;
+                case 57: return true;
+                case 58: return true;
+                case 59: return true;
+                case 60: return true;
+                case 61: return true;
+                case 62: return true;
+                case 63: return true;
+                case 64: return true;
+                case 65: return true;
+                case 66: return true;
+                case 67: return true;
+                case 68: return true;
+            }
+            return false;
+        }
         if (instrument == Instrument.OrigRed && bus == OutputBus.KillChords)
         {
             switch (midi)
@@ -1014,6 +1648,26 @@ public static class InstrumentTable
             }
             return false;
         }
+        if (instrument == Instrument.OrigRed && bus == OutputBus.Sfx)
+        {
+            switch (midi)
+            {
+                case 56: return true;
+                case 57: return true;
+                case 58: return true;
+                case 59: return true;
+                case 60: return true;
+                case 61: return true;
+                case 62: return true;
+                case 63: return true;
+                case 64: return true;
+                case 65: return true;
+                case 66: return true;
+                case 67: return true;
+                case 68: return true;
+            }
+            return false;
+        }
         if (instrument == Instrument.OrigYellow && bus == OutputBus.KillChords)
         {
             switch (midi)
@@ -1035,6 +1689,26 @@ public static class InstrumentTable
                 case 74: return true;
                 case 76: return true;
                 case 79: return true;
+            }
+            return false;
+        }
+        if (instrument == Instrument.OrigYellow && bus == OutputBus.Sfx)
+        {
+            switch (midi)
+            {
+                case 56: return true;
+                case 57: return true;
+                case 58: return true;
+                case 59: return true;
+                case 60: return true;
+                case 61: return true;
+                case 62: return true;
+                case 63: return true;
+                case 64: return true;
+                case 65: return true;
+                case 66: return true;
+                case 67: return true;
+                case 68: return true;
             }
             return false;
         }
@@ -1071,6 +1745,85 @@ public static class InstrumentTable
                 case 45: return true;
                 case 48: return true;
                 case 50: return true;
+            }
+            return false;
+        }
+        if (instrument == Instrument.ResoPluck && bus == OutputBus.Keys)
+        {
+            switch (midi)
+            {
+                case 52: return true;
+                case 53: return true;
+                case 55: return true;
+                case 57: return true;
+                case 59: return true;
+                case 60: return true;
+                case 62: return true;
+                case 64: return true;
+                case 65: return true;
+                case 67: return true;
+                case 69: return true;
+                case 71: return true;
+                case 72: return true;
+                case 74: return true;
+                case 76: return true;
+                case 77: return true;
+                case 79: return true;
+                case 81: return true;
+            }
+            return false;
+        }
+        if (instrument == Instrument.RockBass && bus == OutputBus.Bass)
+        {
+            switch (midi)
+            {
+                case 28: return true;
+                case 29: return true;
+                case 31: return true;
+                case 33: return true;
+                case 36: return true;
+                case 38: return true;
+            }
+            return false;
+        }
+        if (instrument == Instrument.RockGuitar && bus == OutputBus.FunkGuitar)
+        {
+            switch (midi)
+            {
+                case 40: return true;
+                case 41: return true;
+                case 43: return true;
+                case 45: return true;
+                case 48: return true;
+                case 50: return true;
+            }
+            return false;
+        }
+        if (instrument == Instrument.RockKit && bus == OutputBus.Perc)
+        {
+            switch (midi)
+            {
+                case 36: return true;
+                case 40: return true;
+                case 41: return true;
+                case 43: return true;
+                case 47: return true;
+                case 49: return true;
+            }
+            return false;
+        }
+        if (instrument == Instrument.RockKit && bus == OutputBus.MusicBed)
+        {
+            switch (midi)
+            {
+                case 36: return true;
+                case 38: return true;
+                case 41: return true;
+                case 42: return true;
+                case 43: return true;
+                case 46: return true;
+                case 47: return true;
+                case 49: return true;
             }
             return false;
         }
@@ -1140,6 +1893,26 @@ public static class InstrumentTable
                 case 77: return true;
                 case 79: return true;
                 case 81: return true;
+            }
+            return false;
+        }
+        if (instrument == Instrument.ScreamerBass && bus == OutputBus.Bass)
+        {
+            switch (midi)
+            {
+                case 28: return true;
+                case 29: return true;
+                case 31: return true;
+                case 33: return true;
+                case 35: return true;
+                case 36: return true;
+                case 38: return true;
+                case 40: return true;
+                case 41: return true;
+                case 43: return true;
+                case 45: return true;
+                case 48: return true;
+                case 50: return true;
             }
             return false;
         }
@@ -1223,6 +1996,16 @@ public static class InstrumentTable
             }
             return false;
         }
+        if (instrument == Instrument.StrumMinor && bus == OutputBus.Guitar)
+        {
+            switch (midi)
+            {
+                case 40: return true;
+                case 45: return true;
+                case 50: return true;
+            }
+            return false;
+        }
         if (instrument == Instrument.Sub && bus == OutputBus.KillChords)
         {
             switch (midi)
@@ -1233,6 +2016,32 @@ public static class InstrumentTable
                 case 45: return true;
                 case 48: return true;
                 case 50: return true;
+            }
+            return false;
+        }
+        if (instrument == Instrument.SynthFlute && bus == OutputBus.Winds)
+        {
+            switch (midi)
+            {
+                case 64: return true;
+                case 65: return true;
+                case 67: return true;
+                case 69: return true;
+                case 71: return true;
+                case 72: return true;
+                case 74: return true;
+                case 76: return true;
+                case 77: return true;
+                case 79: return true;
+                case 81: return true;
+            }
+            return false;
+        }
+        if (instrument == Instrument.Thunder && bus == OutputBus.MusicBed)
+        {
+            switch (midi)
+            {
+                case 36: return true;
             }
             return false;
         }
@@ -1337,6 +2146,28 @@ public static class InstrumentTable
             }
             return false;
         }
+        if (instrument == Instrument.VibeMallet && bus == OutputBus.Keys)
+        {
+            switch (midi)
+            {
+                case 55: return true;
+                case 57: return true;
+                case 59: return true;
+                case 60: return true;
+                case 62: return true;
+                case 64: return true;
+                case 65: return true;
+                case 67: return true;
+                case 69: return true;
+                case 71: return true;
+                case 72: return true;
+                case 74: return true;
+                case 76: return true;
+                case 77: return true;
+                case 79: return true;
+            }
+            return false;
+        }
         if (instrument == Instrument.Vibes && bus == OutputBus.KillChords)
         {
             switch (midi)
@@ -1358,6 +2189,38 @@ public static class InstrumentTable
                 case 74: return true;
                 case 76: return true;
                 case 79: return true;
+            }
+            return false;
+        }
+        if (instrument == Instrument.Vibes && bus == OutputBus.Sfx)
+        {
+            switch (midi)
+            {
+                case 56: return true;
+                case 57: return true;
+                case 58: return true;
+                case 59: return true;
+                case 60: return true;
+                case 61: return true;
+                case 62: return true;
+                case 63: return true;
+                case 64: return true;
+                case 65: return true;
+                case 66: return true;
+                case 67: return true;
+                case 68: return true;
+                case 69: return true;
+                case 70: return true;
+                case 71: return true;
+                case 72: return true;
+                case 73: return true;
+                case 74: return true;
+                case 75: return true;
+                case 76: return true;
+                case 77: return true;
+                case 78: return true;
+                case 79: return true;
+                case 80: return true;
             }
             return false;
         }
@@ -1425,43 +2288,81 @@ public static class InstrumentTable
         if (instrument == Instrument.Bells && bus == OutputBus.KillChords) return 0.12;
         if (instrument == Instrument.Bells && bus == OutputBus.Harmony) return 0.005;
         if (instrument == Instrument.Bells && bus == OutputBus.DreamyBells) return 0.005;
+        if (instrument == Instrument.Bells && bus == OutputBus.Sfx) return 0.005;
         if (instrument == Instrument.Brass && bus == OutputBus.KillChords) return 0.12;
+        if (instrument == Instrument.Brass && bus == OutputBus.Sfx) return 0.005;
+        if (instrument == Instrument.BreathFlute && bus == OutputBus.Winds) return 0.005;
+        if (instrument == Instrument.ChipArpMajor && bus == OutputBus.Chip) return 0.005;
+        if (instrument == Instrument.ChipArpMinor && bus == OutputBus.Chip) return 0.005;
         if (instrument == Instrument.ChipBass && bus == OutputBus.Chip) return 0.005;
         if (instrument == Instrument.ChipLead && bus == OutputBus.Chip) return 0.005;
         if (instrument == Instrument.ChipPluck && bus == OutputBus.Chip) return 0.005;
         if (instrument == Instrument.Choir && bus == OutputBus.DreamyChoir) return 0.005;
         if (instrument == Instrument.Clarinet && bus == OutputBus.Winds) return 0.005;
         if (instrument == Instrument.Clav && bus == OutputBus.KillChords) return 0.12;
+        if (instrument == Instrument.Clav && bus == OutputBus.Sfx) return 0.005;
         if (instrument == Instrument.ClavHigh && bus == OutputBus.FunkKeys) return 0.005;
+        if (instrument == Instrument.CowSynth && bus == OutputBus.Chip) return 0.005;
+        if (instrument == Instrument.DIGuitar && bus == OutputBus.Guitar) return 0.005;
+        if (instrument == Instrument.DeepRootBass && bus == OutputBus.Bass) return 0.005;
         if (instrument == Instrument.Drums && bus == OutputBus.MusicBed) return 0.005;
         if (instrument == Instrument.Drums && bus == OutputBus.LatinPerc) return 0.005;
         if (instrument == Instrument.FMPiano && bus == OutputBus.Keys) return 0.005;
+        if (instrument == Instrument.FatSaw && bus == OutputBus.Synth) return 0.005;
         if (instrument == Instrument.FeatureMarimba && bus == OutputBus.Mallets) return 0.005;
         if (instrument == Instrument.FeaturePerc && bus == OutputBus.Perc) return 0.005;
         if (instrument == Instrument.FeverDrums && bus == OutputBus.MusicBed) return 0.005;
         if (instrument == Instrument.FeverLead && bus == OutputBus.Harmony) return 0.005;
         if (instrument == Instrument.FeverPluck && bus == OutputBus.Harmony) return 0.005;
         if (instrument == Instrument.Flute && bus == OutputBus.Winds) return 0.005;
+        if (instrument == Instrument.FormantBass && bus == OutputBus.Bass) return 0.005;
+        if (instrument == Instrument.FunkTineMinor7 && bus == OutputBus.Keys) return 0.005;
+        if (instrument == Instrument.FuzzPower && bus == OutputBus.Guitar) return 0.005;
         if (instrument == Instrument.Glass && bus == OutputBus.KillChords) return 0.12;
+        if (instrument == Instrument.Glass && bus == OutputBus.Sfx) return 0.005;
         if (instrument == Instrument.GlassPad && bus == OutputBus.ComboPad) return 0.005;
         if (instrument == Instrument.Glock && bus == OutputBus.Mallets) return 0.005;
         if (instrument == Instrument.Glock && bus == OutputBus.KillChords) return 0.12;
+        if (instrument == Instrument.Glock && bus == OutputBus.Sfx) return 0.005;
+        if (instrument == Instrument.Gong && bus == OutputBus.MusicBed) return 0.005;
         if (instrument == Instrument.Guitar && bus == OutputBus.KillChords) return 0.12;
         if (instrument == Instrument.Guitar && bus == OutputBus.FunkGuitar) return 0.005;
+        if (instrument == Instrument.Guitar && bus == OutputBus.Sfx) return 0.005;
+        if (instrument == Instrument.GuitarHarmonic && bus == OutputBus.Guitar) return 0.005;
+        if (instrument == Instrument.HammerMinor && bus == OutputBus.Keys) return 0.005;
         if (instrument == Instrument.Harp && bus == OutputBus.KillChords) return 0.12;
+        if (instrument == Instrument.Harp && bus == OutputBus.Sfx) return 0.005;
+        if (instrument == Instrument.HighChoir && bus == OutputBus.Voice) return 0.005;
         if (instrument == Instrument.Horn && bus == OutputBus.Winds) return 0.005;
+        if (instrument == Instrument.HornSectionMinor && bus == OutputBus.Winds) return 0.005;
+        if (instrument == Instrument.HotBoxBass && bus == OutputBus.Bass) return 0.005;
+        if (instrument == Instrument.JazzKit && bus == OutputBus.Perc) return 0.005;
         if (instrument == Instrument.LaLa && bus == OutputBus.Voice) return 0.005;
+        if (instrument == Instrument.LofiBass && bus == OutputBus.Bass) return 0.005;
+        if (instrument == Instrument.LofiKeys && bus == OutputBus.FunkKeys) return 0.005;
+        if (instrument == Instrument.LofiKit && bus == OutputBus.MusicBed) return 0.005;
         if (instrument == Instrument.Marimba && bus == OutputBus.KillChords) return 0.12;
         if (instrument == Instrument.Marimba && bus == OutputBus.LatinMarimba) return 0.005;
+        if (instrument == Instrument.Marimba && bus == OutputBus.Sfx) return 0.005;
         if (instrument == Instrument.Mbira && bus == OutputBus.Keys) return 0.005;
+        if (instrument == Instrument.OrganPower && bus == OutputBus.Keys) return 0.005;
         if (instrument == Instrument.OrigBlue && bus == OutputBus.KillChords) return 0.12;
+        if (instrument == Instrument.OrigBlue && bus == OutputBus.Sfx) return 0.005;
         if (instrument == Instrument.OrigRed && bus == OutputBus.KillChords) return 0.12;
+        if (instrument == Instrument.OrigRed && bus == OutputBus.Sfx) return 0.005;
         if (instrument == Instrument.OrigYellow && bus == OutputBus.KillChords) return 0.12;
+        if (instrument == Instrument.OrigYellow && bus == OutputBus.Sfx) return 0.005;
         if (instrument == Instrument.Pluck && bus == OutputBus.Harmony) return 0.005;
         if (instrument == Instrument.PowerChord && bus == OutputBus.Guitar) return 0.005;
+        if (instrument == Instrument.ResoPluck && bus == OutputBus.Keys) return 0.005;
+        if (instrument == Instrument.RockBass && bus == OutputBus.Bass) return 0.005;
+        if (instrument == Instrument.RockGuitar && bus == OutputBus.FunkGuitar) return 0.005;
+        if (instrument == Instrument.RockKit && bus == OutputBus.Perc) return 0.005;
+        if (instrument == Instrument.RockKit && bus == OutputBus.MusicBed) return 0.005;
         if (instrument == Instrument.Rubber && bus == OutputBus.Bass) return 0.005;
         if (instrument == Instrument.Sax && bus == OutputBus.Winds) return 0.005;
         if (instrument == Instrument.ScreamLead && bus == OutputBus.Synth) return 0.005;
+        if (instrument == Instrument.ScreamerBass && bus == OutputBus.Bass) return 0.005;
         if (instrument == Instrument.SineSub && bus == OutputBus.MusicBed) return 0.005;
         if (instrument == Instrument.SineSub && bus == OutputBus.TensionSub) return 0.005;
         if (instrument == Instrument.SpikeClick && bus == OutputBus.KillChords) return 0.12;
@@ -1470,13 +2371,18 @@ public static class InstrumentTable
         if (instrument == Instrument.SpikeClick && bus == OutputBus.MusicBed) return 0.005;
         if (instrument == Instrument.SpikeClick && bus == OutputBus.Bass) return 0.005;
         if (instrument == Instrument.Strings && bus == OutputBus.TensionStrings) return 0.005;
+        if (instrument == Instrument.StrumMinor && bus == OutputBus.Guitar) return 0.005;
         if (instrument == Instrument.Sub && bus == OutputBus.KillChords) return 0.12;
+        if (instrument == Instrument.SynthFlute && bus == OutputBus.Winds) return 0.005;
+        if (instrument == Instrument.Thunder && bus == OutputBus.MusicBed) return 0.005;
         if (instrument == Instrument.TinePiano && bus == OutputBus.Keys) return 0.005;
         if (instrument == Instrument.Trombone && bus == OutputBus.Winds) return 0.005;
         if (instrument == Instrument.Trumpet && bus == OutputBus.Trumpet) return 0.005;
         if (instrument == Instrument.TrumpetSustain && bus == OutputBus.Trumpet) return 0.005;
         if (instrument == Instrument.Twang && bus == OutputBus.Guitar) return 0.005;
+        if (instrument == Instrument.VibeMallet && bus == OutputBus.Keys) return 0.005;
         if (instrument == Instrument.Vibes && bus == OutputBus.KillChords) return 0.12;
+        if (instrument == Instrument.Vibes && bus == OutputBus.Sfx) return 0.005;
         if (instrument == Instrument.Whistle && bus == OutputBus.Whistle) return 0.005;
         if (instrument == Instrument.Xylo && bus == OutputBus.Mallets) return 0.005;
         return 0.0;
@@ -1497,53 +2403,94 @@ public static class InstrumentTable
         if (instrument == Instrument.Bells && bus == OutputBus.KillChords) return 1;
         if (instrument == Instrument.Bells && bus == OutputBus.Harmony) return 1;
         if (instrument == Instrument.Bells && bus == OutputBus.DreamyBells) return 1;
+        if (instrument == Instrument.Bells && bus == OutputBus.Sfx) return 1;
         if (instrument == Instrument.Brass && bus == OutputBus.KillChords) return 1;
+        if (instrument == Instrument.Brass && bus == OutputBus.Sfx) return 1;
+        if (instrument == Instrument.BreathFlute && bus == OutputBus.Winds) return 1;
+        if (instrument == Instrument.ChipArpMajor && bus == OutputBus.Chip) return 1;
+        if (instrument == Instrument.ChipArpMinor && bus == OutputBus.Chip) return 1;
         if (instrument == Instrument.ChipBass && bus == OutputBus.Chip) return 1;
         if (instrument == Instrument.ChipLead && bus == OutputBus.Chip) return 1;
         if (instrument == Instrument.ChipPluck && bus == OutputBus.Chip) return 1;
         if (instrument == Instrument.Choir && bus == OutputBus.DreamyChoir) return 1;
         if (instrument == Instrument.Clarinet && bus == OutputBus.Winds) return 1;
         if (instrument == Instrument.Clav && bus == OutputBus.KillChords) return 1;
+        if (instrument == Instrument.Clav && bus == OutputBus.Sfx) return 1;
         if (instrument == Instrument.ClavHigh && bus == OutputBus.FunkKeys) return 1;
+        if (instrument == Instrument.CowSynth && bus == OutputBus.Chip) return 1;
+        if (instrument == Instrument.DIGuitar && bus == OutputBus.Guitar) return 1;
+        if (instrument == Instrument.DeepRootBass && bus == OutputBus.Bass) return 1;
         if (instrument == Instrument.Drums && bus == OutputBus.MusicBed) return 1;
         if (instrument == Instrument.Drums && bus == OutputBus.LatinPerc) return 1;
         if (instrument == Instrument.FMPiano && bus == OutputBus.Keys) return 1;
+        if (instrument == Instrument.FatSaw && bus == OutputBus.Synth) return 1;
         if (instrument == Instrument.FeatureMarimba && bus == OutputBus.Mallets) return 1;
         if (instrument == Instrument.FeaturePerc && bus == OutputBus.Perc) return 1;
         if (instrument == Instrument.FeverDrums && bus == OutputBus.MusicBed) return 1;
         if (instrument == Instrument.FeverLead && bus == OutputBus.Harmony) return 1;
         if (instrument == Instrument.FeverPluck && bus == OutputBus.Harmony) return 1;
         if (instrument == Instrument.Flute && bus == OutputBus.Winds) return 1;
+        if (instrument == Instrument.FormantBass && bus == OutputBus.Bass) return 1;
+        if (instrument == Instrument.FunkTineMinor7 && bus == OutputBus.Keys) return 1;
+        if (instrument == Instrument.FuzzPower && bus == OutputBus.Guitar) return 1;
         if (instrument == Instrument.Glass && bus == OutputBus.KillChords) return 1;
+        if (instrument == Instrument.Glass && bus == OutputBus.Sfx) return 1;
         if (instrument == Instrument.GlassPad && bus == OutputBus.ComboPad) return 1;
         if (instrument == Instrument.Glock && bus == OutputBus.Mallets) return 1;
         if (instrument == Instrument.Glock && bus == OutputBus.KillChords) return 1;
+        if (instrument == Instrument.Glock && bus == OutputBus.Sfx) return 1;
         if (instrument == Instrument.Guitar && bus == OutputBus.KillChords) return 1;
         if (instrument == Instrument.Guitar && bus == OutputBus.FunkGuitar) return 1;
+        if (instrument == Instrument.Guitar && bus == OutputBus.Sfx) return 1;
+        if (instrument == Instrument.GuitarHarmonic && bus == OutputBus.Guitar) return 1;
+        if (instrument == Instrument.HammerMinor && bus == OutputBus.Keys) return 1;
         if (instrument == Instrument.Harp && bus == OutputBus.KillChords) return 1;
+        if (instrument == Instrument.Harp && bus == OutputBus.Sfx) return 1;
+        if (instrument == Instrument.HighChoir && bus == OutputBus.Voice) return 1;
         if (instrument == Instrument.Horn && bus == OutputBus.Winds) return 1;
+        if (instrument == Instrument.HornSectionMinor && bus == OutputBus.Winds) return 1;
+        if (instrument == Instrument.HotBoxBass && bus == OutputBus.Bass) return 1;
+        if (instrument == Instrument.JazzKit && bus == OutputBus.Perc) return 1;
         if (instrument == Instrument.LaLa && bus == OutputBus.Voice) return 1;
+        if (instrument == Instrument.LofiBass && bus == OutputBus.Bass) return 1;
+        if (instrument == Instrument.LofiKeys && bus == OutputBus.FunkKeys) return 1;
+        if (instrument == Instrument.LofiKit && bus == OutputBus.MusicBed) return 1;
         if (instrument == Instrument.Marimba && bus == OutputBus.KillChords) return 1;
         if (instrument == Instrument.Marimba && bus == OutputBus.LatinMarimba) return 1;
+        if (instrument == Instrument.Marimba && bus == OutputBus.Sfx) return 1;
         if (instrument == Instrument.Mbira && bus == OutputBus.Keys) return 1;
+        if (instrument == Instrument.OrganPower && bus == OutputBus.Keys) return 1;
         if (instrument == Instrument.OrigBlue && bus == OutputBus.KillChords) return 1;
+        if (instrument == Instrument.OrigBlue && bus == OutputBus.Sfx) return 1;
         if (instrument == Instrument.OrigRed && bus == OutputBus.KillChords) return 1;
+        if (instrument == Instrument.OrigRed && bus == OutputBus.Sfx) return 1;
         if (instrument == Instrument.OrigYellow && bus == OutputBus.KillChords) return 1;
+        if (instrument == Instrument.OrigYellow && bus == OutputBus.Sfx) return 1;
         if (instrument == Instrument.Pluck && bus == OutputBus.Harmony) return 1;
         if (instrument == Instrument.PowerChord && bus == OutputBus.Guitar) return 1;
+        if (instrument == Instrument.ResoPluck && bus == OutputBus.Keys) return 1;
+        if (instrument == Instrument.RockBass && bus == OutputBus.Bass) return 1;
+        if (instrument == Instrument.RockGuitar && bus == OutputBus.FunkGuitar) return 1;
+        if (instrument == Instrument.RockKit && bus == OutputBus.Perc) return 1;
+        if (instrument == Instrument.RockKit && bus == OutputBus.MusicBed) return 1;
         if (instrument == Instrument.Rubber && bus == OutputBus.Bass) return 1;
         if (instrument == Instrument.Sax && bus == OutputBus.Winds) return 1;
         if (instrument == Instrument.ScreamLead && bus == OutputBus.Synth) return 1;
+        if (instrument == Instrument.ScreamerBass && bus == OutputBus.Bass) return 1;
         if (instrument == Instrument.SineSub && bus == OutputBus.MusicBed) return 1;
         if (instrument == Instrument.SineSub && bus == OutputBus.TensionSub) return 1;
         if (instrument == Instrument.Strings && bus == OutputBus.TensionStrings) return 1;
+        if (instrument == Instrument.StrumMinor && bus == OutputBus.Guitar) return 1;
         if (instrument == Instrument.Sub && bus == OutputBus.KillChords) return 1;
+        if (instrument == Instrument.SynthFlute && bus == OutputBus.Winds) return 1;
         if (instrument == Instrument.TinePiano && bus == OutputBus.Keys) return 1;
         if (instrument == Instrument.Trombone && bus == OutputBus.Winds) return 1;
         if (instrument == Instrument.Trumpet && bus == OutputBus.Trumpet) return 1;
         if (instrument == Instrument.TrumpetSustain && bus == OutputBus.Trumpet) return 1;
         if (instrument == Instrument.Twang && bus == OutputBus.Guitar) return 1;
+        if (instrument == Instrument.VibeMallet && bus == OutputBus.Keys) return 1;
         if (instrument == Instrument.Vibes && bus == OutputBus.KillChords) return 1;
+        if (instrument == Instrument.Vibes && bus == OutputBus.Sfx) return 1;
         if (instrument == Instrument.Whistle && bus == OutputBus.Whistle) return 1;
         if (instrument == Instrument.Xylo && bus == OutputBus.Mallets) return 1;
         return 0;
@@ -1635,13 +2582,19 @@ public static class InstrumentTable
                     case 64: return 0.001587;
                     case 65: return 0.001498;
                     case 67: return 0.001335;
+                    case 68: return 0.00126;
                     case 69: return 0.001189;
+                    case 70: return 0.001122;
                     case 71: return 0.001059;
                     case 72: return 0.001;
+                    case 73: return 0.000944;
                     case 74: return 0.000891;
+                    case 75: return 0.000841;
                     case 76: return 0.0;
                     case 77: return 0.0;
+                    case 78: return 0.0;
                     case 79: return 0.0;
+                    case 80: return 0.0;
                     case 81: return 0.0;
                     case 83: return 0.0;
                     case 84: return 0.0;
@@ -1657,19 +2610,58 @@ public static class InstrumentTable
                     case 52: return 0.011314;
                     case 53: return 0.010679;
                     case 55: return 0.009514;
+                    case 56: return 0.00898;
                     case 57: return 0.008476;
+                    case 58: return 0.008;
                     case 59: return 0.007551;
                     case 60: return 0.007127;
+                    case 61: return 0.006727;
                     case 62: return 0.010703;
+                    case 63: return 0.010102;
                     case 64: return 0.009535;
                     case 65: return 0.009;
+                    case 66: return 0.008495;
                     case 67: return 0.008018;
+                    case 68: return 0.007568;
                     case 69: return 0.007143;
                     case 71: return 0.006364;
                     case 72: return 0.006007;
                     case 74: return 0.005351;
                     case 76: return 0.004768;
                     case 79: return 0.004009;
+                }
+                break;
+            case Instrument.BreathFlute:
+                switch (midi)
+                {
+                    case 62: return 0.001;
+                    case 64: return 0.000891;
+                    case 65: return 0.000841;
+                    case 67: return 0.001122;
+                    case 69: return 0.001;
+                    case 71: return 0.000891;
+                    case 72: return 0.000841;
+                    case 74: return 0.000749;
+                    case 76: return 0.000667;
+                    case 77: return 0.00063;
+                    case 79: return 0.000561;
+                    case 81: return 0.0005;
+                }
+                break;
+            case Instrument.ChipArpMajor:
+                switch (midi)
+                {
+                    case 53: return 0.0;
+                    case 55: return 0.0;
+                    case 60: return 0.0;
+                }
+                break;
+            case Instrument.ChipArpMinor:
+                switch (midi)
+                {
+                    case 52: return 0.0;
+                    case 57: return 0.0;
+                    case 62: return 0.0;
                 }
                 break;
             case Instrument.ChipBass:
@@ -1774,13 +2766,19 @@ public static class InstrumentTable
                     case 64: return 0.005556;
                     case 65: return 0.005244;
                     case 67: return 0.004005;
+                    case 68: return 0.00378;
                     case 69: return 0.003568;
+                    case 70: return 0.003367;
                     case 71: return 0.003178;
                     case 72: return 0.003;
+                    case 73: return 0.002832;
                     case 74: return 0.002673;
+                    case 75: return 0.002523;
                     case 76: return 0.002381;
                     case 77: return 0.002247;
+                    case 78: return 0.002828;
                     case 79: return 0.00267;
+                    case 80: return 0.00252;
                     case 81: return 0.002378;
                     case 83: return 0.002119;
                     case 84: return 0.002;
@@ -1798,6 +2796,71 @@ public static class InstrumentTable
                     case 77: return 0.002247;
                     case 79: return 0.002002;
                     case 81: return 0.001784;
+                }
+                break;
+            case Instrument.CowSynth:
+                switch (midi)
+                {
+                    case 64: return 0.0;
+                    case 65: return 0.0;
+                    case 67: return 0.0;
+                    case 69: return 0.0;
+                    case 71: return 0.0;
+                    case 72: return 0.0;
+                    case 74: return 0.0;
+                    case 76: return 0.0;
+                    case 77: return 0.0;
+                    case 79: return 0.0;
+                    case 81: return 0.0;
+                    case 83: return 0.0;
+                    case 84: return 0.0;
+                    case 86: return 0.0;
+                    case 88: return 0.0;
+                }
+                break;
+            case Instrument.DIGuitar:
+                switch (midi)
+                {
+                    case 40: return 0.002;
+                    case 41: return 0.001888;
+                    case 43: return 0.001682;
+                    case 45: return 0.001498;
+                    case 47: return 0.001335;
+                    case 48: return 0.00126;
+                    case 50: return 0.001122;
+                    case 52: return 0.001;
+                    case 53: return 0.000944;
+                    case 55: return 0.002245;
+                    case 57: return 0.002;
+                    case 59: return 0.001782;
+                    case 60: return 0.001682;
+                    case 62: return 0.003367;
+                    case 64: return 0.003;
+                    case 65: return 0.002832;
+                    case 67: return 0.002523;
+                    case 69: return 0.002247;
+                    case 71: return 0.002002;
+                    case 72: return 0.00189;
+                    case 74: return 0.001684;
+                    case 76: return 0.0015;
+                }
+                break;
+            case Instrument.DeepRootBass:
+                switch (midi)
+                {
+                    case 28: return 0.002119;
+                    case 29: return 0.002;
+                    case 31: return 0.001782;
+                    case 33: return 0.001189;
+                    case 35: return 0.001059;
+                    case 36: return 0.001;
+                    case 38: return 0.000891;
+                    case 40: return 0.000794;
+                    case 41: return 0.000749;
+                    case 43: return 0.000667;
+                    case 45: return 0.000595;
+                    case 48: return 0.0005;
+                    case 50: return 0.000445;
                 }
                 break;
             case Instrument.Drums:
@@ -1834,6 +2897,24 @@ public static class InstrumentTable
                     case 77: return 0.0;
                 }
                 break;
+            case Instrument.FatSaw:
+                switch (midi)
+                {
+                    case 60: return 0.000841;
+                    case 62: return 0.001122;
+                    case 64: return 0.001;
+                    case 65: return 0.000944;
+                    case 67: return 0.001122;
+                    case 69: return 0.001;
+                    case 71: return 0.000891;
+                    case 72: return 0.000841;
+                    case 74: return 0.000749;
+                    case 76: return 0.000667;
+                    case 77: return 0.00063;
+                    case 79: return 0.000561;
+                    case 81: return 0.0005;
+                }
+                break;
             case Instrument.FeatureMarimba:
                 switch (midi)
                 {
@@ -1859,9 +2940,11 @@ public static class InstrumentTable
                 switch (midi)
                 {
                     case 45: return 0.001;
+                    case 53: return 0.01;
                     case 54: return 0.012;
                     case 55: return 0.009;
                     case 56: return 0.01;
+                    case 58: return 0.012;
                     case 60: return 0.009;
                     case 61: return 0.011;
                     case 62: return 0.001;
@@ -1875,11 +2958,22 @@ public static class InstrumentTable
                     case 75: return 0.009;
                     case 76: return 0.02;
                     case 77: return 0.0;
+                    case 78: return 0.033;
                     case 80: return 0.009;
                     case 81: return 0.009;
                     case 83: return 0.009;
                     case 84: return 0.007;
+                    case 85: return 0.037;
                     case 86: return 0.01;
+                    case 87: return 0.003;
+                    case 88: return 0.002;
+                    case 89: return 0.003;
+                    case 90: return 0.003;
+                    case 91: return 0.012;
+                    case 92: return 0.047;
+                    case 94: return 0.012;
+                    case 95: return 0.009;
+                    case 96: return 0.001;
                 }
                 break;
             case Instrument.FeverDrums:
@@ -1976,6 +3070,48 @@ public static class InstrumentTable
                     case 93: return 0.0145;
                 }
                 break;
+            case Instrument.FormantBass:
+                switch (midi)
+                {
+                    case 28: return 0.001;
+                    case 29: return 0.000944;
+                    case 31: return 0.0;
+                    case 33: return 0.0;
+                    case 35: return 0.0;
+                    case 36: return 0.0;
+                    case 38: return 0.0;
+                    case 40: return 0.0;
+                    case 41: return 0.0;
+                    case 43: return 0.0;
+                    case 45: return 0.0;
+                    case 48: return 0.0;
+                    case 50: return 0.0;
+                }
+                break;
+            case Instrument.FunkTineMinor7:
+                switch (midi)
+                {
+                    case 50: return 0.0;
+                    case 52: return 0.0;
+                    case 57: return 0.0;
+                }
+                break;
+            case Instrument.FuzzPower:
+                switch (midi)
+                {
+                    case 40: return 0.033371;
+                    case 41: return 0.031498;
+                    case 43: return 0.028062;
+                    case 45: return 0.025;
+                    case 47: return 0.022272;
+                    case 48: return 0.021022;
+                    case 50: return 0.018729;
+                    case 52: return 0.016685;
+                    case 53: return 0.015749;
+                    case 55: return 0.014031;
+                    case 57: return 0.0125;
+                }
+                break;
             case Instrument.Glass:
                 switch (midi)
                 {
@@ -1983,13 +3119,19 @@ public static class InstrumentTable
                     case 52: return 0.001587;
                     case 53: return 0.001498;
                     case 55: return 0.001335;
+                    case 56: return 0.00126;
                     case 57: return 0.001189;
+                    case 58: return 0.001122;
                     case 59: return 0.001059;
                     case 60: return 0.001;
+                    case 61: return 0.000944;
                     case 62: return 0.000891;
+                    case 63: return 0.000841;
                     case 64: return 0.0;
                     case 65: return 0.0;
+                    case 66: return 0.0;
                     case 67: return 0.0;
+                    case 68: return 0.0;
                     case 69: return 0.0;
                     case 71: return 0.0;
                     case 72: return 0.0;
@@ -2021,13 +3163,19 @@ public static class InstrumentTable
                     case 76: return 0.008324;
                     case 77: return 0.007857;
                     case 79: return 0.007;
+                    case 80: return 0.006607;
                     case 81: return 0.006236;
+                    case 82: return 0.007857;
                     case 83: return 0.007416;
                     case 84: return 0.007;
+                    case 85: return 0.006607;
                     case 86: return 0.006236;
+                    case 87: return 0.005886;
                     case 88: return 0.008324;
                     case 89: return 0.007857;
+                    case 90: return 0.007416;
                     case 91: return 0.007;
+                    case 92: return 0.006607;
                     case 93: return 0.006236;
                     case 95: return 0.007416;
                     case 96: return 0.007;
@@ -2038,6 +3186,12 @@ public static class InstrumentTable
                     case 105: return 0.004162;
                 }
                 break;
+            case Instrument.Gong:
+                switch (midi)
+                {
+                    case 24: return 0.064;
+                }
+                break;
             case Instrument.Guitar:
                 switch (midi)
                 {
@@ -2045,21 +3199,55 @@ public static class InstrumentTable
                     case 40: return 0.05;
                     case 41: return 0.047194;
                     case 43: return 0.042045;
+                    case 44: return 0.039685;
                     case 45: return 0.037458;
+                    case 46: return 0.035355;
                     case 47: return 0.033371;
                     case 48: return 0.031498;
+                    case 49: return 0.02973;
                     case 50: return 0.028062;
+                    case 51: return 0.026487;
                     case 52: return 0.025;
                     case 53: return 0.023597;
+                    case 54: return 0.026487;
                     case 55: return 0.025;
+                    case 56: return 0.026487;
                     case 57: return 0.025;
+                    case 58: return 0.023597;
                     case 59: return 0.022272;
                     case 60: return 0.028062;
+                    case 61: return 0.026487;
                     case 62: return 0.025;
+                    case 63: return 0.023597;
                     case 64: return 0.022272;
                     case 65: return 0.021022;
+                    case 66: return 0.019843;
                     case 67: return 0.018729;
+                    case 68: return 0.017678;
                     case 69: return 0.016685;
+                }
+                break;
+            case Instrument.GuitarHarmonic:
+                switch (midi)
+                {
+                    case 64: return 0.001;
+                    case 65: return 0.000944;
+                    case 67: return 0.000841;
+                    case 69: return 0.002245;
+                    case 72: return 0.001888;
+                    case 74: return 0.001682;
+                    case 76: return 0.001498;
+                    case 77: return 0.001414;
+                    case 79: return 0.00126;
+                    case 81: return 0.001122;
+                }
+                break;
+            case Instrument.HammerMinor:
+                switch (midi)
+                {
+                    case 52: return 0.0;
+                    case 57: return 0.0;
+                    case 62: return 0.0;
                 }
                 break;
             case Instrument.Harp:
@@ -2069,19 +3257,46 @@ public static class InstrumentTable
                     case 52: return 0.046327;
                     case 53: return 0.043727;
                     case 55: return 0.038956;
+                    case 56: return 0.03677;
                     case 57: return 0.034706;
+                    case 58: return 0.032758;
                     case 59: return 0.030919;
                     case 60: return 0.029184;
+                    case 61: return 0.027546;
                     case 62: return 0.026;
+                    case 63: return 0.024541;
                     case 64: return 0.015892;
                     case 65: return 0.015;
+                    case 66: return 0.014158;
                     case 67: return 0.023572;
+                    case 68: return 0.022249;
                     case 69: return 0.021;
+                    case 70: return 0.019821;
                     case 71: return 0.027546;
                     case 72: return 0.026;
+                    case 73: return 0.024541;
                     case 74: return 0.028062;
+                    case 75: return 0.026487;
                     case 76: return 0.025;
+                    case 77: return 0.023597;
+                    case 78: return 0.022272;
                     case 79: return 0.021022;
+                    case 80: return 0.019843;
+                }
+                break;
+            case Instrument.HighChoir:
+                switch (midi)
+                {
+                    case 67: return 0.061385;
+                    case 69: return 0.078572;
+                    case 71: return 0.07;
+                    case 72: return 0.066071;
+                    case 74: return 0.058863;
+                    case 76: return 0.052441;
+                    case 77: return 0.049497;
+                    case 79: return 0.044097;
+                    case 81: return 0.039286;
+                    case 83: return 0.035;
                 }
                 break;
             case Instrument.Horn:
@@ -2098,6 +3313,43 @@ public static class InstrumentTable
                     case 69: return 0.005946;
                     case 71: return 0.005297;
                     case 72: return 0.005;
+                }
+                break;
+            case Instrument.HornSectionMinor:
+                switch (midi)
+                {
+                    case 52: return 0.0;
+                    case 57: return 0.0;
+                    case 62: return 0.0;
+                }
+                break;
+            case Instrument.HotBoxBass:
+                switch (midi)
+                {
+                    case 28: return 0.001782;
+                    case 29: return 0.001682;
+                    case 31: return 0.001498;
+                    case 33: return 0.001335;
+                    case 35: return 0.001189;
+                    case 36: return 0.001122;
+                    case 38: return 0.001;
+                    case 40: return 0.000891;
+                    case 41: return 0.000841;
+                    case 43: return 0.001122;
+                    case 45: return 0.001;
+                    case 48: return 0.000841;
+                    case 50: return 0.000749;
+                }
+                break;
+            case Instrument.JazzKit:
+                switch (midi)
+                {
+                    case 37: return 0.01;
+                    case 43: return 0.009;
+                    case 44: return 0.057;
+                    case 48: return 0.009;
+                    case 51: return 0.007;
+                    case 53: return 0.007;
                 }
                 break;
             case Instrument.LaLa:
@@ -2117,6 +3369,42 @@ public static class InstrumentTable
                     case 76: return 0.0005;
                 }
                 break;
+            case Instrument.LofiBass:
+                switch (midi)
+                {
+                    case 28: return 0.001;
+                    case 29: return 0.000944;
+                    case 31: return 0.0;
+                    case 33: return 0.0;
+                    case 35: return 0.0;
+                    case 36: return 0.0;
+                    case 38: return 0.0;
+                }
+                break;
+            case Instrument.LofiKeys:
+                switch (midi)
+                {
+                    case 57: return 0.0;
+                    case 59: return 0.0;
+                    case 60: return 0.0;
+                    case 62: return 0.0;
+                    case 64: return 0.0;
+                    case 65: return 0.0;
+                    case 67: return 0.0;
+                    case 69: return 0.0;
+                    case 71: return 0.0;
+                }
+                break;
+            case Instrument.LofiKit:
+                switch (midi)
+                {
+                    case 36: return 0.009;
+                    case 37: return 0.01;
+                    case 38: return 0.01;
+                    case 42: return 0.008;
+                    case 46: return 0.008;
+                }
+                break;
             case Instrument.Marimba:
                 switch (midi)
                 {
@@ -2124,13 +3412,19 @@ public static class InstrumentTable
                     case 52: return 0.012714;
                     case 53: return 0.012;
                     case 55: return 0.010691;
+                    case 56: return 0.010091;
                     case 57: return 0.009524;
+                    case 58: return 0.00899;
                     case 59: return 0.008485;
                     case 60: return 0.008009;
+                    case 61: return 0.00756;
                     case 62: return 0.007135;
+                    case 63: return 0.006735;
                     case 64: return 0.006357;
                     case 65: return 0.006;
+                    case 66: return 0.005663;
                     case 67: return 0.005345;
+                    case 68: return 0.005045;
                     case 69: return 0.005946;
                     case 71: return 0.005297;
                     case 72: return 0.005;
@@ -2160,20 +3454,47 @@ public static class InstrumentTable
                     case 86: return 0.001059;
                 }
                 break;
+            case Instrument.OrganPower:
+                switch (midi)
+                {
+                    case 43: return 0.0;
+                    case 45: return 0.001189;
+                    case 48: return 0.001;
+                    case 50: return 0.000891;
+                    case 52: return 0.000794;
+                    case 53: return 0.000749;
+                    case 55: return 0.000667;
+                    case 60: return 0.0005;
+                }
+                break;
             case Instrument.OrigBlue:
                 switch (midi)
                 {
+                    case 44: return 0.0;
+                    case 45: return 0.0;
+                    case 46: return 0.0;
+                    case 47: return 0.0;
+                    case 48: return 0.0;
+                    case 49: return 0.0;
                     case 50: return 0.0;
+                    case 51: return 0.0;
                     case 52: return 0.0;
                     case 53: return 0.0;
+                    case 54: return 0.0;
                     case 55: return 0.0;
+                    case 56: return 0.0;
                     case 57: return 0.0;
+                    case 58: return 0.0;
                     case 59: return 0.0;
                     case 60: return 0.0;
+                    case 61: return 0.0;
                     case 62: return 0.0;
+                    case 63: return 0.0;
                     case 64: return 0.0;
                     case 65: return 0.0;
+                    case 66: return 0.0;
                     case 67: return 0.0;
+                    case 68: return 0.0;
                     case 69: return 0.0;
                     case 71: return 0.0;
                     case 72: return 0.0;
@@ -2189,13 +3510,19 @@ public static class InstrumentTable
                     case 52: return 0.0;
                     case 53: return 0.0;
                     case 55: return 0.0;
+                    case 56: return 0.0;
                     case 57: return 0.0;
+                    case 58: return 0.0;
                     case 59: return 0.0;
                     case 60: return 0.0;
+                    case 61: return 0.0;
                     case 62: return 0.0;
+                    case 63: return 0.0;
                     case 64: return 0.0;
                     case 65: return 0.0;
+                    case 66: return 0.0;
                     case 67: return 0.0;
+                    case 68: return 0.0;
                     case 69: return 0.0;
                     case 71: return 0.0;
                     case 72: return 0.0;
@@ -2211,13 +3538,19 @@ public static class InstrumentTable
                     case 52: return 0.0;
                     case 53: return 0.0;
                     case 55: return 0.0;
+                    case 56: return 0.0;
                     case 57: return 0.0;
+                    case 58: return 0.0;
                     case 59: return 0.0;
                     case 60: return 0.0;
+                    case 61: return 0.0;
                     case 62: return 0.0;
+                    case 63: return 0.0;
                     case 64: return 0.0;
                     case 65: return 0.0;
+                    case 66: return 0.0;
                     case 67: return 0.0;
+                    case 68: return 0.0;
                     case 69: return 0.0;
                     case 71: return 0.0;
                     case 72: return 0.0;
@@ -2256,6 +3589,65 @@ public static class InstrumentTable
                     case 45: return 0.000749;
                     case 48: return 0.00063;
                     case 50: return 0.000561;
+                }
+                break;
+            case Instrument.ResoPluck:
+                switch (midi)
+                {
+                    case 52: return 0.001335;
+                    case 53: return 0.00126;
+                    case 55: return 0.001122;
+                    case 57: return 0.001;
+                    case 59: return 0.0;
+                    case 60: return 0.0;
+                    case 62: return 0.0;
+                    case 64: return 0.0;
+                    case 65: return 0.0;
+                    case 67: return 0.0;
+                    case 69: return 0.0;
+                    case 71: return 0.0;
+                    case 72: return 0.0;
+                    case 74: return 0.0;
+                    case 76: return 0.0;
+                    case 77: return 0.0;
+                    case 79: return 0.0;
+                    case 81: return 0.0;
+                }
+                break;
+            case Instrument.RockBass:
+                switch (midi)
+                {
+                    case 28: return 0.001782;
+                    case 29: return 0.001682;
+                    case 31: return 0.001498;
+                    case 33: return 0.001335;
+                    case 36: return 0.001122;
+                    case 38: return 0.001;
+                }
+                break;
+            case Instrument.RockGuitar:
+                switch (midi)
+                {
+                    case 40: return 0.033371;
+                    case 41: return 0.031498;
+                    case 43: return 0.028062;
+                    case 45: return 0.025;
+                    case 48: return 0.021022;
+                    case 50: return 0.018729;
+                }
+                break;
+            case Instrument.RockKit:
+                switch (midi)
+                {
+                    case 36: return 0.001;
+                    case 38: return 0.003;
+                    case 40: return 0.003;
+                    case 41: return 0.0;
+                    case 42: return 0.002;
+                    case 43: return 0.0;
+                    case 46: return 0.002;
+                    case 47: return 0.0;
+                    case 49: return 0.001;
                 }
                 break;
             case Instrument.Rubber:
@@ -2321,6 +3713,24 @@ public static class InstrumentTable
                     case 81: return 0.0005;
                 }
                 break;
+            case Instrument.ScreamerBass:
+                switch (midi)
+                {
+                    case 28: return 0.00267;
+                    case 29: return 0.00252;
+                    case 31: return 0.002245;
+                    case 33: return 0.002;
+                    case 35: return 0.001782;
+                    case 36: return 0.001682;
+                    case 38: return 0.001498;
+                    case 40: return 0.001335;
+                    case 41: return 0.00126;
+                    case 43: return 0.001122;
+                    case 45: return 0.001;
+                    case 48: return 0.000841;
+                    case 50: return 0.001122;
+                }
+                break;
             case Instrument.SineSub:
                 switch (midi)
                 {
@@ -2350,6 +3760,14 @@ public static class InstrumentTable
                     case 60: return 0.030272;
                 }
                 break;
+            case Instrument.StrumMinor:
+                switch (midi)
+                {
+                    case 40: return 0.001;
+                    case 45: return 0.000749;
+                    case 50: return 0.000561;
+                }
+                break;
             case Instrument.Sub:
                 switch (midi)
                 {
@@ -2359,6 +3777,28 @@ public static class InstrumentTable
                     case 45: return 0.0;
                     case 48: return 0.0;
                     case 50: return 0.0;
+                }
+                break;
+            case Instrument.SynthFlute:
+                switch (midi)
+                {
+                    case 64: return 0.006236;
+                    case 65: return 0.005886;
+                    case 67: return 0.005612;
+                    case 69: return 0.005;
+                    case 71: return 0.004454;
+                    case 72: return 0.004204;
+                    case 74: return 0.003746;
+                    case 76: return 0.003337;
+                    case 77: return 0.00315;
+                    case 79: return 0.002806;
+                    case 81: return 0.0025;
+                }
+                break;
+            case Instrument.Thunder:
+                switch (midi)
+                {
+                    case 36: return 0.009;
                 }
                 break;
             case Instrument.TinePiano:
@@ -2452,6 +3892,26 @@ public static class InstrumentTable
                     case 71: return 0.001;
                 }
                 break;
+            case Instrument.VibeMallet:
+                switch (midi)
+                {
+                    case 55: return 0.001335;
+                    case 57: return 0.001189;
+                    case 59: return 0.001059;
+                    case 60: return 0.001;
+                    case 62: return 0.001059;
+                    case 64: return 0.000944;
+                    case 65: return 0.0;
+                    case 67: return 0.0;
+                    case 69: return 0.0;
+                    case 71: return 0.0;
+                    case 72: return 0.0;
+                    case 74: return 0.0;
+                    case 76: return 0.0;
+                    case 77: return 0.0;
+                    case 79: return 0.0;
+                }
+                break;
             case Instrument.Vibes:
                 switch (midi)
                 {
@@ -2459,19 +3919,31 @@ public static class InstrumentTable
                     case 52: return 0.011112;
                     case 53: return 0.010488;
                     case 55: return 0.009344;
+                    case 56: return 0.008819;
                     case 57: return 0.008324;
+                    case 58: return 0.007857;
                     case 59: return 0.007416;
                     case 60: return 0.007;
+                    case 61: return 0.006607;
                     case 62: return 0.007857;
+                    case 63: return 0.007416;
                     case 64: return 0.007;
                     case 65: return 0.006607;
+                    case 66: return 0.006236;
                     case 67: return 0.005886;
+                    case 68: return 0.005556;
                     case 69: return 0.009344;
+                    case 70: return 0.008819;
                     case 71: return 0.008324;
                     case 72: return 0.007857;
+                    case 73: return 0.007416;
                     case 74: return 0.007;
+                    case 75: return 0.006607;
                     case 76: return 0.006236;
+                    case 77: return 0.005886;
+                    case 78: return 0.008324;
                     case 79: return 0.007857;
+                    case 80: return 0.007416;
                 }
                 break;
             case Instrument.Whistle:

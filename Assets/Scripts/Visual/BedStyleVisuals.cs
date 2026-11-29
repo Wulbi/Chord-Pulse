@@ -10,14 +10,22 @@ using UnityEngine;
 /// <item>funk: purple/orange, the ring splits into 16 segments lit by the 16th hats, guitar chops flash it,
 ///       diagonal stripes slide every 16th</item>
 /// <item>dreamy (breath): pastel, a soft second ring breathes once a bar, light motes rise slowly</item>
+/// <item>rock: dark red, the ring becomes 8 heavy chunks that punch outwards on the snare (2 and 4) and thicken on the
+///       kick; equaliser columns in the side bands jump with kick, snare and hats; a crash lights everything on the
+///       phrase downbeat</item>
+/// <item>lo-fi (breath): sepia, two thin record grooves outside the ring with a glint that turns once every two
+///       bars; dust specks flicker on the 8th hats and a scratch line flashes now and then on the snare</item>
 /// </list>
+/// Fever (plan 2-8) takes the ring over with its rainbow, so the ring shapes step aside, and the style's motif goes
+/// into a fever mode: synthpop's grid turns rainbow and steps a whole row per kick, latin's rays turn rainbow and confetti
+/// falls on the clave, funk's stripes turn rainbow under sweeping mirror-ball spots, rock's columns become flames.
 /// Styles cross-fade over the last beat before the heard phrase downbeat, using <see cref="SoundManager.UpcomingStyle"/>.
 /// Runs after <see cref="MusicReactiveVisuals"/> so the shapes follow the ring's beat pulse in the same frame.
 /// </summary>
 [DefaultExecutionOrder(100), DisallowMultipleComponent]
 public sealed class BedStyleVisuals : MonoBehaviour
 {
-    const int StyleCount = 4;
+    const int StyleCount = 6;
     const int MotifOrder = -5;
     const int RingOrder = -1;
     const float MotifAlpha = 0.13f;
@@ -28,6 +36,18 @@ public sealed class BedStyleVisuals : MonoBehaviour
     const int Rays = 12;
     const int Stripes = 9;
     const int Motes = 16;
+    const int RockChunks = 8;
+    const int ChunkPoints = 8;
+    const int EqColumns = 5;
+    const int DustSpecks = 14;
+    const int Scratches = 2;
+    const int GroovePoints = 64;
+    const int Confetti = 30;
+    const int MirrorSpots = 12;
+    const float ConfettiSeconds = 2.4f;
+    const float FeverMotifCeiling = 0.25f;
+    // Rock beat in beats of a bar (FMOD/Tools/pattern_drums.py rock_beat): kick 1, 3 and the and of 3, snare 2 and 4.
+    static readonly float[] RockKicks = { 0f, 2f, 2.5f };
     // Son clave 3-2 over two bars, in beats (FMOD/Tools/bed_style.py CLAVE).
     static readonly float[] Clave = { 0f, 1.5f, 3f, 5f, 6f };
 
@@ -38,10 +58,12 @@ public sealed class BedStyleVisuals : MonoBehaviour
         new Color(0.30f, 0.14f, 0.06f),  // latin: terracotta
         new Color(0.22f, 0.08f, 0.28f),  // funk: purple
         new Color(0.20f, 0.24f, 0.34f),  // dreamy: pastel sky
+        new Color(0.26f, 0.04f, 0.05f),  // rock: dark red
+        new Color(0.22f, 0.15f, 0.09f),  // lo-fi: sepia
     };
-    static readonly float[] PaletteAmount = { 0f, 0.35f, 0.35f, 0.3f };
+    static readonly float[] PaletteAmount = { 0f, 0.35f, 0.35f, 0.3f, 0.38f, 0.32f };
     // How much of the plain boundary line stays visible under each style's own ring shape.
-    static readonly float[] BaseLineAlpha = { 1f, 0.3f, 0.25f, 0.6f };
+    static readonly float[] BaseLineAlpha = { 1f, 0.3f, 0.25f, 0.6f, 0.25f, 0.55f };
 
     static readonly Color GridColor = new Color(0.45f, 0.75f, 1f);
     static readonly Color BeadColor = new Color(1f, 0.76f, 0.5f);
@@ -49,13 +71,55 @@ public sealed class BedStyleVisuals : MonoBehaviour
     static readonly Color FunkPurple = new Color(0.68f, 0.45f, 1f);
     static readonly Color FunkOrange = new Color(1f, 0.6f, 0.3f);
     static readonly Color DreamColor = new Color(0.78f, 0.86f, 1f);
+    static readonly Color RockRed = new Color(1f, 0.42f, 0.2f);   // ember orange: not the red enemies
+    static readonly Color RockHot = new Color(1f, 0.88f, 0.72f);
+    static readonly Color FlameTop = new Color(1f, 0.8f, 0.15f);
+    static readonly Color LofiAmber = new Color(1f, 0.8f, 0.55f);
+    static readonly Color LofiDust = new Color(1f, 0.93f, 0.82f);
 
     SoundManager _sound;
     ArenaStage _stage;
     Camera _camera;
     Material _material;
     Sprite _dot;
-    readonly float[] _weight = { 1f, 0f, 0f, 0f };
+    Sprite _square;
+    readonly float[] _weight = { 1f, 0f, 0f, 0f, 0f, 0f };
+
+    // Rock: ring chunks (each its own child, so a punch only moves its transform) and equaliser columns.
+    Transform _rockRoot;
+    readonly List<LineRenderer> _chunks = new List<LineRenderer>();
+    readonly Vector3[] _chunkDirection = new Vector3[RockChunks];
+    readonly List<SpriteRenderer> _eq = new List<SpriteRenderer>();
+    readonly float[] _eqLevel = new float[EqColumns * 2];
+    bool _chunksShown, _eqShown;
+    float _chunkGlow = -1f, _chunkAlpha = -1f;
+    int _lastRockEighth = int.MinValue;
+    // Lo-fi: record grooves (one gradient with two glints, turned by the root), dust specks and scratch lines.
+    Transform _grooveRoot;
+    readonly List<LineRenderer> _grooves = new List<LineRenderer>();
+    readonly Gradient _grooveGradient = new Gradient();
+    readonly GradientColorKey[] _grooveColors = new GradientColorKey[2];
+    readonly GradientAlphaKey[] _grooveAlphas = new GradientAlphaKey[8];
+    readonly List<SpriteRenderer> _dust = new List<SpriteRenderer>();
+    readonly float[] _dustAge = new float[DustSpecks];
+    readonly List<LineRenderer> _scratches = new List<LineRenderer>();
+    readonly float[] _scratchAge = { 9f, 9f };
+    bool _groovesShown, _dustShown;
+    float _grooveAlpha = -1f;
+    int _lastLofiEighth = int.MinValue;
+    int _nextSpeck;
+    // Fever modes: confetti (latin), mirror-ball spots (funk); the rainbow line colours are rewritten once a beat.
+    readonly List<SpriteRenderer> _confetti = new List<SpriteRenderer>();
+    readonly Vector3[] _confettiVelocity = new Vector3[Confetti];
+    readonly float[] _confettiAge = new float[Confetti];
+    readonly float[] _confettiSpin = new float[Confetti];
+    readonly Color[] _confettiColor = new Color[Confetti];
+    int _nextConfetti;
+    readonly List<SpriteRenderer> _spots = new List<SpriteRenderer>();
+    readonly float[] _spotSeed = new float[MirrorSpots];
+    bool _confettiShown, _spotsShown;
+    int _gridFeverKey = -1, _rayFeverKey = -1, _stripeFeverKey = -1;
+    float _fever;
 
     readonly List<SpriteRenderer> _beads = new List<SpriteRenderer>();
     readonly List<LineRenderer> _segments = new List<LineRenderer>();
@@ -159,6 +223,9 @@ public sealed class BedStyleVisuals : MonoBehaviour
             _motes.Add(MakeSprite("Motif Mote", MotifOrder));
             _moteSeed[i] = Random.value;
         }
+        BuildRock();
+        BuildLofi();
+        BuildFever();
         ResetVisuals();
     }
 
@@ -168,6 +235,86 @@ public sealed class BedStyleVisuals : MonoBehaviour
             _weight[i] = i == SoundManager.StyleSynthpop ? 1f : 0f;
         _lastKickBeat = -1;
         _lastClave = -1;
+        System.Array.Clear(_eqLevel, 0, _eqLevel.Length);
+        for (int i = 0; i < DustSpecks; i++)
+            _dustAge[i] = 9f;
+        _scratchAge[0] = _scratchAge[1] = 9f;
+        _lastRockEighth = _lastLofiEighth = int.MinValue;
+        for (int i = 0; i < Confetti; i++)
+            _confettiAge[i] = ConfettiSeconds;
+        _gridFeverKey = _rayFeverKey = _stripeFeverKey = -1;
+    }
+
+    void BuildRock()
+    {
+        _rockRoot = Root("Style Rock Chunks");
+        const float gap = 0.1f;   // fraction of each chunk left open
+        float span = 2f * Mathf.PI / RockChunks;
+        for (int k = 0; k < RockChunks; k++)
+        {
+            var chunk = Line("Style Rock Chunk", ChunkPoints, RingOrder, _rockRoot);
+            float start = Mathf.PI * 0.5f - k * span - span * gap * 0.5f;
+            for (int p = 0; p < ChunkPoints; p++)
+            {
+                float a = start - span * (1f - gap) * p / (ChunkPoints - 1);
+                chunk.SetPosition(p, new Vector3(Mathf.Cos(a), Mathf.Sin(a), 0f));
+            }
+            float mid = start - span * (1f - gap) * 0.5f;
+            _chunkDirection[k] = new Vector3(Mathf.Cos(mid), Mathf.Sin(mid), 0f);
+            chunk.startWidth = chunk.endWidth = 0.075f;
+            _chunks.Add(chunk);
+        }
+        _square = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0f), 4);
+        _square.name = "Style Square";
+        for (int i = 0; i < EqColumns * 2; i++)
+        {
+            var column = MakeSprite("Motif EQ Column", MotifOrder);
+            column.sprite = _square;
+            _eq.Add(column);
+        }
+    }
+
+    void BuildFever()
+    {
+        for (int i = 0; i < Confetti; i++)
+        {
+            var piece = MakeSprite("Motif Confetti", MotifOrder + 1);
+            piece.sprite = _square;
+            _confetti.Add(piece);
+            _confettiAge[i] = ConfettiSeconds;
+        }
+        for (int i = 0; i < MirrorSpots; i++)
+        {
+            _spots.Add(MakeSprite("Motif Mirror Spot", MotifOrder + 1));
+            _spotSeed[i] = (i + Random.value * 0.6f) / MirrorSpots;
+        }
+    }
+
+    void BuildLofi()
+    {
+        _grooveRoot = Root("Style Lofi Grooves");
+        for (int g = 0; g < 2; g++)
+        {
+            var groove = Line("Style Lofi Groove", GroovePoints, RingOrder, _grooveRoot);
+            groove.loop = true;
+            for (int i = 0; i < GroovePoints; i++)
+            {
+                float a = i * (2f * Mathf.PI / GroovePoints);
+                groove.SetPosition(i, new Vector3(Mathf.Cos(a), Mathf.Sin(a), 0f));
+            }
+            float scale = g == 0 ? 1.045f : 1.085f;
+            groove.transform.localScale = new Vector3(scale, scale, 1f);
+            groove.startWidth = groove.endWidth = g == 0 ? 0.018f : 0.012f;
+            _grooves.Add(groove);
+        }
+        for (int i = 0; i < DustSpecks; i++)
+            _dust.Add(MakeSprite("Motif Dust", MotifOrder));
+        for (int i = 0; i < Scratches; i++)
+        {
+            var scratch = Line("Motif Scratch", 2, MotifOrder);
+            scratch.startWidth = scratch.endWidth = 0.025f;
+            _scratches.Add(scratch);
+        }
     }
 
     void Update()
@@ -187,24 +334,30 @@ public sealed class BedStyleVisuals : MonoBehaviour
             amount += _weight[i] * PaletteAmount[i];
             lineAlpha += _weight[i] * BaseLineAlpha[i];
         }
+        // Fever (last frame's weight): the rainbow ring takes over from the style's ring shape, and the hue-turning
+        // fever background over the style palette.
+        float fever = _stage.Fever;
         if (amount > 0.0001f)
         {
             _stage.BackgroundTint = tint / amount;
-            _stage.BackgroundTintAmount = amount;
+            _stage.BackgroundTintAmount = amount * (1f - 0.6f * fever);
         }
-        _stage.RingAlpha *= lineAlpha;
+        _stage.RingAlpha *= Mathf.Lerp(lineAlpha, 1f, fever);
     }
+
+    // Any style the visuals do not know yet falls back to synthpop's plain line.
+    static int VisualStyle(int style) => style >= 0 && style < StyleCount ? style : SoundManager.StyleSynthpop;
 
     void UpdateWeights()
     {
-        int target = _sound.HeardStyle;
+        int target = VisualStyle(_sound.HeardStyle);
         double beat = _sound.BeatPosition;
         if (beat >= 0)
         {
             // Start blending into the next phrase's style one beat before its downbeat.
             double phraseStartBeat = (_sound.NextPhraseStep - SoundManager.StepsPerPhrase) / (double)SoundManager.StepsPerBeat;
             float beatsPerPhrase = SoundManager.StepsPerPhrase / (float)SoundManager.StepsPerBeat;
-            int upcoming = _sound.FeverPending ? SoundManager.StyleSynthpop : _sound.UpcomingStyle;
+            int upcoming = VisualStyle(_sound.UpcomingStyle);
             if (beat - phraseStartBeat >= beatsPerPhrase - 1f)
                 target = upcoming;
         }
@@ -232,13 +385,46 @@ public sealed class BedStyleVisuals : MonoBehaviour
             _lastDim = _stage.AppliedDim;
         }
 
-        DrawBeads(_weight[SoundManager.StyleLatin], beat, running);
-        DrawSegments(_weight[SoundManager.StyleFunk], beat, running);
-        DrawDreamRing(_weight[SoundManager.StyleDreamy], beat);
+        // Fever: ring shapes give way to the rainbow ring, motifs come forward (still under the fever guest).
+        _fever = _stage.Fever;
+        float shape = 1f - _fever;
+        if (_fever > 0f)
+            motif = Mathf.Max(motif, Mathf.Min(FeverMotifCeiling, motif * (1f + 2.5f * _fever)));
+        else
+            _gridFeverKey = _rayFeverKey = _stripeFeverKey = -1;   // the next fever rewrites its rainbow
+
+        DrawBeads(_weight[SoundManager.StyleLatin] * shape, beat, running);
+        DrawSegments(_weight[SoundManager.StyleFunk] * shape, beat, running);
+        DrawDreamRing(_weight[SoundManager.StyleDreamy] * shape, beat);
         DrawGrid(_weight[SoundManager.StyleSynthpop] * motif, running);
         DrawRays(_weight[SoundManager.StyleLatin] * motif, beat, running);
         DrawStripes(_weight[SoundManager.StyleFunk] * motif, beat);
         DrawMotes(_weight[SoundManager.StyleDreamy] * motif * 1.5f);
+        DrawRockChunks(_weight[SoundManager.StyleRock] * shape, beat, running);
+        DrawEqualiser(_weight[SoundManager.StyleRock] * motif * 1.2f, beat, running);
+        DrawGrooves(_weight[SoundManager.StyleLofi] * shape, beat);
+        DrawConfetti(_weight[SoundManager.StyleLatin] * _fever);
+        DrawMirrorSpots(_weight[SoundManager.StyleFunk] * _fever * Mathf.Max(motif, MotifAlpha) * 4f, beat);
+        DrawDust(_weight[SoundManager.StyleLofi] * motif * 2f, beat, running);
+    }
+
+    // Beats since the last of these hits in the bar (99 if none yet).
+    static float SinceHit(float inBar, float[] hits)
+    {
+        for (int i = hits.Length - 1; i >= 0; i--)
+            if (inBar >= hits[i])
+                return inBar - hits[i];
+        return 99f;
+    }
+
+    // Beats since the snare on 2 or 4 (99 if none yet in this bar).
+    static float SinceSnare(float inBar) => inBar >= 3f ? inBar - 3f : inBar >= 1f ? inBar - 1f : 99f;
+
+    // Beats into the heard phrase (for the phrase-opening crash).
+    float PhraseBeat(double beat)
+    {
+        double phraseStartBeat = (_sound.NextPhraseStep - SoundManager.StepsPerPhrase) / (double)SoundManager.StepsPerBeat;
+        return (float)(beat - phraseStartBeat);
     }
 
     // ---- Ring shapes ----
@@ -347,14 +533,18 @@ public sealed class BedStyleVisuals : MonoBehaviour
         if (running && beat != _lastKickBeat && _sound.KickOn(beat))
         {
             _lastKickBeat = beat;
-            _gridOffset += 0.5f;
+            // Fever: a whole row per kick, twice the usual rush.
+            _gridOffset += 0.5f + 0.5f * _fever;
         }
         if (!SetGroup(_grid, ref _gridShown, alpha > 0.002f && HasBands))
             return;
         // Rows are laid out once (one spare row); scrolling just moves the root by less than one spacing.
         float shown = Mathf.Repeat(_gridOffset - 0.5f * _stage.BeatImpact, 1f);
         _gridRoot.localPosition = new Vector3(0f, -shown * _gridSpacing, 0f);
-        SetColors(_grid, GridColor, alpha * 0.7f, ref _gridAlpha);
+        if (_fever > 0.01f)
+            SetRainbow(_grid, GridLines + 2, GridColor, alpha * 0.7f, ref _gridFeverKey, ref _gridAlpha);
+        else
+            SetColors(_grid, GridColor, alpha * 0.7f, ref _gridAlpha);
     }
 
     void DrawRays(float alpha, double beat, bool running)
@@ -368,12 +558,19 @@ public sealed class BedStyleVisuals : MonoBehaviour
             if (clave != _lastClave)
             {
                 _lastClave = clave;
-                _sunAngle += 360f / Rays / 2f;   // half a ray per clave hit
+                _sunAngle += 360f / Rays / 2f * (1f + _fever);   // half a ray per clave hit (fever: a whole one)
+                if (_fever > 0.5f && _weight[SoundManager.StyleLatin] > 0.5f)
+                    DropConfetti(5);
             }
         }
         if (!SetGroup(_rays, ref _raysShown, alpha > 0.002f))
             return;
         _rayRoot.localRotation = Quaternion.Euler(0f, 0f, _sunAngle);
+        if (_fever > 0.01f)
+        {
+            SetRainbow(_rays, Rays, SunColor, alpha, ref _rayFeverKey, ref _rayAlpha, fadeTips: true);
+            return;
+        }
         // Rays fade towards their tips, so only the start colour carries the alpha.
         float a = Mathf.Round(alpha * 400f) / 400f;
         if (Mathf.Abs(a - _rayAlpha) < 0.0001f && !_drainChanged)
@@ -412,6 +609,11 @@ public sealed class BedStyleVisuals : MonoBehaviour
                 _stripes[i].SetPosition(1, new Vector3(side * Mathf.Max(BandInner, x + 0.8f), h, 0f));
             }
         }
+        if (_fever > 0.01f)
+        {
+            SetRainbow(_stripes, Stripes, FunkPurple, alpha * 0.7f, ref _stripeFeverKey, ref _stripeAlpha);   // thick lines: softer
+            return;
+        }
         float a = Mathf.Round(alpha * 400f) / 400f;
         if (Mathf.Abs(a - _stripeAlpha) < 0.0001f && !_drainChanged)
             return;
@@ -442,6 +644,298 @@ public sealed class BedStyleVisuals : MonoBehaviour
             var c = _stage.Drain(DreamColor);
             c.a = alpha * Mathf.Sin(rise * Mathf.PI) * 3f;
             mote.color = c;
+        }
+    }
+
+    // ---- Rock ----
+
+    void DrawRockChunks(float weight, double beat, bool running)
+    {
+        if (!SetGroup(_chunks, ref _chunksShown, weight > 0.01f))
+            return;
+        float inBar = (float)(beat % SoundManager.BeatsPerBar);
+        float kick = running ? Mathf.Exp(-10f * SinceHit(inBar, RockKicks)) : 0f;
+        float snare = running ? Mathf.Exp(-12f * SinceSnare(inBar)) : 0f;
+        float phrase = PhraseBeat(beat);
+        float crash = running && phrase >= 0f && phrase < 2f ? 1f - phrase / 2f : 0f;
+        float radius = _stage.RingRadius;
+        _rockRoot.localScale = new Vector3(radius, radius, 1f);
+        // The snare punches every chunk outwards (the chunks sit on a unit circle under the scaled root).
+        float push = 0.09f * snare / Mathf.Max(0.5f, radius);
+        for (int k = 0; k < RockChunks; k++)
+            _chunks[k].transform.localPosition = _chunkDirection[k] * push;
+        // Colour and width only when their quantised look changes (each write rebuilds the line).
+        float glow = Mathf.Round(Mathf.Max(snare, Mathf.Max(0.6f * kick, crash)) * 12f) / 12f;
+        float alpha = Mathf.Round(weight * 40f) / 40f;
+        if (Mathf.Abs(glow - _chunkGlow) < 0.0001f && Mathf.Abs(alpha - _chunkAlpha) < 0.0001f && !_drainChanged)
+            return;
+        _chunkGlow = glow;
+        _chunkAlpha = alpha;
+        var c = _stage.Drain(Color.Lerp(RockRed, RockHot, glow));
+        c.a = alpha * (0.6f + 0.4f * glow);
+        foreach (var chunk in _chunks)
+        {
+            chunk.startColor = chunk.endColor = c;
+            chunk.startWidth = chunk.endWidth = 0.07f + 0.045f * glow;
+        }
+    }
+
+    void DrawEqualiser(float alpha, double beat, bool running)
+    {
+        float fall = Time.deltaTime * 2.2f;
+        for (int i = 0; i < _eqLevel.Length; i++)
+            _eqLevel[i] = Mathf.Max(0f, _eqLevel[i] - fall);
+        if (running)
+        {
+            int eighth = Mathf.FloorToInt((float)(beat * 2.0));
+            if (eighth != _lastRockEighth)
+            {
+                _lastRockEighth = eighth;
+                int inBar = ((eighth % 8) + 8) % 8;
+                bool kick = inBar == 0 || inBar == 4 || inBar == 5;
+                bool snare = inBar == 2 || inBar == 6;
+                float phrase = PhraseBeat(beat);
+                bool crash = phrase >= 0f && phrase < 0.5f;
+                for (int i = 0; i < _eqLevel.Length; i++)
+                {
+                    // Column 0 is next to the arena (lows: the kick), the outer ones are the highs (hats).
+                    int column = i % EqColumns;
+                    float hit = column >= EqColumns - 2 ? Random.Range(0.25f, 0.45f) : 0f;
+                    if (kick && column <= 2)
+                        hit = Mathf.Max(hit, column == 2 ? Random.Range(0.35f, 0.5f) : Random.Range(0.65f, 1f));
+                    if (snare)
+                        hit = Mathf.Max(hit, Random.Range(0.45f, 0.85f) + 0.25f * _fever);
+                    if (crash)
+                        hit = 1f;
+                    // Fever: flames, everything leaps higher.
+                    hit = Mathf.Min(1f, hit * (1f + 0.4f * _fever));
+                    _eqLevel[i] = Mathf.Max(_eqLevel[i], hit);
+                }
+            }
+        }
+        if (!SetGroup(_eq, ref _eqShown, alpha > 0.002f && HasBands))
+            return;
+        float spacing = (_baseHalfWidth - BandInner) / EqColumns;
+        float maxHeight = _baseHalfHeight * (1.1f + 0.5f * _fever);
+        var low = _stage.Drain(RockRed);
+        var high = _stage.Drain(Color.Lerp(RockHot, FlameTop, _fever));
+        for (int i = 0; i < _eq.Count; i++)
+        {
+            int side = i < EqColumns ? -1 : 1;
+            int column = i % EqColumns;
+            float level = _eqLevel[i];
+            // Flames flicker.
+            if (_fever > 0f)
+                level *= 1f + 0.08f * _fever * Mathf.Sin(Time.time * 37f + i * 1.7f);
+            var tr = _eq[i].transform;
+            tr.localPosition = new Vector3(side * (BandInner + (column + 0.5f) * spacing), -_baseHalfHeight, 0f);
+            tr.localScale = new Vector3(spacing * 0.55f, Mathf.Max(0.03f, level * maxHeight), 1f);
+            var c = Color.Lerp(low, high, level * (0.5f + 0.5f * _fever));
+            c.a = Mathf.Min(1f, alpha * (0.6f + 0.4f * level) * (1f + 0.8f * _fever));
+            _eq[i].color = c;
+        }
+    }
+
+    // ---- Lo-fi ----
+
+    void DrawGrooves(float weight, double beat)
+    {
+        if (!SetGroup(_grooves, ref _groovesShown, weight > 0.01f))
+            return;
+        float radius = _stage.RingRadius;
+        _grooveRoot.localScale = new Vector3(radius, radius, 1f);
+        // Like a record turning: the glints go round once every two bars.
+        _grooveRoot.localRotation = Quaternion.Euler(0f, 0f, -(float)(beat / 8.0 % 1.0) * 360f);
+        float a = Mathf.Round(weight * 40f) / 40f;
+        if (Mathf.Abs(a - _grooveAlpha) < 0.0001f && !_drainChanged)
+            return;
+        _grooveAlpha = a;
+        var c = _stage.Drain(LofiAmber);
+        _grooveColors[0] = new GradientColorKey(c, 0f);
+        _grooveColors[1] = new GradientColorKey(c, 1f);
+        float dim = 0.18f * a, glint = 0.95f * a;
+        _grooveAlphas[0] = new GradientAlphaKey(dim, 0f);
+        _grooveAlphas[1] = new GradientAlphaKey(dim, 0.1f);
+        _grooveAlphas[2] = new GradientAlphaKey(glint, 0.15f);
+        _grooveAlphas[3] = new GradientAlphaKey(dim, 0.2f);
+        _grooveAlphas[4] = new GradientAlphaKey(dim, 0.6f);
+        _grooveAlphas[5] = new GradientAlphaKey(glint * 0.7f, 0.65f);
+        _grooveAlphas[6] = new GradientAlphaKey(dim, 0.7f);
+        _grooveAlphas[7] = new GradientAlphaKey(dim, 1f);
+        _grooveGradient.SetKeys(_grooveColors, _grooveAlphas);
+        foreach (var groove in _grooves)
+            groove.colorGradient = _grooveGradient;
+    }
+
+    const float ScratchSeconds = 0.14f;
+
+    void DrawDust(float alpha, double beat, bool running)
+    {
+        float dt = Time.deltaTime;
+        for (int i = 0; i < DustSpecks; i++)
+            _dustAge[i] += dt;
+        for (int i = 0; i < Scratches; i++)
+            _scratchAge[i] += dt;
+        bool visible = alpha > 0.002f && HasBands;
+        float band = _baseHalfWidth - BandInner;
+        if (running && visible)
+        {
+            // New specks on every 8th hat; a scratch line now and then on the snare.
+            int eighth = Mathf.FloorToInt((float)(beat * 2.0));
+            if (eighth != _lastLofiEighth)
+            {
+                _lastLofiEighth = eighth;
+                for (int n = 0; n < 2; n++)
+                {
+                    int k = _nextSpeck;
+                    _nextSpeck = (k + 1) % DustSpecks;
+                    _dustAge[k] = 0f;
+                    float side = Random.value < 0.5f ? -1f : 1f;
+                    var tr = _dust[k].transform;
+                    tr.localPosition = new Vector3(side * (BandInner + band * Random.value),
+                        Random.Range(-_baseHalfHeight, _baseHalfHeight), 0f);
+                    tr.localScale = Vector3.one * Random.Range(0.05f, 0.11f);
+                }
+                int inBar = ((eighth % 8) + 8) % 8;
+                if ((inBar == 2 || inBar == 6) && Random.value < 0.35f)
+                {
+                    int k = _scratchAge[0] >= ScratchSeconds ? 0 : 1;
+                    _scratchAge[k] = 0f;
+                    float side = Random.value < 0.5f ? -1f : 1f;
+                    float x = side * (BandInner + band * Random.value);
+                    float y = Random.Range(-_baseHalfHeight, _baseHalfHeight * 0.3f);
+                    float length = _baseHalfHeight * Random.Range(0.4f, 1f);
+                    _scratches[k].SetPosition(0, new Vector3(x, y, 0f));
+                    _scratches[k].SetPosition(1, new Vector3(x + Random.Range(-0.05f, 0.05f), y + length, 0f));
+                }
+            }
+        }
+        for (int i = 0; i < Scratches; i++)
+        {
+            var scratch = _scratches[i];
+            bool on = visible && _scratchAge[i] < ScratchSeconds;
+            if (scratch.gameObject.activeSelf != on)
+                scratch.gameObject.SetActive(on);
+            if (!on)
+                continue;
+            var c = _stage.Drain(LofiDust);
+            c.a = Mathf.Min(1f, alpha * 2.5f) * (1f - _scratchAge[i] / ScratchSeconds);
+            scratch.startColor = scratch.endColor = c;
+        }
+        if (!SetGroup(_dust, ref _dustShown, visible))
+            return;
+        var dust = _stage.Drain(LofiDust);
+        for (int i = 0; i < DustSpecks; i++)
+        {
+            var c = dust;
+            c.a = Mathf.Min(1f, alpha * 3f) * Mathf.Exp(-4f * _dustAge[i]);
+            _dust[i].color = c;
+        }
+    }
+
+    // ---- Fever modes ----
+
+    /// <summary>
+    /// Fever colours for a group of lines: each line its own hue (index within its side), the wheel turned one step a
+    /// beat. Written only when the beat, the quantised alpha or the drain changes; the flat colour path is told to
+    /// rewrite (lastAlpha reset) so leaving fever restores it.
+    /// </summary>
+    void SetRainbow(List<LineRenderer> lines, int perSide, Color baseColor, float alpha, ref int lastKey, ref float lastAlpha,
+        bool fadeTips = false)
+    {
+        float a = Mathf.Round(alpha * 400f) / 400f;
+        float f = Mathf.Round(_fever * 20f) / 20f;
+        int key = Mathf.FloorToInt(_stage.FeverBeat) * 100000 + Mathf.RoundToInt(a * 400f) * 100 + Mathf.RoundToInt(f * 20f);
+        lastAlpha = -1f;
+        if (key == lastKey && !_drainChanged)
+            return;
+        lastKey = key;
+        for (int i = 0; i < lines.Count; i++)
+        {
+            float hue = Mathf.Repeat((i % perSide) / (float)perSide + _stage.FeverHue, 1f);
+            var c = _stage.Drain(Color.Lerp(baseColor, Color.HSVToRGB(hue, 0.7f, 1f), f));
+            c.a = a;
+            var end = c;
+            if (fadeTips)
+                end.a = 0f;
+            lines[i].startColor = c;
+            lines[i].endColor = end;
+        }
+    }
+
+    // Latin fever: a few pieces of confetti fall into the side bands on every clave hit.
+    void DropConfetti(int count)
+    {
+        if (!HasBands)
+            return;
+        float band = _baseHalfWidth - BandInner;
+        for (int n = 0; n < count; n++)
+        {
+            int i = _nextConfetti;
+            _nextConfetti = (i + 1) % Confetti;
+            _confettiAge[i] = 0f;
+            float side = Random.value < 0.5f ? -1f : 1f;
+            var tr = _confetti[i].transform;
+            tr.localPosition = new Vector3(side * (BandInner + band * Random.value), _baseHalfHeight + Random.Range(0.1f, 0.6f), 0f);
+            tr.localScale = new Vector3(0.14f, 0.08f, 1f);
+            tr.localRotation = Quaternion.Euler(0f, 0f, Random.value * 360f);
+            _confettiVelocity[i] = new Vector3(Random.Range(-0.3f, 0.3f), -Random.Range(1.6f, 2.6f), 0f);
+            _confettiSpin[i] = Random.Range(-400f, 400f);
+            _confettiColor[i] = Color.HSVToRGB(Random.value, 0.65f, 1f);
+        }
+    }
+
+    void DrawConfetti(float weight)
+    {
+        bool any = false;
+        for (int i = 0; i < Confetti; i++)
+            any |= _confettiAge[i] < ConfettiSeconds;
+        if (!SetGroup(_confetti, ref _confettiShown, any && weight > 0.01f))
+            return;
+        float dt = Time.deltaTime;
+        for (int i = 0; i < Confetti; i++)
+        {
+            var piece = _confetti[i];
+            if (_confettiAge[i] >= ConfettiSeconds)
+            {
+                if (piece.color.a > 0f)
+                    piece.color = Color.clear;
+                continue;
+            }
+            _confettiAge[i] += dt;
+            float t = _confettiAge[i] / ConfettiSeconds;
+            var tr = piece.transform;
+            // Flutters: sideways wobble while it falls, flipping (thin and wide) as it spins.
+            var v = _confettiVelocity[i];
+            tr.localPosition += new Vector3(v.x + 0.6f * Mathf.Sin(_confettiAge[i] * 6f + i), v.y, 0f) * dt;
+            tr.localRotation *= Quaternion.Euler(0f, 0f, _confettiSpin[i] * dt);
+            tr.localScale = new Vector3(0.14f, 0.08f * Mathf.Abs(Mathf.Cos(_confettiAge[i] * 9f + i)) + 0.02f, 1f);
+            var c = _stage.Drain(_confettiColor[i]);
+            c.a = 0.85f * weight * (1f - t * t);
+            piece.color = c;
+        }
+    }
+
+    // Funk fever: mirror-ball spots sweep through the side bands, outwards, two passes a bar.
+    void DrawMirrorSpots(float alpha, double beat)
+    {
+        if (!SetGroup(_spots, ref _spotsShown, alpha > 0.005f && HasBands))
+            return;
+        float band = _baseHalfWidth - BandInner;
+        float sweep = (float)(beat % SoundManager.BeatsPerBar) / SoundManager.BeatsPerBar * 2f;
+        for (int i = 0; i < MirrorSpots; i++)
+        {
+            float seed = _spotSeed[i];
+            float side = i % 2 == 0 ? -1f : 1f;
+            float along = Mathf.Repeat(seed * 3.7f + sweep * (0.8f + 0.4f * seed), 1f);
+            float y = Mathf.Lerp(-_baseHalfHeight * 0.9f, _baseHalfHeight * 0.9f, Mathf.Repeat(seed * 7.1f, 1f));
+            var tr = _spots[i].transform;
+            tr.localPosition = new Vector3(side * (BandInner + band * along), y, 0f);
+            tr.localScale = Vector3.one * (0.24f + 0.12f * seed);
+            float hue = Mathf.Repeat(seed + _stage.FeverHue, 1f);
+            var c = _stage.Drain(Color.Lerp(Color.white, Color.HSVToRGB(hue, 0.6f, 1f), 0.35f));
+            c.a = Mathf.Min(1f, alpha * 1.3f) * Mathf.Sin(along * Mathf.PI);
+            _spots[i].color = c;
         }
     }
 
@@ -502,5 +996,10 @@ public sealed class BedStyleVisuals : MonoBehaviour
         return sprite;
     }
 
-    void OnDestroy() => DotSprite.Destroy(_dot);
+    void OnDestroy()
+    {
+        DotSprite.Destroy(_dot);
+        if (_square != null)
+            Destroy(_square);
+    }
 }

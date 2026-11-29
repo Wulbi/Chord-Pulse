@@ -33,15 +33,16 @@ def write_cs():
     for loop_ in LOOPS:
         flags = 0
         onsets = {}
-        for inst, beat, midi, *_ in loop_["notes"]:
+        for inst, beat, midi, *_ in pattern_feature.resolved_notes(loop_, 0):
             flags |= FLAGS[inst]
             key = (beat, FLAGS[inst])
-            midi = 72 if inst == "perc" else midi      # percussion has no pitch: middle of the range
+            midi = 72 if inst in pattern_feature.UNPITCHED else midi   # percussion has no pitch: middle of the range
             top, voices = onsets.get(key, (midi, 0))
             onsets[key] = (max(top, midi), voices + 1)
         loop_lines.append(
             f"        new FeatureSelector.Loop({loop_['id']}, \"{loop_['name']}\", {loop_['startBar']}, {loop_['bars']}, "
-            f"(FeatureSelector.Instrument){flags}{', fever: true' if loop_.get('fever') else ''}),")
+            f"(FeatureSelector.Instrument){flags}, styleMask: {sum(1 << s for s in loop_['styles'])}"
+            f"{', fever: true' if loop_.get('fever') else ''}),")
         entries = ", ".join(
             f"new Note({beat}f, {midi}, {voices}, (FeatureSelector.Instrument){flag})"
             for (beat, flag), (midi, voices) in sorted(onsets.items()))

@@ -83,12 +83,21 @@ public sealed class PulseResolver
                     pulse.HitWrongColor = true;
                     var hit = contact.Enemy;
                     if (pulse.WrongColorEnemy == null)
+                    {
                         pulse.WrongColorEnemy = hit;
+                        pulse.WrongColorIndex = hit.ColorIndex;   // before a dye enemy takes the pulse's colour below
+                    }
                     if (hit.Kind == EnemyKind.Charger && hit.Boosts < GameplayTuning.ChargerMaxBoosts)
                     {
                         hit.Speed *= GameplayTuning.ChargerBoostMultiplier;
                         hit.Boosts++;
                         events.Add(new PulseEvent(PulseEventType.Boost, hit, 0));
+                    }
+                    // A dye enemy takes the colour of the wrong pulse (and so is not killed by it); the next pulse of that colour kills it.
+                    if (hit.Kind == EnemyKind.Dye)
+                    {
+                        hit.ColorIndex = pulse.ColorIndex;
+                        events.Add(new PulseEvent(PulseEventType.Dye, hit, 0));
                     }
                 }
                 // The first stop: the pulse runs on a little further (PulsePassThrough) and can still kill a matching
@@ -131,6 +140,19 @@ public sealed class PulseResolver
 
         pulse.Radius = nextRadius;
         return PulseOutcome.Travelling;
+    }
+
+    /// A finished Miss whose WrongColorEnemy is a half-stripped chord pair still in enemies: that pair gets its two spawn
+    /// colours back and is returned. Otherwise nothing changes and null comes back.
+    public static EnemyState RestoreChordOnMiss(PulseState pulse, List<EnemyState> enemies)
+    {
+        var enemy = pulse.WrongColorEnemy;
+        if (!pulse.IsMiss || enemy == null || !enemy.IsStrippedPair || enemy.ChordFirstColor < 0 || !enemies.Contains(enemy))
+            return null;
+        enemy.ColorIndex = enemy.ChordFirstColor;
+        enemy.SecondColorIndex = enemy.ChordSecondColor;
+        enemy.StrippedColorIndex = -1;
+        return enemy;
     }
 
     /// Pulse radius at which a pulse now at <paramref name="pulseRadius"/> meets this enemy's leading edge (both move),

@@ -12,6 +12,10 @@ public sealed class ChordPulsePrototype : MonoBehaviour
     // Pulse cooldown arc inside the core, and the current color's shape at its center.
     const float CooldownArcRadius = CoreRadius - 0.1f;
     const float CooldownArcWidth = 0.04f;
+    // A Miss briefly shakes the core sideways (the overheat itself shows as the cooldown arc filling more slowly).
+    const float MissShakeSeconds = 0.25f;
+    const float MissShakeStrength = 0.05f;    // world units at the start, easing to 0
+    const float MissShakeFrequency = 80f;
     const float CoreIconSize = CoreRadius * 0.8f;
     static readonly Color BoundaryColor = new Color(0.27f, 0.34f, 0.46f);
 
@@ -37,6 +41,14 @@ public sealed class ChordPulsePrototype : MonoBehaviour
     const int ChordLeftChild = 0;
     const int ChordRightChild = 1;
     const int ChordBarChild = 2;
+    // Chord restore (a Miss on a half-stripped pair): the stripped shape regrows and the bar lengthens from its middle,
+    // while the whole enemy shakes once sideways. Parts end exactly at the CreateChordParts layout.
+    const float RestoreSeconds = 0.3f;
+    const float RestoreShakeAmplitude = 0.04f;   // world units
+    const float RestoreShakeCycles = 2f;
+    static float ChordPartOffset => GameplayTuning.ChordShapeScale * ChordShapeSpacing * 0.5f;
+    static Vector3 ChordShapeLocalScale => Vector3.one * GameplayTuning.ChordShapeScale;
+    static Vector3 ChordBarLocalScale => new Vector3(ChordPartOffset * 2f, ChordBarThickness / (GameplayTuning.BaseEnemyHalfSize * 2f), 1f);
 
     // Splitter: a hollow outline of its color's shape, with two small filled copies side by side inside.
     // Layout in the enemy root's local space (one unit = the splitter across). The triangle's inside is
@@ -69,6 +81,28 @@ public sealed class ChordPulsePrototype : MonoBehaviour
     const int TrailNearChild = 5;
     const int TrailFarChild = 6;
 
+    // Dye enemy: its colour's shape with a thin rim, filled with 45-degree stripes (in shape half-widths, a shape spans
+    // -1..1, i.e. 32 texture px per unit). Stripes are 8 px wide with 8 px gaps (3-4 across a shape), and stop a 2 px
+    // gap short of the rim so they never merge into it. Fixed in the sprite's local space, so they always lie at 45
+    // degrees to the direction of travel.
+    const float StripeRimThickness = 0.1f;
+    const float StripeInset = 0.06f;
+    const float StripeSpacing = 0.5f;
+    const float StripeWidth = 0.25f;
+    // Dyeing: a thin band of the pulse's colour sweeps along the stripes from one side of the enemy to the other; as it
+    // crosses the middle the body switches to the new colour's striped shape, which then pops from DyePopScale back to 1.
+    const float DyeSweepSeconds = 0.18f;
+    const float DyePopSeconds = 0.15f;
+    const float DyePopScale = 1.25f;
+    const float DyeSeconds = DyeSweepSeconds * 0.5f + DyePopSeconds;   // swap at mid-sweep, then the pop (outlasts the sweep)
+    // Band layout in the root's local space (one unit = the enemy across): its length follows the chord of a circle of
+    // this radius, so it stays roughly inside the shape without a mask.
+    const float DyeBandRadius = 0.47f;
+    const float DyeBandThickness = 0.1f;
+    const float DyeBandDepth = -0.05f;   // just in front of the body
+    static readonly Vector2 StripeDirection = new Vector2(1f, -1f).normalized;   // along the stripes (lines of constant u + v)
+    const int DyeSweepChild = 7;
+
     // A pulse crosses from the core to the arena edge in this many beats, at any tempo,
     // so one press resolves inside a single beat and its kills share one chord.
     const float PulseBeats = 0.75f;
@@ -98,6 +132,16 @@ public sealed class ChordPulsePrototype : MonoBehaviour
         public float ShakePhase;
         /// <summary>Chord pair: the color drawn on the left shape (-1 otherwise). Tells which side a strip popped.</summary>
         public int LeftColor = -1;
+        /// <summary>Seconds into a chord restore; RestoreSeconds or more = not restoring.</summary>
+        public float RestoreAge = RestoreSeconds;
+        /// <summary>The shape that regrows during a restore.</summary>
+        public SpriteRenderer RestoreShape;
+        /// <summary>Dye enemy: the band that sweeps across the body when it takes a new colour.</summary>
+        public SpriteRenderer DyeSweep;
+        /// <summary>Dye enemy: the colour its body shows (the old one until the sweep's middle).</summary>
+        public int DyeShownColor = -1;
+        /// <summary>Seconds into a dye animation; DyeSeconds or more = not dyeing.</summary>
+        public float DyeAge = DyeSeconds;
     }
 
     sealed class Wave
@@ -106,6 +150,8 @@ public sealed class ChordPulsePrototype : MonoBehaviour
         public PulseState Pulse;
         /// <summary>Beat step of this pulse's kill chord (-1 until its first kill).</summary>
         public int ChordStep = -1;
+        /// <summary>Beat position this pulse was fired at (an overheat lengthens the cooldown from here).</summary>
+        public double FiredBeat;
     }
 
     /// <summary>
@@ -118,6 +164,8 @@ public sealed class ChordPulsePrototype : MonoBehaviour
         public Enemy View;
         /// <summary>Beat step the kill chord sounds on (-1 = burst at once).</summary>
         public int BurstStep;
+        /// <summary>Killed by a fever pulse: bursts into fever sparks too.</summary>
+        public bool Fever;
         public float Age;
         public Vector3 Origin;
         public Vector3 BaseScale;
@@ -171,10 +219,13 @@ public sealed class ChordPulsePrototype : MonoBehaviour
     GameObject _enemyTemplate;
     Material _ringMaterial;
     Texture2D _enemyShapeTexture;
-    // Filled shapes per color, the gray square (index Colors.Length), then the hollow outlines per color.
-    readonly Sprite[] _enemyShapes = new Sprite[Colors.Length * 2 + 1];
+    // Filled shapes per color, the gray square (index Colors.Length), the hollow outlines per color, then the striped
+    // (dye enemy) shapes per color.
+    readonly Sprite[] _enemyShapes = new Sprite[Colors.Length * 3 + 1];
     LineRenderer _core;
     LineRenderer _cooldownArc;
+    float _missShakeStart = float.NegativeInfinity;
+    Vector3 _missShakeApplied;   // the offset last written to the core ring, to tell it from another shake's position
     SpriteRenderer _coreIcon;
     float _coreSpin;
     readonly Gradient _coreSolid = new Gradient();
@@ -186,6 +237,7 @@ public sealed class ChordPulsePrototype : MonoBehaviour
     BedLayerVisuals _bedLayerVisuals;
     TensionVignette _tensionVignette;
     FeatureLoopVisuals _featureVisuals;
+    FeverVisuals _feverVisuals;
     ParticleSystem _shards;
     Mesh _shardMesh;
     float _arenaRadius;
@@ -235,6 +287,8 @@ public sealed class ChordPulsePrototype : MonoBehaviour
         _tensionVignette.Init(playCamera, _visuals.Stage, _arenaRadius);
         _featureVisuals = gameObject.AddComponent<FeatureLoopVisuals>();
         _featureVisuals.Init(playCamera, _arenaRadius, _ringMaterial);
+        _feverVisuals = gameObject.AddComponent<FeverVisuals>();
+        _feverVisuals.Init(playCamera, _visuals.Stage, _ringMaterial);
         _gameOverSequence = gameObject.AddComponent<GameOverSequence>();
         _gameOverSequence.Init(playCamera, _visuals.Stage, _boundary, BoundaryColor, _arenaRadius, _ringMaterial);
         CreateShatterEffect();
@@ -255,6 +309,7 @@ public sealed class ChordPulsePrototype : MonoBehaviour
         _enemyTemplate.AddComponent<SpriteRenderer>();
         CreateChordParts(_enemyTemplate.transform);
         CreateKindParts(_enemyTemplate.transform);
+        CreateDyeSweep(_enemyTemplate.transform);
         _enemyTemplate.AddComponent<Poolable>();
 
         _poolManager = PoolManager.Instance;
@@ -281,6 +336,7 @@ public sealed class ChordPulsePrototype : MonoBehaviour
         _shards.Clear();
         _spawnDirector.Reset();
         _pulseCooldown.Reset();
+        ClearMissShake();
         _prevBeatPosition = double.NegativeInfinity;
 
         _selectedColor = 0;
@@ -313,6 +369,7 @@ public sealed class ChordPulsePrototype : MonoBehaviour
         _bedLayerVisuals.ResetVisuals();
         _tensionVignette.ResetVisuals();
         _featureVisuals.ResetVisuals();
+        _feverVisuals.ResetVisuals();
         _soundManager.StartMusic();
         SetCoreColor(Colors[0]);
         _coreIcon.enabled = true;
@@ -346,6 +403,9 @@ public sealed class ChordPulsePrototype : MonoBehaviour
         {
             _pulseCooldown.Reset();
             _spawnDirector.Reset();
+            // Live pulses were fired on the old timeline: an overheat from one must do nothing.
+            foreach (var liveWave in _waves)
+                liveWave.FiredBeat = double.NegativeInfinity;
         }
         _prevBeatPosition = beatPosition;
         bool fever = _soundManager.FeverActive;
@@ -385,8 +445,9 @@ public sealed class ChordPulsePrototype : MonoBehaviour
         if (_pulseCooldown.Tick(beatPosition, fever))
             fire = true;
         if (fire)
-            FirePulse(fever);
+            FirePulse(fever, beatPosition);
         DrawCooldownArc(_pulseCooldown.Progress(beatPosition, fever));
+        UpdateMissShake();
 
         float deltaTime = Time.deltaTime;
         AdvanceWaves(deltaTime);
@@ -400,6 +461,7 @@ public sealed class ChordPulsePrototype : MonoBehaviour
             {
                 _enemyStates.RemoveAt(i);
                 _enemyViews.Remove(state);
+                StopDye(enemy);
                 // Invincible after a hit: it just breaks on the core, no damage (ShatterEnemyView pools it).
                 if (Time.time < _invincibleUntil)
                 {
@@ -434,6 +496,10 @@ public sealed class ChordPulsePrototype : MonoBehaviour
                               + Mathf.Sin(t * ShakeFrequencyB + enemy.ShakePhase * 1.7f) * 0.4f;
                 position += new Vector2(-enemy.Direction.y, enemy.Direction.x) * (shake * ShakePerBoost * state.Boosts);
             }
+            if (enemy.RestoreAge < RestoreSeconds)
+                position += AdvanceRestore(enemy, deltaTime);
+            if (enemy.DyeAge < DyeSeconds)
+                AdvanceDye(enemy, deltaTime);
             enemy.Instance.transform.position = transform.position + (Vector3)position;
         }
         if (_clearAfterHit)
@@ -470,7 +536,7 @@ public sealed class ChordPulsePrototype : MonoBehaviour
         UpdateTargetMarkers(fever);
     }
 
-    void FirePulse(bool fever)
+    void FirePulse(bool fever, double beat)
     {
         var ring = CreateRing("Pulse", fever ? Color.white : Colors[_selectedColor], CoreRadius, WaveWidth);
         if (fever)
@@ -478,7 +544,8 @@ public sealed class ChordPulsePrototype : MonoBehaviour
         _waves.Add(new Wave
         {
             Ring = ring,
-            Pulse = new PulseState { ColorIndex = _selectedColor, Radius = CoreRadius, IsFever = fever }
+            Pulse = new PulseState { ColorIndex = _selectedColor, Radius = CoreRadius, IsFever = fever },
+            FiredBeat = beat
         });
     }
 
@@ -491,7 +558,8 @@ public sealed class ChordPulsePrototype : MonoBehaviour
     }
 
     // Elapsed cooldown as an open arc that grows clockwise from 12 o'clock; hidden once ready.
-    // Progress is carried by the arc's length only, never by its color.
+    // Progress is carried by the arc's length only, never by its color. After a Miss (overheat) it looks the same and
+    // simply fills more slowly, to the extended end (PulseCooldown.Progress).
     void DrawCooldownArc(float progress)
     {
         if (progress >= 1f)
@@ -707,6 +775,14 @@ public sealed class ChordPulsePrototype : MonoBehaviour
                     ApplyEnemyAppearance(enemy);
                     continue;
                 }
+                if (pulseEvent.Type == PulseEventType.Dye)
+                {
+                    // A dye enemy took the wrong pulse's colour (the resolver already set ColorIndex): a band sweeps across
+                    // it and its body turns into the new colour's striped shape mid-sweep, then pops (AdvanceDye).
+                    // The MISS popup comes from the pulse's Miss as usual.
+                    StartDye(enemy);
+                    continue;
+                }
                 if (pulseEvent.Type == PulseEventType.Reveal)
                 {
                     // A gray enemy has two hits: a colored pulse only strips the gray and shows its real color.
@@ -731,7 +807,7 @@ public sealed class ChordPulsePrototype : MonoBehaviour
                 if (wave.ChordStep < 0)
                     wave.ChordStep = chordStep;
                 // It bursts on that chord's beat, not now (frozen and hollow until then).
-                StartDying(enemy, wave.ChordStep);
+                StartDying(enemy, wave.ChordStep, wave.Pulse.IsFever);
                 // A chord pair's finish (or a fever kill of an intact one) sounds both of its colors in that chord.
                 int partnerColor = enemy.State.IsChordPair ? enemy.State.SecondColorIndex : enemy.State.StrippedColorIndex;
                 if (partnerColor >= 0)
@@ -748,12 +824,26 @@ public sealed class ChordPulsePrototype : MonoBehaviour
                 // Pulse combo: a pulse that killed something already scored +1. One that revealed a gray enemy or
                 // stripped a chord pair keeps the combo (no +1), even if it also hit a wrong color (their slot mates
                 // come in at the same distance). One that only hit a wrong color, or reached the edge, breaks it.
+                // Dyeing a dye enemy counts as a wrong colour: it breaks the combo unless the same pulse killed something.
                 // A fever pulse that kills nothing keeps it too.
-                if (!pulse.IsFever && pulse.Kills == 0 && !pulse.HitProgress)
+                if (pulse.IsMiss)
                 {
                     // A miss shows even at combo 0: the player still learns why the shot failed.
+                    int lostCombo = _pulseCombo;
                     ResetPulseCombo();
                     ShowMiss(pulse);
+                    // ...and sounds: a quick wrong note on the blocking enemy's instrument (-1: the pulse hit nothing).
+                    _soundManager.PlayMiss(pulse.WrongColorIndex, lostCombo);
+                    // The same miss overheats this pulse's cooldown and shakes the core.
+                    _pulseCooldown.Overheat(wave.FiredBeat, _soundManager.BeatPosition, _soundManager.FeverActive);
+                    _missShakeStart = Time.time;
+                    // A half-stripped chord pair that caused the miss comes back whole (after the popup and sound above,
+                    // which read its colour before the restore).
+                    var wrongEnemy = pulse.WrongColorEnemy;
+                    int poppedColor = wrongEnemy != null ? wrongEnemy.StrippedColorIndex : -1;
+                    var restored = _soundManager.FeverActive ? null : PulseResolver.RestoreChordOnMiss(pulse, _enemyStates);
+                    if (restored != null)
+                        StartRestore(_enemyViews[restored], poppedColor);
                 }
                 Destroy(wave.Ring.gameObject);
                 _waves.RemoveAt(i);
@@ -798,6 +888,8 @@ public sealed class ChordPulsePrototype : MonoBehaviour
             Group = group,
             ColorIndex = order.ColorIndex,
             SecondColorIndex = order.SecondColorIndex,
+            ChordFirstColor = chordPair ? order.ColorIndex : -1,
+            ChordSecondColor = chordPair ? order.SecondColorIndex : -1,
             Distance = _arenaRadius,
             Speed = order.Speed,
             HalfSize = halfSize,
@@ -837,6 +929,7 @@ public sealed class ChordPulsePrototype : MonoBehaviour
             InnerRight = root.GetChild(SplitterInnerRightChild).GetComponent<SpriteRenderer>(),
             TrailNear = root.GetChild(TrailNearChild).GetComponent<SpriteRenderer>(),
             TrailFar = root.GetChild(TrailFarChild).GetComponent<SpriteRenderer>(),
+            DyeSweep = root.GetChild(DyeSweepChild).GetComponent<SpriteRenderer>(),
             ShakePhase = Random.Range(0f, Mathf.PI * 2f),
             LeftColor = state.IsChordPair ? state.ColorIndex : -1
         };
@@ -855,6 +948,12 @@ public sealed class ChordPulsePrototype : MonoBehaviour
         bool single = !intactPair && !strippedPair;
         bool splitter = single && state.Kind == EnemyKind.Splitter && !state.IsHidden;
         bool charger = single && state.Kind == EnemyKind.Charger;
+        bool dye = single && state.Kind == EnemyKind.Dye && !state.IsHidden;
+
+        // No dye animation left over (a pooled object, or a redraw).
+        enemy.DyeSweep.enabled = false;
+        enemy.DyeAge = DyeSeconds;
+        enemy.DyeShownColor = state.ColorIndex;
 
         // Root scale: a chord pair keeps the layout space of one basic enemy; everything else is drawn at its
         // HalfSize (basic, split child, splitter), a charger squeezed across and stretched along its path.
@@ -868,7 +967,7 @@ public sealed class ChordPulsePrototype : MonoBehaviour
         if (single)
         {
             int shape = state.IsHidden ? Colors.Length : state.ColorIndex;
-            enemy.Body.sprite = _enemyShapes[splitter ? OutlineShape(shape) : shape];
+            enemy.Body.sprite = _enemyShapes[splitter ? OutlineShape(shape) : dye ? StripedShape(shape) : shape];
             enemy.Body.color = state.IsHidden ? HiddenColor : Colors[state.ColorIndex];
         }
 
@@ -901,10 +1000,120 @@ public sealed class ChordPulsePrototype : MonoBehaviour
         enemy.LeftShape.enabled = leftShown;
         enemy.RightShape.enabled = rightShown;
         enemy.Bar.enabled = intactPair;
+        // Back to the template layout (a restore animation or a pooled object may have left the parts scaled).
+        ResetChordParts(enemy);
         if (leftShown)
             SetShape(enemy.LeftShape, enemy.LeftColor);
         if (rightShown)
             SetShape(enemy.RightShape, intactPair ? state.SecondColorIndex : state.ColorIndex);
+    }
+
+    // Chord parts at exactly the CreateChordParts layout; no restore in progress.
+    void ResetChordParts(Enemy enemy)
+    {
+        enemy.RestoreAge = RestoreSeconds;
+        enemy.RestoreShape = null;
+        enemy.LeftShape.transform.localScale = ChordShapeLocalScale;
+        enemy.RightShape.transform.localScale = ChordShapeLocalScale;
+        enemy.Bar.transform.localScale = ChordBarLocalScale;
+    }
+
+    // The pair was just restored (state and look already redrawn from it): the shape that was stripped starts regrowing.
+    void StartRestore(Enemy enemy, int poppedColor)
+    {
+        ApplyEnemyAppearance(enemy);
+        enemy.RestoreShape = poppedColor == enemy.LeftColor ? enemy.LeftShape : enemy.RightShape;
+        enemy.RestoreAge = 0f;
+        AdvanceRestore(enemy, 0f);
+    }
+
+    // Steps a restore and returns the sideways shake offset for this frame (world space).
+    Vector2 AdvanceRestore(Enemy enemy, float deltaTime)
+    {
+        enemy.RestoreAge += deltaTime;
+        if (enemy.RestoreAge >= RestoreSeconds)
+        {
+            ResetChordParts(enemy);
+            return Vector2.zero;
+        }
+        float t = enemy.RestoreAge / RestoreSeconds;
+        float grow = Mathf.SmoothStep(0f, 1f, t);
+        enemy.RestoreShape.transform.localScale = ChordShapeLocalScale * grow;
+        var bar = ChordBarLocalScale;
+        bar.x *= grow;
+        enemy.Bar.transform.localScale = bar;
+        float shake = Mathf.Sin(t * Mathf.PI * 2f * RestoreShakeCycles) * RestoreShakeAmplitude * (1f - t);
+        return new Vector2(-enemy.Direction.y, enemy.Direction.x) * shake;
+    }
+
+    // Dye event: the state already holds the new colour; the body keeps showing DyeShownColor until mid-sweep.
+    // Dyed again mid-animation: it restarts from whatever the body shows now.
+    void StartDye(Enemy enemy)
+    {
+        enemy.DyeAge = 0f;
+        AdvanceDye(enemy, 0f);
+    }
+
+    void AdvanceDye(Enemy enemy, float deltaTime)
+    {
+        enemy.DyeAge += deltaTime;
+        float age = enemy.DyeAge;
+        if (age >= DyeSeconds)
+        {
+            FinishDye(enemy);
+            return;
+        }
+        var state = enemy.State;
+
+        // The band crosses from one side to the other along the stripes, in the new colour.
+        bool sweeping = age < DyeSweepSeconds;
+        enemy.DyeSweep.enabled = sweeping;
+        if (sweeping)
+        {
+            float reach = DyeBandRadius + DyeBandThickness * 0.5f;
+            float d = Mathf.Lerp(-reach, reach, age / DyeSweepSeconds);
+            float length = 2f * Mathf.Sqrt(Mathf.Max(0f, DyeBandRadius * DyeBandRadius - d * d));
+            var band = enemy.DyeSweep.transform;
+            band.localPosition = new Vector3(StripeDirection.x * d, StripeDirection.y * d, DyeBandDepth);
+            band.localScale = new Vector3(Mathf.Max(length, DyeBandThickness), DyeBandThickness, 1f);
+            enemy.DyeSweep.color = Colors[state.ColorIndex];
+        }
+
+        // Mid-sweep: colour and shape switch together, then the pop eases back to the base size.
+        float swapAge = DyeSweepSeconds * 0.5f;
+        float scale = 1f;
+        if (age >= swapAge)
+        {
+            if (enemy.DyeShownColor != state.ColorIndex)
+                ShowDyeColor(enemy, state.ColorIndex);
+            float back = 1f - Mathf.Clamp01((age - swapAge) / DyePopSeconds);
+            scale = 1f + (DyePopScale - 1f) * back * back;
+        }
+        enemy.Instance.transform.localScale = Vector3.one * (state.HalfSize * 2f * scale);
+    }
+
+    // Ends a dye animation at once (death, core contact, pooling): no band, base size, the current colour shown.
+    void StopDye(Enemy enemy)
+    {
+        enemy.DyeSweep.enabled = false;
+        if (enemy.DyeAge < DyeSeconds)
+            FinishDye(enemy);
+    }
+
+    // The animation's end state, whether it ran out or was cut short.
+    void FinishDye(Enemy enemy)
+    {
+        enemy.DyeAge = DyeSeconds;
+        enemy.DyeSweep.enabled = false;
+        ShowDyeColor(enemy, enemy.State.ColorIndex);
+        enemy.Instance.transform.localScale = Vector3.one * (enemy.State.HalfSize * 2f);
+    }
+
+    void ShowDyeColor(Enemy enemy, int colorIndex)
+    {
+        enemy.DyeShownColor = colorIndex;
+        enemy.Body.sprite = _enemyShapes[StripedShape(colorIndex)];
+        enemy.Body.color = Colors[colorIndex];
     }
 
     void SetShape(SpriteRenderer renderer, int colorIndex)
@@ -915,6 +1124,9 @@ public sealed class ChordPulsePrototype : MonoBehaviour
 
     // Index of the hollow outline of a filled shape in _enemyShapes.
     static int OutlineShape(int shape) => Colors.Length + 1 + shape;
+
+    // Index of the striped (dye enemy) version of a filled shape in _enemyShapes.
+    static int StripedShape(int shape) => Colors.Length * 2 + 1 + shape;
 
     void SetKindPart(SpriteRenderer renderer, int shape, float alpha, Vector3 localPosition, Vector3 localScale)
     {
@@ -944,6 +1156,7 @@ public sealed class ChordPulsePrototype : MonoBehaviour
         if (_targetMarkers != null)
             _targetMarkers.Hide();
 
+        ClearMissShake();   // the sequence takes the core's resting place as its home
         _gameOverTargets.Clear();
         _gameOverTargets.Add(new GameOverSequence.Target { Transform = _core.transform, Distance = 0f, Burst = BurstCore });
         _gameOverTargets.Add(new GameOverSequence.Target { Transform = _boundary.transform, Distance = _arenaRadius });
@@ -1028,6 +1241,8 @@ public sealed class ChordPulsePrototype : MonoBehaviour
     {
         if (enemy.Instance == null || !enemy.Instance.activeSelf)
             return;
+        ResetChordParts(enemy);
+        StopDye(enemy);
         if (enemy.Body.enabled)
             Shatter(enemy.Instance.transform.position, enemy.Body.color);
         else
@@ -1059,11 +1274,16 @@ public sealed class ChordPulsePrototype : MonoBehaviour
     // Kill confirmed: the enemy stops, flashes white and turns into a hollow outline of its colour(s), then charges
     // up (shrinks, trembles, brightens) until the kill chord's beat, where it shatters. Its parts and colours are
     // captured now because the look changes.
-    void StartDying(Enemy enemy, int burstStep)
+    void StartDying(Enemy enemy, int burstStep, bool fever)
     {
+        // A restore or dye in progress ends here: every part back at full size, the band gone and the current colour
+        // shown before the look is captured (a dye enemy then turns hollow like any other).
+        ResetChordParts(enemy);
+        StopDye(enemy);
         var dying = _dyingPool.Count > 0 ? _dyingPool.Pop() : new DyingEnemy();
         dying.View = enemy;
         dying.BurstStep = burstStep;
+        dying.Fever = fever;
         dying.Age = 0f;
         dying.Origin = enemy.Instance.transform.position;
         dying.BaseScale = enemy.Instance.transform.localScale;
@@ -1142,7 +1362,11 @@ public sealed class ChordPulsePrototype : MonoBehaviour
     void Burst(DyingEnemy dying)
     {
         for (int p = 0; p < dying.Parts; p++)
+        {
             Shatter(dying.PartRenderers[p].transform.position, dying.PartColors[p]);
+            if (dying.Fever)
+                _feverVisuals.Burst(dying.PartRenderers[p].transform.position, dying.PartColors[p]);
+        }
         _poolManager.ReturnToPool(dying.View.Instance);
         dying.View = null;
         _dyingPool.Push(dying);
@@ -1152,12 +1376,10 @@ public sealed class ChordPulsePrototype : MonoBehaviour
     // Children use the root's local space, where one unit is one basic enemy across.
     void CreateChordParts(Transform root)
     {
-        float scale = GameplayTuning.ChordShapeScale;
-        float offset = scale * ChordShapeSpacing * 0.5f;
-        CreateChordPart(root, "Chord Left", new Vector3(-offset, 0f, 0f), Vector3.one * scale);
-        CreateChordPart(root, "Chord Right", new Vector3(offset, 0f, 0f), Vector3.one * scale);
-        var bar = CreateChordPart(root, "Chord Bar", new Vector3(0f, 0f, ChordBarDepth),
-            new Vector3(offset * 2f, ChordBarThickness / (GameplayTuning.BaseEnemyHalfSize * 2f), 1f));
+        float offset = ChordPartOffset;
+        CreateChordPart(root, "Chord Left", new Vector3(-offset, 0f, 0f), ChordShapeLocalScale);
+        CreateChordPart(root, "Chord Right", new Vector3(offset, 0f, 0f), ChordShapeLocalScale);
+        var bar = CreateChordPart(root, "Chord Bar", new Vector3(0f, 0f, ChordBarDepth), ChordBarLocalScale);
         bar.sprite = _enemyShapes[Colors.Length];
         bar.color = ChordBarColor;
     }
@@ -1172,6 +1394,14 @@ public sealed class ChordPulsePrototype : MonoBehaviour
         CreateChordPart(root, "Charger Trail Far", Vector3.zero, Vector3.one);
     }
 
+    // Child 7: the dye sweep band, a thin bar of the gray square lying across the stripes' direction (45 degrees).
+    void CreateDyeSweep(Transform root)
+    {
+        var band = CreateChordPart(root, "Dye Sweep", new Vector3(0f, 0f, DyeBandDepth), Vector3.one);
+        band.transform.localRotation = Quaternion.Euler(0f, 0f, 45f);
+        band.sprite = _enemyShapes[Colors.Length];
+    }
+
     static SpriteRenderer CreateChordPart(Transform root, string objectName, Vector3 localPosition, Vector3 localScale)
     {
         var part = new GameObject(objectName).AddComponent<SpriteRenderer>();
@@ -1180,6 +1410,46 @@ public sealed class ChordPulsePrototype : MonoBehaviour
         part.transform.localScale = localScale;
         part.enabled = false;
         return part;
+    }
+
+    // A short sideways shake of the core ring, its colour shape and the cooldown arc after a Miss.
+    // The icon and arc are only ever moved here. The core ring is also moved by the core-hit jolt and the game-over
+    // collapse, which write its position outright, so it only follows while it sits at rest or where this wrote it.
+    void UpdateMissShake()
+    {
+        float age = Time.time - _missShakeStart;
+        if (age >= MissShakeSeconds)
+        {
+            if (_missShakeStart > float.NegativeInfinity)
+                ClearMissShake();
+            return;
+        }
+        var offset = new Vector3(Mathf.Sin(age * MissShakeFrequency) * MissShakeStrength * (1f - age / MissShakeSeconds), 0f, 0f);
+        _coreIcon.transform.localPosition = offset;
+        _cooldownArc.transform.localPosition = offset;
+        MoveCoreRing(offset);
+    }
+
+    void ClearMissShake()
+    {
+        _missShakeStart = float.NegativeInfinity;
+        if (_coreIcon != null)
+        {
+            _coreIcon.transform.localPosition = Vector3.zero;
+            _cooldownArc.transform.localPosition = Vector3.zero;
+            MoveCoreRing(Vector3.zero);
+        }
+        _missShakeApplied = Vector3.zero;
+    }
+
+    void MoveCoreRing(Vector3 offset)
+    {
+        var current = _core.transform.localPosition;
+        if (current == Vector3.zero || current == _missShakeApplied)
+        {
+            _core.transform.localPosition = offset;
+            _missShakeApplied = offset;
+        }
     }
 
     // Cooldown arc and selected-color shape, both inside the core ring.
@@ -1214,8 +1484,10 @@ public sealed class ChordPulsePrototype : MonoBehaviour
         for (int shape = 0; shape < _enemyShapes.Length; shape++)
         {
             // Past the gray square come the outlines: the same shapes, keeping only a band inside their edge.
-            bool outline = shape > Colors.Length;
-            int outlineOf = outline ? shape - Colors.Length - 1 : shape;
+            // Then the striped shapes: a thinner band inside the edge plus 45-degree stripes inside it.
+            bool outline = shape > Colors.Length && shape <= Colors.Length * 2;
+            bool striped = shape > Colors.Length * 2;
+            int outlineOf = outline ? shape - Colors.Length - 1 : striped ? shape - Colors.Length * 2 - 1 : shape;
             for (int y = 0; y < size; y++)
             {
                 float v = (y + 0.5f) * 2f / size - 1f;
@@ -1231,6 +1503,15 @@ public sealed class ChordPulsePrototype : MonoBehaviour
                     };
                     if (outline)
                         edge = Mathf.Min(edge, OutlineThickness - edge);
+                    else if (striped)
+                    {
+                        float rim = Mathf.Min(edge, StripeRimThickness - edge);
+                        // Distance across the stripes (true distance, so StripeWidth is the stripe's real width).
+                        float across = (u + v) * 0.70710678f;
+                        float stripe = StripeWidth * 0.5f
+                                       - Mathf.Abs(Mathf.Repeat(across + StripeSpacing * 0.5f, StripeSpacing) - StripeSpacing * 0.5f);
+                        edge = Mathf.Max(rim, Mathf.Min(edge - StripeRimThickness - StripeInset, stripe));
+                    }
                     byte alpha = (byte)Mathf.RoundToInt(255f * Mathf.Clamp01(edge * size * 0.5f + 0.5f));
                     pixels[y * width + shape * size + x] = new Color32(255, 255, 255, alpha);
                 }

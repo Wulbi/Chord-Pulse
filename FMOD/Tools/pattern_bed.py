@@ -21,7 +21,7 @@ Data only (plus the small helpers that turn the old generator formulas into note
 """
 import progressions as P
 import samples
-from patterns import STYLE_COUNT, Inst, Layer, N, expand
+from patterns import BASS_VOICE_COUNT, STYLE_COUNT, Inst, Layer, N, expand
 
 # --- buses (mixer.py SUB_BUSES): each old track with its own effect or automation has its own sub-bus ---------------
 BASS_BUS = "Music Bed/Layers/Bass"                       # Tension crossfade (bass -> acid)
@@ -54,8 +54,31 @@ CHOIR = Inst("Choir", samples.CHOIR, CHOIR_BUS, 200, 600)
 DREAMY_BELLS = Inst("Bells", samples.BELLS, DREAMY_BELLS_BUS, 0, 0)
 DREAMY_SUB = Inst("SineSub", samples.SINE_SUB, LAYERS_BUS, 200, 600)
 
-SYNTHPOP, LATIN, FUNK, DREAMY = 0, 1, 2, 3
-assert STYLE_COUNT == 4
+SYNTHPOP, LATIN, FUNK, DREAMY, ROCK, LOFI = 0, 1, 2, 3, 4, 5
+assert STYLE_COUNT == 6
+# Rock / lo-fi (2026-11-29): a driving 8th bass and fuzz power chords; a mellow half-note bass and Rhodes 7th chords.
+ROCK_BASS = Inst("RockBass", samples.HOTBOX_BASS, BASS_BUS, 2, 60)
+ROCK_GUITAR = Inst("RockGuitar", samples.FUZZ_POWER, GUITAR_BUS, 0, 0)
+LOFI_BASS = Inst("LofiBass", samples.FORMANT_BASS, BASS_BUS, 5, 120)
+LOFI_KEYS = Inst("LofiKeys", samples.TINE_PIANO, KEYS_BUS, 0, 0)
+
+# Bass voices (2026-11-29): the synthpop bass's sound, chosen by Unity every few phrases (BassVoiceSelector). Voice 0 is
+# the original 101 bass (fever always plays it). Each voice plays the same notes at the same loudness: the note level
+# is moved by the original sample's RMS minus the voice sample's, plus a trim set from offline renders.
+BASS_VOICES = [BASS,
+               Inst("FormantBass", samples.FORMANT_BASS, BASS_BUS, 0, 0),
+               Inst("DeepRootBass", samples.DEEP_ROOT_BASS, BASS_BUS, 0, 0),
+               Inst("HotBoxBass", samples.HOTBOX_BASS, BASS_BUS, 0, 0),
+               Inst("ScreamerBass", samples.SCREAMER_BASS, BASS_BUS, 0, 0, max_pitch=18)]
+BASS_VOICE_TRIM = [0.0, -1.1, 0.2, -0.3, -1.6]   # offline renders, 124 BPM (2026-11-29): bass layer within 0.5 dB
+assert len(BASS_VOICES) == BASS_VOICE_COUNT == len(BASS_VOICE_TRIM)
+
+# Transition effect (2026-11-29): in the last bar before the bed moves to another style (ArrangementState.Transition;
+# not for breath phrases), a soft thunder roll. A rising sync sweep was dropped the same day: it sounded like a "boing"
+# at phrase ends and came too often.
+TRANSITION_BUS = LAYERS_BUS
+THUNDER = Inst("Thunder", samples.THUNDER, TRANSITION_BUS, 0, 0, max_pitch=0)
+TRANSITION_TARGET = {"thunder": -33.0}
 
 LAYERS = [
     Layer("Bass", "Bass - C Am F G"), Layer("Pluck", "Offbeat pluck"),
@@ -64,6 +87,8 @@ LAYERS = [
     Layer("Tension acid", "Tension acid bass"),
     Layer("Latin marimba", "Latin marimba"), Layer("Funk keys", "Funk keys"), Layer("Funk guitar", "Funk guitar"),
     Layer("Dreamy choir", "Dreamy choir"), Layer("Dreamy bells", "Dreamy bells"), Layer("Dreamy sub", "Dreamy sub"),
+    Layer("Transition fx", "Transition fx"),
+    Layer("Rock guitar", "Rock guitar"), Layer("Lofi keys", "Lofi keys"),
 ]
 
 BARS = 4
@@ -250,14 +275,76 @@ def phrase(pattern, inst):
     return make
 
 
+# ===== rock / lo-fi (2026-11-29) =======================================================================================
+STYLE_TARGET.update({"r_bass": -27.5, "r_guitar": -37.5, "l_bass": -27.0, "l_keys": -37.0})
+
+
+def rock_bass(ch, nxt):
+    r = R[ch]
+    return [(i * 0.5, r, 0.42, vol(STYLE_TARGET["r_bass"], samples.HOTBOX_BASS, r, 0.0 if i % 2 == 0 else -3.0))
+            for i in range(8)]
+
+
+def rock_guitar(ch, nxt):
+    """Power chords on 1 (held) and the and of 2, a short push on 4."""
+    root = R[ch] + 12
+    return [(x, root, length, vol(STYLE_TARGET["r_guitar"], samples.FUZZ_POWER, root, acc))
+            for x, length, acc in ((0.0, 1.4, 0.0), (1.5, 0.9, -2.0), (3.0, 0.4, -3.0))]
+
+
+def lofi_bass(ch, nxt):
+    """Mellow roots: a long root, the root again on the and of 2, a short step into the next chord."""
+    r = R[ch]
+    return [(x, m, length, vol(STYLE_TARGET["l_bass"], samples.FORMANT_BASS, m, acc))
+            for x, m, length, acc in ((0.0, r, 1.8, 0.0), (2.5, r, 0.9, -2.0), (3.5, P.approach(ch, nxt), 0.4, -4.0))]
+
+
+def lofi_keys(ch, nxt):
+    """Rhodes 7th chord without the root (3rd, 5th, 7th, 9th, from about E4): held on 1, pushed on the and of 3."""
+    root = P.SCALE[P.DEGREE[ch]] + 48
+    tones = [P.shift(root, k) for k in (2, 4, 6, 8)]
+    voicing = sorted(m if m >= 57 else m + 12 for m in tones)
+    return [(x, m, length, vol(STYLE_TARGET["l_keys"], samples.TINE_PIANO, m, acc - (2.0 if i == 3 else 0.0)))
+            for x, length, acc in ((0.0, 2.2, 0.0), (2.5, 1.3, -2.5)) for i, m in enumerate(voicing)]
+
+
+def voiced(pattern, v):
+    """phrase() for bass voice v: same notes, level moved to match the original bass sample (see BASS_VOICES)."""
+    inst = BASS_VOICES[v]
+    ref = samples.BASS[0][2]
+
+    def make(p):
+        ch = P.chords(p)
+        return [N(bar * 4 + x, m, length, vv + ref - inst.sample(m)[0][2] + BASS_VOICE_TRIM[v], inst)
+                for bar in range(BARS) for x, m, length, vv in pattern(ch[bar], ch[(bar + 1) % BARS])]
+    return make
+
+
+def bass_voices(name, pattern, **kw):
+    """The synthpop bass clip once per voice (voice 0 keeps the name)."""
+    return [c for v in range(BASS_VOICE_COUNT)
+            for c in expand(name if v == 0 else f"{name}V{v}", "Bass", voiced(pattern, v), bass_voices=(v,), **kw)]
+
+
+def transition_fx(p):
+    """A thunder roll through the last bar."""
+    return [N(12.0, 36, 3.5, vol(TRANSITION_TARGET["thunder"], samples.THUNDER, 36), THUNDER)]
+
+
 I1, I2 = 0.5, 1.5   # old Intensity conditions [0.5, 3] / [1.5, 3]
 # legacy_shift: how the old generator moved the note start (read only by the removed compare-legacy check; kept as a
 # record): "none"; "onset" (sample onset / pitch
 # ratio); "onset_not_phrase_start" (same, but not on a phrase's first bar); ("fixed", s); ("fixed_not_phrase_start", s).
 CLIPS = [c for group in (
-    expand("BassA", "Bass", phrase(bass_a, BASS), styles=(SYNTHPOP,), variation=(0, 0)),
-    expand("BassDrive", "Bass", phrase(bass_b, BASS), styles=(SYNTHPOP,), variation=(1, 2)),
-    expand("BassWalk", "Bass", phrase(bass_c, BASS), styles=(SYNTHPOP,), variation=(3, 4)),
+    bass_voices("BassA", bass_a, styles=(SYNTHPOP,), variation=(0, 0)),
+    bass_voices("BassDrive", bass_b, styles=(SYNTHPOP,), variation=(1, 2)),
+    bass_voices("BassWalk", bass_c, styles=(SYNTHPOP,), variation=(3, 4)),
+    expand("TransitionFx", "Transition fx", transition_fx, transition=True),
+    expand("RockBass", "Bass", phrase(rock_bass, ROCK_BASS), styles=(ROCK,)),
+    expand("RockGuitar", "Rock guitar", phrase(rock_guitar, ROCK_GUITAR), styles=(ROCK,), intensity=I1),
+    expand("LofiBass", "Bass", phrase(lofi_bass, LOFI_BASS), styles=(LOFI,)),
+    # lo-fi is a breath style (2026-11-29): breath phrases play at intensity 0, so its keys have no intensity condition
+    expand("LofiKeys", "Lofi keys", phrase(lofi_keys, LOFI_KEYS), styles=(LOFI,)),
     expand("LatinBass", "Bass", phrase(latin_bass, BASS_ENV), styles=(LATIN,)),
     expand("FunkBass", "Bass", phrase(funk_bass, RUBBER), styles=(FUNK,)),
     expand("PluckA1", "Pluck", lambda p: pluck_a(1, p), styles=(SYNTHPOP,), variation=(0, 2), intensity=I1,

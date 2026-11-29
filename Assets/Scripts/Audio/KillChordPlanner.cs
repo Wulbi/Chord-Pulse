@@ -110,7 +110,7 @@ public sealed class KillChordPlanner
     static void ReadState(Record chord, int beat, IKillBedState bed)
     {
         bool fever = bed.FeverZone(beat);
-        chord.Style = fever ? SoundManager.StyleSynthpop : bed.StyleAt(beat);
+        chord.Style = bed.StyleAt(beat);   // fever keeps its style (2026-11-29)
         chord.Combo = fever ? 0 : bed.ComboAt(beat);
         chord.Tension = fever ? 0f : bed.Tension;
         chord.Chord = bed.ChordAt(beat);

@@ -819,7 +819,8 @@ public class PatternSchedulerTests
         Assert.Greater(CountOf("LatinBass", 12.0), 0, "the latin bass of bar 4 is scheduled");
         Assert.AreEqual(0, CountOf("FeverBuildRoll") + CountOf("FeverBuildRiser"));
 
-        // QueueFever: fever from beat 16, so bar 4 (beats 12..16) becomes the build-up bar (style 0 + roll and riser).
+        // QueueFever: fever from beat 16, so bar 4 (beats 12..16) becomes the build-up bar: the latin bed stays (fever keeps
+        // its style, 2026-11-29) with variation / combo 0, plus the roll and riser.
         inputs.FeverStart = 32;
         _events.Clear();
         p.Invalidate(12, 11.0, 2.0);
@@ -828,16 +829,8 @@ public class PatternSchedulerTests
         Assert.AreEqual(5, CountOf("FeverBuildRiser"), "riser at 14 .. 15 (bar 4's notes only)");
         foreach (var e in _events)
             Assert.GreaterOrEqual(e.beat, 12.0, "only the build-up bar is re-stated");
-        foreach (var name in LatinClips)
-            Assert.AreEqual(0, CountOf(name), name + " re-scheduled in the build-up bar");
-        Assert.Greater(CountOf("BassA"), 0, "the build-up bar plays style 0");
-
-        At(15.0);
-        _shots.Update();
-        ulong build = (ulong)(12 * SamplesPerBeat) - 4096;
-        foreach (var s in _backend.Starts)
-            Assert.IsFalse(s.dspStart >= build && (s.inst == Instrument.BassEnv || s.inst == Instrument.Marimba),
-                $"cancelled latin note started: {s.inst} {s.midi}");
+        Assert.Greater(CountOf("LatinBass", 12.0), 0, "the build-up bar keeps the latin bed");
+        Assert.AreEqual(0, CountOf("BassA"), "no synthpop bass in a latin build-up bar");
     }
 
     [Test]

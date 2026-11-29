@@ -23,7 +23,6 @@ public sealed class FeatureLoopVisuals : MonoBehaviour
     int _phraseStart = int.MinValue;
     double _lastPhraseBeat;
     bool _announced;
-    int _lastFeverBeat = -1;
 
     public void Init(Camera playCamera, float arenaRadius, Material material)
     {
@@ -43,11 +42,11 @@ public sealed class FeatureLoopVisuals : MonoBehaviour
         Prewarm();
     }
 
-    // Build every style's emitter and pool now, so the first notes of a guest loop (or the first fever) do not
+    // Build every style's emitter and pool now, so the first notes of a guest loop do not
     // create GameObjects and renderers mid-song, which showed up as frame spikes.
     void Prewarm()
     {
-        var styles = new HashSet<FeatureVisualStyle> { _library.fallbackStyle, _library.feverStyle };
+        var styles = new HashSet<FeatureVisualStyle> { _library.fallbackStyle };
         foreach (var voice in _library.voiceDefaults)
             styles.Add(voice.style);
         foreach (var data in _library.loops)
@@ -64,7 +63,6 @@ public sealed class FeatureLoopVisuals : MonoBehaviour
     {
         _phraseStart = int.MinValue;
         _announced = false;
-        _lastFeverBeat = -1;
         _sparkles?.Clear();
         foreach (var emitter in _emitters.Values)
             emitter.Clear();
@@ -115,8 +113,6 @@ public sealed class FeatureLoopVisuals : MonoBehaviour
             }
         }
 
-        EmitFever(phraseBeat);
-
         // One beat before a guest loop arrives, the screen edges twinkle where its visuals will come from. Not while a
         // combo-break fade runs: the loop chosen for the next phrase is dropped when the fade ends.
         const float beatsPerPhrase = SoundManager.StepsPerPhrase / (float)SoundManager.StepsPerBeat;
@@ -126,24 +122,6 @@ public sealed class FeatureLoopVisuals : MonoBehaviour
             _sparkles.Twinkle(_library.AccentFor(_sound.UpcomingFeature));
         }
         _lastPhraseBeat = phraseBeat;
-    }
-
-    // Fever fills a whole phrase and has no guest: rainbow comets cross from both sides on every kick
-    // (Docs/MusicVisualsPlan.md 2-7). In the outro bar they thin out to one smaller comet per kick.
-    void EmitFever(double phraseBeat)
-    {
-        int beat = _sound.CurrentBeat;
-        if (_library.feverStyle == null || !_sound.FeverActive || beat == _lastFeverBeat || !_sound.KickOn(beat))
-            return;
-        _lastFeverBeat = beat;
-        var emitter = EmitterFor(_library.feverStyle);
-        bool outro = phraseBeat >= 3 * SoundManager.BeatsPerBar;
-        // Heights alternate high/low so the crossings fill the screen; pitch picks the height.
-        int high = (beat / 2) % 2 == 0 ? 92 : 74;
-        var note = new FeatureLoopNotes.Note((float)phraseBeat, high, outro ? 1 : 2, FeatureSelector.Instrument.Trumpet);
-        emitter.Emit(note, outro ? 0.75f : 1f, -1);
-        if (!outro)
-            emitter.Emit(new FeatureLoopNotes.Note((float)phraseBeat, 166 - high, 2, FeatureSelector.Instrument.Trumpet), 1f, 1);
     }
 
     IFeatureEmitter EmitterFor(FeatureVisualStyle style)

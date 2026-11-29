@@ -67,7 +67,7 @@ public class ArrangementTimelineTests
     }
 
     [Test]
-    public void At_FeverZone_PlaysStyle0Variation0Combo0_FeverIntensityMax()
+    public void At_FeverZone_KeepsTheStyle_Variation0Combo0_FeverIntensityMax()
     {
         var x = Inputs();
         x.FeverStart = 96; // build-up bar 88..95, fever 96..127
@@ -78,8 +78,10 @@ public class ArrangementTimelineTests
         var outro = ArrangementTimeline.At(120, in x);
         var after = ArrangementTimeline.At(128, in x);
         Assert.AreEqual((2, 4, 3, 2f, FeverPhaseMask.None), (before.Style, before.Variation, before.Combo, before.Intensity, before.Fever));
-        Assert.AreEqual((0, 0, 0, 2f, FeverPhaseMask.Build), (build.Style, build.Variation, build.Combo, build.Intensity, build.Fever));
-        Assert.AreEqual((0, 0, 0, 3f, FeverPhaseMask.Impact), (impact.Style, impact.Variation, impact.Combo, impact.Intensity, impact.Fever));
+        // Fever keeps the style it starts from (2026-11-29): the build-up bar is the current phrase's style, the fever
+        // phrase the next phrase's (SoundManager holds it to the same style when fever is queued).
+        Assert.AreEqual((2, 0, 0, 2f, FeverPhaseMask.Build), (build.Style, build.Variation, build.Combo, build.Intensity, build.Fever));
+        Assert.AreEqual((x.StyleNext, 0, 0, 3f, FeverPhaseMask.Impact), (impact.Style, impact.Variation, impact.Combo, impact.Intensity, impact.Fever));
         Assert.AreEqual(FeverPhaseMask.Fever, fever.Fever);
         Assert.AreEqual(3f, fever.Intensity);
         Assert.AreEqual(FeverPhaseMask.Outro, outro.Fever);
@@ -239,7 +241,14 @@ public class ArrangementTimelineTests
         b.StyleCurrent = a.StyleNext; b.VariationCurrent = a.VariationNext; b.SectionPhraseCurrent = a.SectionPhraseNext;
         b.FeatureCurrent = a.FeatureNext; b.BreathCurrent = a.BreathNext;
         b.StyleNext = 3; b.VariationNext = 1; b.SectionPhraseNext = 1; b.FeatureNext = 0; b.BreathNext = true;
-        Assert.AreEqual(-1, ArrangementTimeline.FirstDifferentStep(in a, in b, 64, 90));
+        Assert.AreEqual(-1, ArrangementTimeline.FirstDifferentStep(in a, in b, 64, 87));
+        // A breath phrase next gets no transition effect...
+        Assert.AreEqual(-1, ArrangementTimeline.FirstDifferentStep(in a, in b, 64, 95));
+        Assert.IsFalse(ArrangementTimeline.At(88, in b).Transition);
+        // ...a move to another rotating style does: the new phrase's last bar, three bars ahead.
+        b.StyleNext = 4; b.BreathNext = false;
+        Assert.AreEqual(88, ArrangementTimeline.FirstDifferentStep(in a, in b, 64, 95));
+        Assert.IsTrue(ArrangementTimeline.At(88, in b).Transition);
     }
 
     [Test]

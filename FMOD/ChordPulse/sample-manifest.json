@@ -1493,7 +1493,7 @@
     "sample_rate": 44100,
     "bits": 16,
     "duration_seconds": 0.900794,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "WorldPerc/Tumba_HitFM_v3_rr1_Sum.wav",
@@ -1603,7 +1603,7 @@
     "sample_rate": 44100,
     "bits": 16,
     "duration_seconds": 1.105306,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "WorldPerc/Cowbell1_Muted_v3_rr1_Mid.wav",
@@ -1779,7 +1779,7 @@
     "sample_rate": 44100,
     "bits": 16,
     "duration_seconds": 1.279728,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "WorldPerc/Agogo_High_v2_rr1_Mid.wav",
@@ -2055,7 +2055,7 @@
     "duration_seconds": 2.2,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Synth/AT20V_ResoPluck_A4_v100.wav",
@@ -2076,7 +2076,7 @@
     "duration_seconds": 0.370159,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Synth/AT20V_ResoPluck_C4_v100.wav",
@@ -2097,7 +2097,7 @@
     "duration_seconds": 2.2,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Synth/AT20V_ResoPluck_E4_v100.wav",
@@ -2118,7 +2118,7 @@
     "duration_seconds": 2.2,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Synth/AT20V_RingBell_C5_v100.wav",
@@ -2265,7 +2265,7 @@
     "duration_seconds": 0.843651,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "SynthBass/AT303_DeepRoot_F1_v100.wav",
@@ -2286,7 +2286,7 @@
     "duration_seconds": 0.574717,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "SynthBass/AT303_HotBox_A2_v100.wav",
@@ -2307,7 +2307,7 @@
     "duration_seconds": 0.735805,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "SynthBass/AT303_HotBox_D2_v100.wav",
@@ -2328,7 +2328,7 @@
     "duration_seconds": 0.650522,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "SynthBass/AT303_Pocket_D2_v100.wav",
@@ -2433,7 +2433,7 @@
     "duration_seconds": 0.645261,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "SynthBass/AT303_Screamer_E3_v127.wav",
@@ -2454,7 +2454,7 @@
     "duration_seconds": 0.645782,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "SynthBass/AT303_Squelch_A1_v127.wav",
@@ -2685,7 +2685,7 @@
     "duration_seconds": 2.7,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Synth/AT700_FatSawLead_A4_v100.wav",
@@ -2706,7 +2706,7 @@
     "duration_seconds": 2.042063,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Synth/AT700_FatSawLead_E4_v100.wav",
@@ -2727,7 +2727,7 @@
     "duration_seconds": 2.7,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Synth/AT700_Flute_A4_v96.wav",
@@ -2748,7 +2748,7 @@
     "duration_seconds": 2.033855,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Synth/AT700_Flute_D4_v96.wav",
@@ -2769,7 +2769,7 @@
     "duration_seconds": 2.015261,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Synth/AT700_LaserZap_C4_v100.wav",
@@ -2937,7 +2937,7 @@
     "duration_seconds": 6.5,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Synth/AT700_TineKeys_C3_v110.wav",
@@ -3021,7 +3021,7 @@
     "duration_seconds": 2.7,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Synth/ATFS1_BreathFlute_D4_v96.wav",
@@ -3042,7 +3042,7 @@
     "duration_seconds": 2.7,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "SynthBass/ATFS1_FormantBass_A1_v100.wav",
@@ -3063,7 +3063,7 @@
     "duration_seconds": 1.8,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "SynthBass/ATFS1_FormantBass_E1_v100.wav",
@@ -3084,7 +3084,7 @@
     "duration_seconds": 1.8,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "SynthBass/ATFS1_FormantBass_E2_v100.wav",
@@ -3105,7 +3105,7 @@
     "duration_seconds": 1.8,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Synth/ATFS1_FormantBells_C5_v100.wav",
@@ -3231,7 +3231,7 @@
     "duration_seconds": 4.5,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Synth/ATFS1_HighChoir_E4_v90.wav",
@@ -3252,7 +3252,7 @@
     "duration_seconds": 4.5,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Synth/ATFS1_LaLaLead_A3_v100.wav",
@@ -3588,7 +3588,7 @@
     "duration_seconds": 2.378753,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Synth/DeviceNTI_HammerStab_C3Eb3G3_v100.wav",
@@ -3609,7 +3609,7 @@
     "duration_seconds": 1.9,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Synth/DeviceNTI_HammerStab_F3Ab3C4_v100.wav",
@@ -3630,7 +3630,7 @@
     "duration_seconds": 1.9,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Synth/DeviceNTI_HeldBreath_C2_v90.wav",
@@ -3672,7 +3672,7 @@
     "duration_seconds": 2.599297,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Synth/DeviceNTI_HornSection_G3Bb3D4_v100.wav",
@@ -3693,7 +3693,7 @@
     "duration_seconds": 2.2,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Synth/DeviceNTI_RiteBell_C4_v100.wav",
@@ -3798,7 +3798,7 @@
     "duration_seconds": 2.7,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Synth/DeviceNTI_SundayOrgan_F2C3F3_v100.wav",
@@ -3819,7 +3819,7 @@
     "duration_seconds": 2.188821,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Synth/DeviceNTI_VibeMallet_C4_v100.wav",
@@ -3840,7 +3840,7 @@
     "duration_seconds": 1.9961,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Synth/DeviceNTI_VibeMallet_Eb4_v100.wav",
@@ -3861,7 +3861,7 @@
     "duration_seconds": 3.0,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Synth/DeviceNTI_VibeMallet_G4_v100.wav",
@@ -3882,7 +3882,7 @@
     "duration_seconds": 2.116372,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Guitar/Thrum_BaritoneNote_B1_v100.wav",
@@ -3945,7 +3945,7 @@
     "duration_seconds": 2.078027,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Guitar/Thrum_CleanNote_A3_v100.wav",
@@ -4134,7 +4134,7 @@
     "duration_seconds": 1.918095,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Guitar/Thrum_DINote_E3_v100.wav",
@@ -4155,7 +4155,7 @@
     "duration_seconds": 2.2,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Guitar/Thrum_DINote_E4_v100.wav",
@@ -4176,7 +4176,7 @@
     "duration_seconds": 2.042426,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Guitar/Thrum_FuzzPowerA5_A1E2A2_v100.wav",
@@ -4197,7 +4197,7 @@
     "duration_seconds": 2.585578,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Guitar/Thrum_HarmonicBell_B4_v100.wav",
@@ -4218,7 +4218,7 @@
     "duration_seconds": 3.6,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Guitar/Thrum_HarmonicBell_E4_v100.wav",
@@ -4239,7 +4239,7 @@
     "duration_seconds": 3.6,
     "modifications": "None: byte-identical original WAV",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Guitar/Thrum_PowerChordE5_E2B2E3_v100.wav",
@@ -4491,7 +4491,7 @@
     "duration_seconds": 4.333333,
     "modifications": "None: byte-identical original WAV (renamed with Cowsynth_ prefix)",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Synth/Cowsynth_tuned_a3.wav",
@@ -4512,7 +4512,7 @@
     "duration_seconds": 13.333333,
     "modifications": "None: byte-identical original WAV (renamed with Cowsynth_ prefix)",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Synth/Cowsynth_tuned_c4.wav",
@@ -4533,7 +4533,7 @@
     "duration_seconds": 6.666667,
     "modifications": "None: byte-identical original WAV (renamed with Cowsynth_ prefix)",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Synth/Cowsynth_tuned_d4.wav",
@@ -4554,7 +4554,7 @@
     "duration_seconds": 7.333333,
     "modifications": "None: byte-identical original WAV (renamed with Cowsynth_ prefix)",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Synth/Cowsynth_tuned_e4.wav",
@@ -4575,7 +4575,7 @@
     "duration_seconds": 7.666667,
     "modifications": "None: byte-identical original WAV (renamed with Cowsynth_ prefix)",
     "usage": "Electric instrument candidate",
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Synth/Cowsynth_natural_cchirp_1.wav",
@@ -4618,7 +4618,7 @@
     "sample_rate": 48000,
     "bits": 24,
     "duration_seconds": 3.085688,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "AcousticDrums/JazzKit/Virtuosity_mid_kick_snon_vl4_rr1.flac",
@@ -4662,7 +4662,7 @@
     "sample_rate": 48000,
     "bits": 24,
     "duration_seconds": 1.902375,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "AcousticDrums/JazzKit/Virtuosity_mid_snare_rimshot_vl12.flac",
@@ -4684,7 +4684,7 @@
     "sample_rate": 48000,
     "bits": 24,
     "duration_seconds": 1.970708,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "AcousticDrums/JazzKit/Virtuosity_mid_snare_crossstick_vl16.flac",
@@ -4706,7 +4706,7 @@
     "sample_rate": 48000,
     "bits": 24,
     "duration_seconds": 2.536417,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "AcousticDrums/JazzKit/Virtuosity_mid_snare_roll_vl5.wav",
@@ -4728,7 +4728,7 @@
     "sample_rate": 48000,
     "bits": 24,
     "duration_seconds": 10.1915,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "AcousticDrums/JazzKit/Virtuosity_mid_htom_center_vl16.flac",
@@ -4750,7 +4750,7 @@
     "sample_rate": 48000,
     "bits": 24,
     "duration_seconds": 2.232604,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "AcousticDrums/JazzKit/Virtuosity_mid_ltom_center_vl16.flac",
@@ -4772,7 +4772,7 @@
     "sample_rate": 48000,
     "bits": 24,
     "duration_seconds": 4.188375,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "AcousticDrums/JazzKit/Virtuosity_mid_hh_closed_vl4_rr1.flac",
@@ -4794,7 +4794,7 @@
     "sample_rate": 48000,
     "bits": 24,
     "duration_seconds": 0.781042,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "AcousticDrums/JazzKit/Virtuosity_mid_hh_open_vl4_rr1.flac",
@@ -4816,7 +4816,7 @@
     "sample_rate": 48000,
     "bits": 24,
     "duration_seconds": 11.414375,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "AcousticDrums/JazzKit/Virtuosity_mid_hh_pedal_vl3_rr1.flac",
@@ -4838,7 +4838,7 @@
     "sample_rate": 48000,
     "bits": 24,
     "duration_seconds": 2.311562,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "AcousticDrums/JazzKit/Virtuosity_mid_ride_ride_vl3_rr1.flac",
@@ -4860,7 +4860,7 @@
     "sample_rate": 48000,
     "bits": 24,
     "duration_seconds": 7.774542,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "AcousticDrums/JazzKit/Virtuosity_mid_ride_bell_vl3_rr1.flac",
@@ -4882,7 +4882,7 @@
     "sample_rate": 48000,
     "bits": 24,
     "duration_seconds": 7.124604,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "AcousticDrums/JazzKit/Virtuosity_mid_crash_crash_vl3_rr1.flac",
@@ -4904,7 +4904,7 @@
     "sample_rate": 48000,
     "bits": 24,
     "duration_seconds": 14.107229,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "AcousticDrums/JazzKit/Virtuosity_lofi_kick_snoff_vl4_rr1.flac",
@@ -4926,7 +4926,7 @@
     "sample_rate": 48000,
     "bits": 24,
     "duration_seconds": 3.085688,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "AcousticDrums/JazzKit/Virtuosity_lofi_snare_center_vl36.flac",
@@ -4948,7 +4948,7 @@
     "sample_rate": 48000,
     "bits": 24,
     "duration_seconds": 1.902375,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "AcousticDrums/JazzKit/Virtuosity_lofi_hh_closed_vl4_rr1.flac",
@@ -4970,7 +4970,7 @@
     "sample_rate": 48000,
     "bits": 24,
     "duration_seconds": 0.781042,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "AcousticDrums/RockKit/BigRusty_kick_k_vl14_rr1.flac",
@@ -4992,7 +4992,7 @@
     "sample_rate": 44100,
     "bits": 16,
     "duration_seconds": 1.698571,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "AcousticDrums/RockKit/BigRusty_oh_k_vl14_rr1.flac",
@@ -5058,7 +5058,7 @@
     "sample_rate": 44100,
     "bits": 16,
     "duration_seconds": 1.927506,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "AcousticDrums/RockKit/BigRusty_top_sn_rims_vl6_rr1.flac",
@@ -5102,7 +5102,7 @@
     "sample_rate": 44100,
     "bits": 16,
     "duration_seconds": 1.632925,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "AcousticDrums/RockKit/BigRusty_top_sn_ss_vl4_rr1.flac",
@@ -5146,7 +5146,7 @@
     "sample_rate": 44100,
     "bits": 16,
     "duration_seconds": 1.838458,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "AcousticDrums/RockKit/BigRusty_cl_t14_vl6_rr1.flac",
@@ -5168,7 +5168,7 @@
     "sample_rate": 44100,
     "bits": 16,
     "duration_seconds": 2.496712,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "AcousticDrums/RockKit/BigRusty_oh_t14_vl6_rr1.flac",
@@ -5212,7 +5212,7 @@
     "sample_rate": 44100,
     "bits": 16,
     "duration_seconds": 2.269909,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "AcousticDrums/RockKit/BigRusty_oh_t18_vl8_rr1.flac",
@@ -5256,7 +5256,7 @@
     "sample_rate": 44100,
     "bits": 16,
     "duration_seconds": 2.980862,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "AcousticDrums/RockKit/BigRusty_oh_t22_vl7_rr1.flac",
@@ -5322,7 +5322,7 @@
     "sample_rate": 44100,
     "bits": 16,
     "duration_seconds": 1.242358,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "AcousticDrums/RockKit/BigRusty_cl_ht_open_vl6_rr1.flac",
@@ -5366,7 +5366,7 @@
     "sample_rate": 44100,
     "bits": 16,
     "duration_seconds": 9.911769,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "AcousticDrums/RockKit/BigRusty_cl_cr_vl5_rr1.flac",
@@ -5410,7 +5410,7 @@
     "sample_rate": 44100,
     "bits": 16,
     "duration_seconds": 17.19839,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "AcousticDrums/RockKit/BigRusty_cl_cn_vl5_rr1.flac",
@@ -5454,7 +5454,7 @@
     "sample_rate": 44100,
     "bits": 16,
     "duration_seconds": 9.499796,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "AcousticDrums/RockKit/BigRusty_cl_rd_vl10_rr1.flac",
@@ -5498,7 +5498,7 @@
     "sample_rate": 44100,
     "bits": 16,
     "duration_seconds": 18.411406,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "AcousticDrums/RockKit/BigRusty_cl_rd_bl_vl4_rr1.flac",
@@ -5542,7 +5542,7 @@
     "sample_rate": 44100,
     "bits": 16,
     "duration_seconds": 11.583175,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Sparkle/BellTree_Hit_C5_rr1_Mid.wav",
@@ -5674,7 +5674,7 @@
     "sample_rate": 44100,
     "bits": 24,
     "duration_seconds": 5.253379,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Sparkle/Tamb1_Hit_v2_rr1_Mid.wav",
@@ -5740,7 +5740,7 @@
     "sample_rate": 44100,
     "bits": 16,
     "duration_seconds": 9.703039,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Sparkle/Triangle1_Hit_v2_rr1_Mid.wav",
@@ -6004,7 +6004,7 @@
     "sample_rate": 44100,
     "bits": 24,
     "duration_seconds": 2.998322,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Sparkle/HB_2.wav",
@@ -6026,7 +6026,7 @@
     "sample_rate": 44100,
     "bits": 24,
     "duration_seconds": 1.269433,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Quirky/flexatone_slap1.wav",
@@ -6070,7 +6070,7 @@
     "sample_rate": 44100,
     "bits": 24,
     "duration_seconds": 3.800839,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Quirky/flexatone_fast.wav",
@@ -6114,7 +6114,7 @@
     "sample_rate": 44100,
     "bits": 16,
     "duration_seconds": 1.579796,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Quirky/Ratchet2_Fast_rr1_Mid.wav",
@@ -6268,7 +6268,7 @@
     "sample_rate": 44100,
     "bits": 16,
     "duration_seconds": 1.319456,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Quirky/Didgeridoo1_Bark1_Main_rr3.wav",
@@ -6290,7 +6290,7 @@
     "sample_rate": 44100,
     "bits": 24,
     "duration_seconds": 0.463039,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Quirky/Didgeridoo1_BarkDown2_Main.wav",
@@ -6312,7 +6312,7 @@
     "sample_rate": 44100,
     "bits": 24,
     "duration_seconds": 2.125442,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Quirky/Didgeridoo1_Short1_Main_rr2.wav",
@@ -6400,7 +6400,7 @@
     "sample_rate": 44100,
     "bits": 16,
     "duration_seconds": 1.69678,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Quirky/LogDrumHi_MedM_v3_rr1_Sum.wav",
@@ -6574,7 +6574,7 @@
     "sample_rate": 44100,
     "bits": 16,
     "duration_seconds": 0.6,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Chiptune/Chip_Arp_C.wav",
@@ -6594,7 +6594,7 @@
     "sample_rate": 44100,
     "bits": 16,
     "duration_seconds": 0.6,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Chiptune/Chip_Arp_F.wav",
@@ -6614,7 +6614,7 @@
     "sample_rate": 44100,
     "bits": 16,
     "duration_seconds": 0.6,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Chiptune/Chip_Arp_G.wav",
@@ -6634,7 +6634,7 @@
     "sample_rate": 44100,
     "bits": 16,
     "duration_seconds": 0.6,
-    "location": "SampleLibrary"
+    "location": "FMOD/ChordPulse/Assets"
   },
   {
     "file": "Chiptune/Chip_FX_Coin.wav",

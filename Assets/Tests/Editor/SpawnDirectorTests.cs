@@ -350,7 +350,7 @@ public class SpawnDirectorTests
             Assert.GreaterOrEqual(r.RunMin, 1, "row " + i);
             Assert.GreaterOrEqual(r.RunMax, r.RunMin, "row " + i);
             Assert.LessOrEqual(r.PairChance + r.TripleChance, 1.0, "row " + i);
-            foreach (double p in new[] { r.PairChance, r.TripleChance, r.HiddenChance, r.ChordPairChance, r.ChargerChance, r.SplitterChance, r.MixChance })
+            foreach (double p in new[] { r.PairChance, r.TripleChance, r.HiddenChance, r.ChordPairChance, r.ChargerChance, r.SplitterChance, r.MixChance, r.DyeChance })
             { Assert.GreaterOrEqual(p, 0.0, "row " + i); Assert.LessOrEqual(p, 1.0, "row " + i); }
         }
     }
@@ -361,7 +361,7 @@ public class SpawnDirectorTests
         foreach (double t in new[] { 0.0, 20.0 })
         {
             var r = Stage(t);
-            Assert.AreEqual(0.0, r.PairChance + r.TripleChance + r.HiddenChance + r.ChordPairChance + r.ChargerChance + r.SplitterChance + r.MixChance);
+            Assert.AreEqual(0.0, r.PairChance + r.TripleChance + r.HiddenChance + r.ChordPairChance + r.ChargerChance + r.SplitterChance + r.MixChance + r.DyeChance);
         }
         Assert.Greater(Stage(0).IntervalSteps, Stage(20).IntervalSteps);
         Assert.Greater(Stage(20).IntervalSteps, Stage(40).IntervalSteps);
@@ -421,6 +421,25 @@ public class SpawnDirectorTests
         double share = eligible.Count(x => x.order.Kind == EnemyKind.Splitter) / (double)eligible.Count;
         Assert.AreEqual(Stage(300).SplitterChance, share, 0.04);
     }
+
+    [Test] public void DyeChances_FollowTheSpec()
+    { CollectionAssert.AreEqual(new[] { 0.0, 0.0, 0.0, 0.05, 0.08, 0.11, 0.14, 0.17, 0.20 },
+        GameplayTuning.SpawnStages.Select(r => r.DyeChance).ToArray()); }
+    [Test] public void Dyes_AreNeverGrayPairsOrInFever()
+    { var s = NoChargers(AfterOpening(Collect(0, 4000, Ctx(section: 3, seconds: 300))));
+      var dyes = s.Where(x => x.order.Kind == EnemyKind.Dye).ToList(); Assert.Greater(dyes.Count, 20);
+      foreach (var x in dyes) { Assert.IsFalse(x.order.Hidden); Assert.AreEqual(-1, x.order.SecondColorIndex); }
+      Assert.IsFalse(Collect(0, 400, Ctx(fever: true, seconds: 600)).Any(x => x.order.Kind == EnemyKind.Dye)); }
+    [Test] public void Dyes_FollowTheTable()
+    { var s = NoChargers(AfterOpening(Collect(0, 20000, Ctx(section: 3, seconds: 300))));
+      var eligible = s.Where(x => !x.order.Hidden && x.order.SecondColorIndex < 0 && x.order.Kind != EnemyKind.Splitter).ToList();
+      double share = eligible.Count(x => x.order.Kind == EnemyKind.Dye) / (double)eligible.Count;
+      Assert.AreEqual(Stage(300).DyeChance, share, 0.04); }
+    [Test] public void NoDyes_BeforeSixtySeconds()
+    { Assert.IsFalse(Collect(0, 4000, Ctx(section: 3, seconds: 59)).Any(x => x.order.Kind == EnemyKind.Dye)); }
+    [Test] public void DyeMates_AreDyesToo_OtherMatesStayBasic()
+    { var dye = new SpawnOrder { Kind = EnemyKind.Dye, ColorIndex = 1, Count = 3 }; Assert.AreEqual(EnemyKind.Dye, dye.Mate().Kind);
+      var split = new SpawnOrder { Kind = EnemyKind.Splitter, ColorIndex = 1, Count = 3 }; Assert.AreEqual(EnemyKind.Basic, split.Mate().Kind); }
 
     [Test]
     public void LateRows_HaveMoreSpecialsThanEarlyRows()
@@ -528,7 +547,7 @@ public class SpawnDirectorTests
             var mate = x.order.Mate();
             Assert.IsFalse(mate.Hidden);
             Assert.AreEqual(-1, mate.SecondColorIndex);
-            Assert.AreEqual(EnemyKind.Basic, mate.Kind);
+            Assert.AreEqual(x.order.Kind == EnemyKind.Dye ? EnemyKind.Dye : EnemyKind.Basic, mate.Kind);   // a dye slot's mates are dyes
             Assert.AreEqual(x.order.ColorIndex, mate.ColorIndex);
             Assert.AreEqual(x.order.Speed, mate.Speed);
         }

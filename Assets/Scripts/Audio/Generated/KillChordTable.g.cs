@@ -2,7 +2,7 @@
 // Kill chord one-shot tables: per style/colour instrument, octave shift and length, plus the voicing and extras.
 public static class KillChordTable
 {
-    public const int Styles = 4;
+    public const int Styles = 6;
     public const int Colors = 3;
 
     /// <summary>[style, colour] instrument (colour: 0 Red, 1 Blue, 2 Yellow).</summary>
@@ -12,6 +12,8 @@ public static class KillChordTable
         { Instrument.Marimba, Instrument.Vibes, Instrument.Glock },
         { Instrument.Brass, Instrument.Guitar, Instrument.Clav },
         { Instrument.Glass, Instrument.Harp, Instrument.Bells },
+        { Instrument.Brass, Instrument.Guitar, Instrument.OrigRed },
+        { Instrument.Vibes, Instrument.Harp, Instrument.Marimba },
     };
 
     /// <summary>[style, colour] octave shift in semitones.</summary>
@@ -21,6 +23,8 @@ public static class KillChordTable
         { 0, 0, 24 },
         { 0, -12, 12 },
         { 0, 0, 12 },
+        { 0, -12, 0 },
+        { 0, 0, 0 },
     };
 
     /// <summary>[style, colour] note length in beats.</summary>
@@ -30,10 +34,12 @@ public static class KillChordTable
         { 1.0, 1.5, 1.5 },
         { 0.6, 0.6, 0.5 },
         { 1.5, 2.0, 2.0 },
+        { 0.6, 0.6, 0.6 },
+        { 1.5, 1.5, 1.0 },
     };
 
     /// <summary>[style] main-note target level in dB; style 0 keeps the original per-note level.</summary>
-    public static readonly float[] TargetDb = { -27.0f, -27.0f, -27.0f, -28.5f };
+    public static readonly float[] TargetDb = { -27.0f, -27.0f, -27.0f, -28.5f, -27.0f, -27.0f };
 
     /// <summary>Chord ids (PatternTable.ChordNames): 0 C, 1 Am, 2 F, 3 G, 4 Dm, 5 Em.</summary>
     public const int Chords = 6;
@@ -67,4 +73,31 @@ public static class KillChordTable
     {
         return style == 3 ? Instrument.Sub : Instrument.Bass;
     }
+
+    // Miss "ti-rik" (kill_oneshots.py MISS_*): a wrong note on the missed colour's kill instrument.
+    /// <summary>Voice of <see cref="Voicing"/> the miss figure starts from.</summary>
+    public const int MissVoice = 2;
+    public const double MissGapSeconds = 0.05;
+    public const double MissLengthSeconds = 0.11;
+    /// <summary>Semitones from the chord tone: the ordinary figure and the one for a big lost combo.</summary>
+    public static readonly int[] MissFigure = { 0, 1 };
+    public static readonly int[] MissBigFigure = { 1, 0, -1 };
+    public const int MissBigCombo = 5;
+    /// <summary>dB over the style's kill-note level: combo 0 / ordinary / big lost combo.</summary>
+    public const float MissSoftDb = 1.5f;
+    public const float MissDb = 3.0f;
+    public const float MissBigDb = 5.0f;
+    /// <summary>A miss that hit no enemy: this colour's instrument, at MissWhiffOctave[style].</summary>
+    public const int MissWhiffColor = 1;
+    public static readonly int[] MissWhiffOctave = { -12, 12, 0, 12, 0, 12 };
+    /// <summary>[style, colour 0-2 / 3 = whiff] trim (dB) so an ordinary miss peaks 3 dB over that colour's kill chord.</summary>
+    public static readonly float[,] MissTrimDb =
+    {
+        { 0.5f, 3.8f, 0.8f, 9.0f },
+        { 2.3f, 1.9f, 5.1f, 4.4f },
+        { 5.3f, -0.6f, 0.7f, -1.4f },
+        { 2.6f, -1.5f, 2.6f, 1.9f },
+        { 5.3f, -0.6f, 0.5f, -1.4f },
+        { 1.9f, -2.5f, 2.3f, 0.9f },
+    };
 }

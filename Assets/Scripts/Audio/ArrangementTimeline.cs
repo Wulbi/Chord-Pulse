@@ -34,6 +34,8 @@ public struct ArrangementInputs
     public int FeverVariant, FeverGuest;
     /// <summary>Chord progression of the phrase being played and of the next one (ProgressionSelector).</summary>
     public int ProgressionCurrent, ProgressionNext;
+    /// <summary>Bass voice of the phrase being played and of the next one (BassVoiceSelector).</summary>
+    public int BassVoiceCurrent, BassVoiceNext;
 }
 
 /// <summary>
@@ -110,7 +112,7 @@ public static class ArrangementTimeline
         int combo = x.PinCombo >= 0 ? x.PinCombo : ComboLadder.ComboLevel(rung);
         return new ArrangementState
         {
-            Style = zone ? 0 : next ? x.StyleNext : x.StyleCurrent,
+            Style = next ? x.StyleNext : x.StyleCurrent,   // fever keeps its style (2026-11-29)
             Variation = zone ? 0 : next ? x.VariationNext : x.VariationCurrent,
             Combo = zone ? 0 : combo,
             Intensity = fever ? MaxIntensity : breath ? 0 : intensity,
@@ -119,13 +121,19 @@ public static class ArrangementTimeline
             SectionPhrase = next ? x.SectionPhraseNext : x.SectionPhraseCurrent,
             FeverVariant = zone ? x.FeverVariant : 0,
             Progression = next ? x.ProgressionNext : x.ProgressionCurrent,
+            BassVoice = zone ? 0 : next ? x.BassVoiceNext : x.BassVoiceCurrent,
+            // a real style change only: entering or leaving a breath phrase (dreamy) gets no transition effect
+            Transition = !next && !zone && step >= x.PhraseStartStep + StepsPerPhrase - StepsPerBar &&
+                         x.StyleNext != x.StyleCurrent && !x.BreathNext && !x.BreathCurrent &&
+                         x.StyleNext != 3 && x.StyleCurrent != 3,
         };
     }
 
     static bool Same(in ArrangementState a, in ArrangementState b) =>
         a.Style == b.Style && a.Variation == b.Variation && a.Combo == b.Combo && a.Intensity == b.Intensity &&
         a.Fever == b.Fever && a.FeatureLoop == b.FeatureLoop && a.SectionPhrase == b.SectionPhrase &&
-        a.FeverVariant == b.FeverVariant && a.Progression == b.Progression;
+        a.FeverVariant == b.FeverVariant && a.Progression == b.Progression && a.Transition == b.Transition &&
+        a.BassVoice == b.BassVoice;
 
     /// <summary>First step in [fromStep, toStep] whose state differs between the two decision sets, or -1.</summary>
     public static int FirstDifferentStep(in ArrangementInputs before, in ArrangementInputs after, int fromStep, int toStep)

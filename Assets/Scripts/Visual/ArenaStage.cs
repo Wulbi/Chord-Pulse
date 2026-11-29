@@ -43,6 +43,16 @@ public sealed class ArenaStage
     /// <summary>How much the bed visuals are drained this frame (Desaturate / Dim as applied).</summary>
     public float AppliedDesaturate;
     public float AppliedDim;
+    /// <summary>0..1: how much the fever look is on (snaps on at the fever downbeat, fades out after it).</summary>
+    public float Fever;
+    /// <summary>Heard beats into the fever phrase (0..16); 16 once fever is over.</summary>
+    public float FeverBeat = FeverBeats;
+    /// <summary>0..1 through the fever's last bar (the outro), where the ring counts down; 0 before it.</summary>
+    public float FeverOutro => Mathf.Clamp01((FeverBeat - (FeverBeats - SoundManager.BeatsPerBar)) / SoundManager.BeatsPerBar);
+    /// <summary>The fever rainbow's hue for this beat of the phrase: one step round the wheel per beat.</summary>
+    public float FeverHue => Mathf.Repeat(Mathf.Floor(FeverBeat) / 8f, 1f);
+
+    public const float FeverBeats = SoundManager.StepsPerPhrase / (float)SoundManager.StepsPerBeat;
 
     public float RingRadius => BaseRadius * RingScale;
 

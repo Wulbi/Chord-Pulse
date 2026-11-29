@@ -45,8 +45,10 @@ STYLES = {
     1: [("Marimba", 0, 1.0), ("Vibes", 0, 1.5), ("Glock", 24, 1.5)],
     2: [("Brass", 0, 0.6), ("Guitar", -12, 0.6), ("Clav", 12, 0.5)],
     3: [("Glass", 0, 1.5), ("Harp", 0, 2.0), ("Bells", 12, 2.0)],
+    4: [("Brass", 0, 0.6), ("Guitar", -12, 0.6), ("OrigRed", 0, 0.6)],      # rock (2026-11-29)
+    5: [("Vibes", 0, 1.5), ("Harp", 0, 1.5), ("Marimba", 0, 1.0)],          # lo-fi
 }
-TARGET = [-27.0, -27.0, -27.0, -28.5]   # style 0: original per-note level (~-27 dB); 3 trimmed by the Task 6 styles capture
+TARGET = [-27.0, -27.0, -27.0, -28.5, -27.0, -27.0]   # style 0: original per-note level (~-27 dB); 3 trimmed by the Task 6 styles capture
 EXTRA = {"seventh": -30.0, "bell": -33.0, "punch": -30.0}
 
 
@@ -87,6 +89,69 @@ def punch_instrument(style):
     return "Sub" if style == 3 else "Bass"
 
 
+# --- miss "ti-rik" (2026-11-28): a wrong note on the missed enemy's own kill instrument --------------------------------
+# A pulse that kills nothing breaks the combo. Unity plays at once (not on the beat) a quick figure on the instrument the
+# kill chord of that colour uses in the bed style ([style, colour] as above, fever = style 0): the chord's VOICING voice
+# MISS_VOICE (a chord tone of the bar playing), then a semitone above it - a short, deliberate clash. A miss that lost a
+# big combo plays three notes falling by semitones (+1, 0, -1). A pulse that hit no enemy (it reached the edge) uses the
+# style's MISS_WHIFF colour an octave lower (or higher where the instrument does not reach down). Plays through bus:/SFX (not ducked, not under
+# the Danger low-pass), louder than a kill note (MISS_DB over the style's kill-note level).
+SFX_BUS = "SFX"
+MISS_VOICE = 2
+MISS_GAP_S = 0.05          # between the figure's notes
+MISS_LENGTH_S = 0.11       # each note's length
+MISS_FIGURE = [0, 1]       # semitones from the chord tone
+MISS_BIG_FIGURE = [1, 0, -1]
+MISS_BIG_COMBO = 5         # lost combo from which the big figure plays
+MISS_DB = {"soft": 1.5, "normal": 3.0, "big": 5.0}   # dB over the kill-note level (combo 0 / normal / big)
+MISS_WHIFF_COLOR = 1
+# [style][colour 0-2, whiff] level trim (dB): a single miss note against that colour's 3-note kill chord differs by
+# instrument, so each was rendered from the built bank (render_miss, 124 BPM, 2026-11-28) and trimmed until the
+# ordinary miss peaks 3 dB over the colour's kill chord.
+MISS_TRIM = [[0.5, 3.8, 0.8, 9.0], [2.3, 1.9, 5.1, 4.4], [5.3, -0.6, 0.7, -1.4], [2.6, -1.5, 2.6, 1.9],
+             [5.3, -0.6, 0.5, -1.4], [1.9, -2.5, 2.3, 0.9]]   # rock / jazz rows: rendered the same way (2026-11-29)
+
+
+def _miss_offsets():
+    return sorted(set(MISS_FIGURE) | set(MISS_BIG_FIGURE))
+
+
+def _miss_fits(inst, base):
+    try:
+        for o in _miss_offsets():
+            samples.pick(TABLES[inst], base + o, _max_pitch(inst))
+        return True
+    except AssertionError:
+        return False
+
+
+def _whiff_octave(style):
+    """Octave shift of the whiff: the colour's own shift an octave down, else an octave up (so a whiff never sounds
+    like a blocked miss of that colour), else as it is."""
+    inst, octave, _ = STYLES[style][MISS_WHIFF_COLOR]
+    for shift in (octave - 12, octave + 12, octave):
+        if all(_miss_fits(inst, VOICING[ch][MISS_VOICE] + shift) for ch in range(CHORD_COUNT)):
+            return shift
+    raise AssertionError(f"style {style}: no whiff octave fits {inst}")
+
+
+MISS_WHIFF_OCTAVE = [_whiff_octave(s) for s in range(len(STYLES))]
+for _s, _cols in STYLES.items():
+    for _inst, _oct, _ in _cols:
+        assert all(_miss_fits(_inst, VOICING[ch][MISS_VOICE] + _oct) for ch in range(CHORD_COUNT)), (_s, _inst)
+
+
+def miss_notes():
+    """Yield (instrument, midi) for every note a miss can play."""
+    for style, cols in STYLES.items():
+        heads = [(inst, octave) for inst, octave, _ in cols]
+        heads.append((cols[MISS_WHIFF_COLOR][0], MISS_WHIFF_OCTAVE[style]))
+        for inst, octave in heads:
+            for ch in range(CHORD_COUNT):
+                for o in _miss_offsets():
+                    yield inst, VOICING[ch][MISS_VOICE] + octave + o
+
+
 def all_notes():
     """Yield (instrument, midi) for every note any kill chord can play."""
     for style, cols in STYLES.items():
@@ -105,6 +170,11 @@ def register(lib):
         lib.add(name, table, MAX_INSTANCES, bus=BUS, max_pitch=_max_pitch(name))
     for inst, midi in all_notes():
         lib.need(inst, BUS, midi)
+    miss_insts = sorted({inst for inst, _ in miss_notes()})
+    for name in miss_insts:
+        lib.add(name, TABLES[name], MAX_INSTANCES, bus=SFX_BUS, max_pitch=_max_pitch(name))
+    for inst, midi in miss_notes():
+        lib.need(inst, SFX_BUS, midi)
 
 
 def _arr(values):
@@ -112,28 +182,29 @@ def _arr(values):
 
 
 def cs_text():
-    inst = [[c[0] for c in STYLES[s]] for s in range(4)]
+    n = len(STYLES)
+    inst = [[c[0] for c in STYLES[s]] for s in range(n)]
     L = [
         "// Generated by FMOD/Tools/kill_oneshots.py - edit the Python file, not this one.",
         "// Kill chord one-shot tables: per style/colour instrument, octave shift and length, plus the voicing and extras.",
         "public static class KillChordTable",
         "{",
-        "    public const int Styles = 4;",
+        f"    public const int Styles = {len(STYLES)};",
         "    public const int Colors = 3;",
         "",
         "    /// <summary>[style, colour] instrument (colour: 0 Red, 1 Blue, 2 Yellow).</summary>",
         "    public static readonly Instrument[,] ColorInstrument =",
         "    {",
     ]
-    for s in range(4):
-        L.append("        { " + ", ".join(f"Instrument.{n}" for n in inst[s]) + " },")
+    for s in range(n):
+        L.append("        { " + ", ".join(f"Instrument.{x}" for x in inst[s]) + " },")
     L += ["    };", "", "    /// <summary>[style, colour] octave shift in semitones.</summary>",
           "    public static readonly int[,] Octave =", "    {"]
-    for s in range(4):
+    for s in range(n):
         L.append("        " + _arr([c[1] for c in STYLES[s]]) + ",")
     L += ["    };", "", "    /// <summary>[style, colour] note length in beats.</summary>",
           "    public static readonly double[,] LengthBeats =", "    {"]
-    for s in range(4):
+    for s in range(n):
         L.append("        " + _arr([repr(c[2]) for c in STYLES[s]]) + ",")
     L += ["    };", "", "    /// <summary>[style] main-note target level in dB; style 0 keeps the original per-note level.</summary>",
           "    public static readonly float[] TargetDb = " + _arr([f"{t}f" for t in TARGET]) + ";", "",
@@ -158,7 +229,28 @@ def cs_text():
           "    public static Instrument PunchInstrument(int style)",
           "    {",
           f"        return style == 3 ? Instrument.Sub : Instrument.Bass;",
-          "    }", "}", ""]
+          "    }", "",
+          "    // Miss \"ti-rik\" (kill_oneshots.py MISS_*): a wrong note on the missed colour's kill instrument.",
+          "    /// <summary>Voice of <see cref=\"Voicing\"/> the miss figure starts from.</summary>",
+          f"    public const int MissVoice = {MISS_VOICE};",
+          f"    public const double MissGapSeconds = {MISS_GAP_S!r};",
+          f"    public const double MissLengthSeconds = {MISS_LENGTH_S!r};",
+          "    /// <summary>Semitones from the chord tone: the ordinary figure and the one for a big lost combo.</summary>",
+          "    public static readonly int[] MissFigure = " + _arr(MISS_FIGURE) + ";",
+          "    public static readonly int[] MissBigFigure = " + _arr(MISS_BIG_FIGURE) + ";",
+          f"    public const int MissBigCombo = {MISS_BIG_COMBO};",
+          "    /// <summary>dB over the style's kill-note level: combo 0 / ordinary / big lost combo.</summary>",
+          f"    public const float MissSoftDb = {MISS_DB['soft']}f;",
+          f"    public const float MissDb = {MISS_DB['normal']}f;",
+          f"    public const float MissBigDb = {MISS_DB['big']}f;",
+          "    /// <summary>A miss that hit no enemy: this colour's instrument, at MissWhiffOctave[style].</summary>",
+          f"    public const int MissWhiffColor = {MISS_WHIFF_COLOR};",
+          "    public static readonly int[] MissWhiffOctave = " + _arr(MISS_WHIFF_OCTAVE) + ";",
+          "    /// <summary>[style, colour 0-2 / 3 = whiff] trim (dB) so an ordinary miss peaks 3 dB over that colour's kill chord.</summary>",
+          "    public static readonly float[,] MissTrimDb =", "    {"] + [
+          "        " + _arr([f"{v}f" for v in row]) + "," for row in MISS_TRIM] + [
+          "    };",
+          "}", ""]
     return "\n".join(L)
 
 

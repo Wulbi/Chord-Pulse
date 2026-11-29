@@ -14,8 +14,6 @@ public sealed class CometStyle : FeatureVisualStyle
     [Tooltip("Vertical gap between the comets of one stab.")]
     public float voiceSpread = 0.45f;
     public float trailTime = 0.35f;
-    [Tooltip("Ignore the colour's hue and step round the rainbow comet by comet (fever).")]
-    public bool rainbow;
 
     // Plain field defaults (no Unity API), so new assets and CreateInstance both start from the original look.
     public CometStyle()
@@ -46,7 +44,6 @@ public sealed class CometEmitter : IFeatureEmitter
     readonly FeatureVisualContext _context;
     readonly List<Comet> _comets = new List<Comet>();
     int _side = 1;
-    float _hue;
 
     public CometEmitter(CometStyle style, FeatureVisualContext context)
     {
@@ -67,18 +64,8 @@ public sealed class CometEmitter : IFeatureEmitter
             var comet = Take();
             comet.From = new Vector3(from * edge, y + offset - _style.slant, 0f);
             comet.To = new Vector3(-from * edge, y + offset + _style.slant, 0f);
-            Show(comet, size, NextColor());
+            Show(comet, size, _style.color);
         }
-    }
-
-    Color NextColor()
-    {
-        if (!_style.rainbow)
-            return _style.color;
-        _hue = Mathf.Repeat(_hue + 0.13f, 1f);
-        var c = Color.HSVToRGB(_hue, 0.45f, 1f);
-        c.a = _style.color.a;
-        return c;
     }
 
     public void Tick(float deltaTime)

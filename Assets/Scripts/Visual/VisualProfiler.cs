@@ -14,4 +14,5 @@ static class VisualProfiler
     public static readonly ProfilerMarker TensionUpdate = new ProfilerMarker("Visuals.Tension.Update");
     public static readonly ProfilerMarker TensionLate = new ProfilerMarker("Visuals.Tension.LateUpdate");
     public static readonly ProfilerMarker FeatureUpdate = new ProfilerMarker("Visuals.FeatureLoop.Update");
+    public static readonly ProfilerMarker FeverLate = new ProfilerMarker("Visuals.Fever.LateUpdate");
 }

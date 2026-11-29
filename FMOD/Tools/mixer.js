@@ -30,6 +30,20 @@ var BUSES = [
   ]
  ],
  [
+  "SFX",
+  null,
+  -8.0,
+  [
+   {
+    "entity": "LimiterEffect",
+    "props": {
+     "ceiling": -3,
+     "release": 40
+    }
+   }
+  ]
+ ],
+ [
   "Feature",
   null,
   -8.0,

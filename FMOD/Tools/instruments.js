@@ -742,6 +742,107 @@ var INSTRUMENTS = [
   ]
  },
  {
+  "name": "Bells",
+  "bus": "SFX",
+  "busFolder": "Sfx",
+  "max": 24,
+  "attack": 1,
+  "release": 120,
+  "notes": [
+   {
+    "midi": 68,
+    "file": "Synth/ATFS1_FormantBells_C5_v100.wav",
+    "pitch": -4,
+    "volume": -17.8,
+    "onset": 0.00126
+   },
+   {
+    "midi": 69,
+    "file": "Synth/ATFS1_FormantBells_C5_v100.wav",
+    "pitch": -3,
+    "volume": -17.8,
+    "onset": 0.001189
+   },
+   {
+    "midi": 70,
+    "file": "Synth/ATFS1_FormantBells_C5_v100.wav",
+    "pitch": -2,
+    "volume": -17.8,
+    "onset": 0.001122
+   },
+   {
+    "midi": 71,
+    "file": "Synth/ATFS1_FormantBells_C5_v100.wav",
+    "pitch": -1,
+    "volume": -17.8,
+    "onset": 0.001059
+   },
+   {
+    "midi": 72,
+    "file": "Synth/ATFS1_FormantBells_C5_v100.wav",
+    "pitch": 0,
+    "volume": -17.8,
+    "onset": 0.001
+   },
+   {
+    "midi": 73,
+    "file": "Synth/ATFS1_FormantBells_C5_v100.wav",
+    "pitch": 1,
+    "volume": -17.8,
+    "onset": 0.000944
+   },
+   {
+    "midi": 74,
+    "file": "Synth/ATFS1_FormantBells_C5_v100.wav",
+    "pitch": 2,
+    "volume": -17.8,
+    "onset": 0.000891
+   },
+   {
+    "midi": 75,
+    "file": "Synth/ATFS1_FormantBells_C5_v100.wav",
+    "pitch": 3,
+    "volume": -17.8,
+    "onset": 0.000841
+   },
+   {
+    "midi": 76,
+    "file": "Synth/ATFS1_FormantBells_G5_v100.wav",
+    "pitch": -3,
+    "volume": -18.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 77,
+    "file": "Synth/ATFS1_FormantBells_G5_v100.wav",
+    "pitch": -2,
+    "volume": -18.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 78,
+    "file": "Synth/ATFS1_FormantBells_G5_v100.wav",
+    "pitch": -1,
+    "volume": -18.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 79,
+    "file": "Synth/ATFS1_FormantBells_G5_v100.wav",
+    "pitch": 0,
+    "volume": -18.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 80,
+    "file": "Synth/ATFS1_FormantBells_G5_v100.wav",
+    "pitch": 1,
+    "volume": -18.0,
+    "onset": 0.0
+   }
+  ]
+ },
+ {
   "name": "Brass",
   "bus": "Kill Chords",
   "busFolder": "KillChords",
@@ -867,6 +968,263 @@ var INSTRUMENTS = [
     "pitch": 14,
     "volume": -16.5,
     "onset": 0.004009
+   }
+  ]
+ },
+ {
+  "name": "Brass",
+  "bus": "SFX",
+  "busFolder": "Sfx",
+  "max": 24,
+  "attack": 1,
+  "release": 120,
+  "notes": [
+   {
+    "midi": 56,
+    "file": "Synth/AT700_BrassStab_Bb3_v100.wav",
+    "pitch": -2,
+    "volume": -17.9,
+    "onset": 0.00898
+   },
+   {
+    "midi": 57,
+    "file": "Synth/AT700_BrassStab_Bb3_v100.wav",
+    "pitch": -1,
+    "volume": -17.9,
+    "onset": 0.008476
+   },
+   {
+    "midi": 58,
+    "file": "Synth/AT700_BrassStab_Bb3_v100.wav",
+    "pitch": 0,
+    "volume": -17.9,
+    "onset": 0.008
+   },
+   {
+    "midi": 59,
+    "file": "Synth/AT700_BrassStab_Bb3_v100.wav",
+    "pitch": 1,
+    "volume": -17.9,
+    "onset": 0.007551
+   },
+   {
+    "midi": 60,
+    "file": "Synth/AT700_BrassStab_Bb3_v100.wav",
+    "pitch": 2,
+    "volume": -17.9,
+    "onset": 0.007127
+   },
+   {
+    "midi": 61,
+    "file": "Synth/AT700_BrassStab_Bb3_v100.wav",
+    "pitch": 3,
+    "volume": -17.9,
+    "onset": 0.006727
+   },
+   {
+    "midi": 62,
+    "file": "Synth/AT700_BrassStab_F4_v100.wav",
+    "pitch": -3,
+    "volume": -16.5,
+    "onset": 0.010703
+   },
+   {
+    "midi": 63,
+    "file": "Synth/AT700_BrassStab_F4_v100.wav",
+    "pitch": -2,
+    "volume": -16.5,
+    "onset": 0.010102
+   },
+   {
+    "midi": 64,
+    "file": "Synth/AT700_BrassStab_F4_v100.wav",
+    "pitch": -1,
+    "volume": -16.5,
+    "onset": 0.009535
+   },
+   {
+    "midi": 65,
+    "file": "Synth/AT700_BrassStab_F4_v100.wav",
+    "pitch": 0,
+    "volume": -16.5,
+    "onset": 0.009
+   },
+   {
+    "midi": 66,
+    "file": "Synth/AT700_BrassStab_F4_v100.wav",
+    "pitch": 1,
+    "volume": -16.5,
+    "onset": 0.008495
+   },
+   {
+    "midi": 67,
+    "file": "Synth/AT700_BrassStab_F4_v100.wav",
+    "pitch": 2,
+    "volume": -16.5,
+    "onset": 0.008018
+   },
+   {
+    "midi": 68,
+    "file": "Synth/AT700_BrassStab_F4_v100.wav",
+    "pitch": 3,
+    "volume": -16.5,
+    "onset": 0.007568
+   }
+  ]
+ },
+ {
+  "name": "BreathFlute",
+  "bus": "Feature/Winds",
+  "busFolder": "Winds",
+  "max": 7,
+  "attack": 2,
+  "release": 70,
+  "notes": [
+   {
+    "midi": 62,
+    "file": "Synth/ATFS1_BreathFlute_D4_v96.wav",
+    "pitch": 0,
+    "volume": -16.7,
+    "onset": 0.001
+   },
+   {
+    "midi": 64,
+    "file": "Synth/ATFS1_BreathFlute_D4_v96.wav",
+    "pitch": 2,
+    "volume": -16.7,
+    "onset": 0.000891
+   },
+   {
+    "midi": 65,
+    "file": "Synth/ATFS1_BreathFlute_D4_v96.wav",
+    "pitch": 3,
+    "volume": -16.7,
+    "onset": 0.000841
+   },
+   {
+    "midi": 67,
+    "file": "Synth/ATFS1_BreathFlute_A4_v96.wav",
+    "pitch": -2,
+    "volume": -16.8,
+    "onset": 0.001122
+   },
+   {
+    "midi": 69,
+    "file": "Synth/ATFS1_BreathFlute_A4_v96.wav",
+    "pitch": 0,
+    "volume": -16.8,
+    "onset": 0.001
+   },
+   {
+    "midi": 71,
+    "file": "Synth/ATFS1_BreathFlute_A4_v96.wav",
+    "pitch": 2,
+    "volume": -16.8,
+    "onset": 0.000891
+   },
+   {
+    "midi": 72,
+    "file": "Synth/ATFS1_BreathFlute_A4_v96.wav",
+    "pitch": 3,
+    "volume": -16.8,
+    "onset": 0.000841
+   },
+   {
+    "midi": 74,
+    "file": "Synth/ATFS1_BreathFlute_A4_v96.wav",
+    "pitch": 5,
+    "volume": -16.8,
+    "onset": 0.000749
+   },
+   {
+    "midi": 76,
+    "file": "Synth/ATFS1_BreathFlute_A4_v96.wav",
+    "pitch": 7,
+    "volume": -16.8,
+    "onset": 0.000667
+   },
+   {
+    "midi": 77,
+    "file": "Synth/ATFS1_BreathFlute_A4_v96.wav",
+    "pitch": 8,
+    "volume": -16.8,
+    "onset": 0.00063
+   },
+   {
+    "midi": 79,
+    "file": "Synth/ATFS1_BreathFlute_A4_v96.wav",
+    "pitch": 10,
+    "volume": -16.8,
+    "onset": 0.000561
+   },
+   {
+    "midi": 81,
+    "file": "Synth/ATFS1_BreathFlute_A4_v96.wav",
+    "pitch": 12,
+    "volume": -16.8,
+    "onset": 0.0005
+   }
+  ]
+ },
+ {
+  "name": "ChipArpMajor",
+  "bus": "Feature/Chip",
+  "busFolder": "Chip",
+  "max": 7,
+  "attack": 2,
+  "release": 70,
+  "notes": [
+   {
+    "midi": 53,
+    "file": "Chiptune/Chip_Arp_F.wav",
+    "pitch": 0,
+    "volume": -20.6,
+    "onset": 0.0
+   },
+   {
+    "midi": 55,
+    "file": "Chiptune/Chip_Arp_G.wav",
+    "pitch": 0,
+    "volume": -20.6,
+    "onset": 0.0
+   },
+   {
+    "midi": 60,
+    "file": "Chiptune/Chip_Arp_C.wav",
+    "pitch": 0,
+    "volume": -20.6,
+    "onset": 0.0
+   }
+  ]
+ },
+ {
+  "name": "ChipArpMinor",
+  "bus": "Feature/Chip",
+  "busFolder": "Chip",
+  "max": 7,
+  "attack": 2,
+  "release": 70,
+  "notes": [
+   {
+    "midi": 52,
+    "file": "Chiptune/Chip_Arp_Am.wav",
+    "pitch": -5,
+    "volume": -20.6,
+    "onset": 0.0
+   },
+   {
+    "midi": 57,
+    "file": "Chiptune/Chip_Arp_Am.wav",
+    "pitch": 0,
+    "volume": -20.6,
+    "onset": 0.0
+   },
+   {
+    "midi": 62,
+    "file": "Chiptune/Chip_Arp_Am.wav",
+    "pitch": 5,
+    "volume": -20.6,
+    "onset": 0.0
    }
   ]
  },
@@ -1540,6 +1898,107 @@ var INSTRUMENTS = [
   ]
  },
  {
+  "name": "Clav",
+  "bus": "SFX",
+  "busFolder": "Sfx",
+  "max": 24,
+  "attack": 1,
+  "release": 120,
+  "notes": [
+   {
+    "midi": 68,
+    "file": "FMKeys/Clavisynth_C3_vl3.wav",
+    "pitch": -4,
+    "volume": -3.8,
+    "onset": 0.00378
+   },
+   {
+    "midi": 69,
+    "file": "FMKeys/Clavisynth_C3_vl3.wav",
+    "pitch": -3,
+    "volume": -3.8,
+    "onset": 0.003568
+   },
+   {
+    "midi": 70,
+    "file": "FMKeys/Clavisynth_C3_vl3.wav",
+    "pitch": -2,
+    "volume": -3.8,
+    "onset": 0.003367
+   },
+   {
+    "midi": 71,
+    "file": "FMKeys/Clavisynth_C3_vl3.wav",
+    "pitch": -1,
+    "volume": -3.8,
+    "onset": 0.003178
+   },
+   {
+    "midi": 72,
+    "file": "FMKeys/Clavisynth_C3_vl3.wav",
+    "pitch": 0,
+    "volume": -3.8,
+    "onset": 0.003
+   },
+   {
+    "midi": 73,
+    "file": "FMKeys/Clavisynth_C3_vl3.wav",
+    "pitch": 1,
+    "volume": -3.8,
+    "onset": 0.002832
+   },
+   {
+    "midi": 74,
+    "file": "FMKeys/Clavisynth_C3_vl3.wav",
+    "pitch": 2,
+    "volume": -3.8,
+    "onset": 0.002673
+   },
+   {
+    "midi": 75,
+    "file": "FMKeys/Clavisynth_C3_vl3.wav",
+    "pitch": 3,
+    "volume": -3.8,
+    "onset": 0.002523
+   },
+   {
+    "midi": 76,
+    "file": "FMKeys/Clavisynth_C3_vl3.wav",
+    "pitch": 4,
+    "volume": -3.8,
+    "onset": 0.002381
+   },
+   {
+    "midi": 77,
+    "file": "FMKeys/Clavisynth_C3_vl3.wav",
+    "pitch": 5,
+    "volume": -3.8,
+    "onset": 0.002247
+   },
+   {
+    "midi": 78,
+    "file": "FMKeys/Clavisynth_C4_vl3.wav",
+    "pitch": -6,
+    "volume": -1.9,
+    "onset": 0.002828
+   },
+   {
+    "midi": 79,
+    "file": "FMKeys/Clavisynth_C4_vl3.wav",
+    "pitch": -5,
+    "volume": -1.9,
+    "onset": 0.00267
+   },
+   {
+    "midi": 80,
+    "file": "FMKeys/Clavisynth_C4_vl3.wav",
+    "pitch": -4,
+    "volume": -1.9,
+    "onset": 0.00252
+   }
+  ]
+ },
+ {
   "name": "ClavHigh",
   "bus": "Music Bed/Harmony/Funk Keys",
   "busFolder": "FunkKeys",
@@ -1588,6 +2047,386 @@ var INSTRUMENTS = [
     "pitch": 9,
     "volume": -3.8,
     "onset": 0.001784
+   }
+  ]
+ },
+ {
+  "name": "CowSynth",
+  "bus": "Feature/Chip",
+  "busFolder": "Chip",
+  "max": 7,
+  "attack": 2,
+  "release": 70,
+  "notes": [
+   {
+    "midi": 64,
+    "file": "Synth/Cowsynth_tuned_g3.wav",
+    "pitch": -3,
+    "volume": -16.5,
+    "onset": 0.0
+   },
+   {
+    "midi": 65,
+    "file": "Synth/Cowsynth_tuned_g3.wav",
+    "pitch": -2,
+    "volume": -16.5,
+    "onset": 0.0
+   },
+   {
+    "midi": 67,
+    "file": "Synth/Cowsynth_tuned_g3.wav",
+    "pitch": 0,
+    "volume": -16.5,
+    "onset": 0.0
+   },
+   {
+    "midi": 69,
+    "file": "Synth/Cowsynth_tuned_a3.wav",
+    "pitch": 0,
+    "volume": -17.6,
+    "onset": 0.0
+   },
+   {
+    "midi": 71,
+    "file": "Synth/Cowsynth_tuned_c4.wav",
+    "pitch": -1,
+    "volume": -15.6,
+    "onset": 0.0
+   },
+   {
+    "midi": 72,
+    "file": "Synth/Cowsynth_tuned_c4.wav",
+    "pitch": 0,
+    "volume": -15.6,
+    "onset": 0.0
+   },
+   {
+    "midi": 74,
+    "file": "Synth/Cowsynth_tuned_d4.wav",
+    "pitch": 0,
+    "volume": -17.8,
+    "onset": 0.0
+   },
+   {
+    "midi": 76,
+    "file": "Synth/Cowsynth_tuned_e4.wav",
+    "pitch": 0,
+    "volume": -17.4,
+    "onset": 0.0
+   },
+   {
+    "midi": 77,
+    "file": "Synth/Cowsynth_tuned_e4.wav",
+    "pitch": 1,
+    "volume": -17.4,
+    "onset": 0.0
+   },
+   {
+    "midi": 79,
+    "file": "Synth/Cowsynth_tuned_e4.wav",
+    "pitch": 3,
+    "volume": -17.4,
+    "onset": 0.0
+   },
+   {
+    "midi": 81,
+    "file": "Synth/Cowsynth_tuned_e4.wav",
+    "pitch": 5,
+    "volume": -17.4,
+    "onset": 0.0
+   },
+   {
+    "midi": 83,
+    "file": "Synth/Cowsynth_tuned_e4.wav",
+    "pitch": 7,
+    "volume": -17.4,
+    "onset": 0.0
+   },
+   {
+    "midi": 84,
+    "file": "Synth/Cowsynth_tuned_e4.wav",
+    "pitch": 8,
+    "volume": -17.4,
+    "onset": 0.0
+   },
+   {
+    "midi": 86,
+    "file": "Synth/Cowsynth_tuned_e4.wav",
+    "pitch": 10,
+    "volume": -17.4,
+    "onset": 0.0
+   },
+   {
+    "midi": 88,
+    "file": "Synth/Cowsynth_tuned_e4.wav",
+    "pitch": 12,
+    "volume": -17.4,
+    "onset": 0.0
+   }
+  ]
+ },
+ {
+  "name": "DIGuitar",
+  "bus": "Feature/Guitar",
+  "busFolder": "Guitar",
+  "max": 11,
+  "attack": 2,
+  "release": 70,
+  "notes": [
+   {
+    "midi": 40,
+    "file": "Guitar/Thrum_DINote_E3_v100.wav",
+    "pitch": -12,
+    "volume": -12.9,
+    "onset": 0.002
+   },
+   {
+    "midi": 41,
+    "file": "Guitar/Thrum_DINote_E3_v100.wav",
+    "pitch": -11,
+    "volume": -12.9,
+    "onset": 0.001888
+   },
+   {
+    "midi": 43,
+    "file": "Guitar/Thrum_DINote_E3_v100.wav",
+    "pitch": -9,
+    "volume": -12.9,
+    "onset": 0.001682
+   },
+   {
+    "midi": 45,
+    "file": "Guitar/Thrum_DINote_E3_v100.wav",
+    "pitch": -7,
+    "volume": -12.9,
+    "onset": 0.001498
+   },
+   {
+    "midi": 47,
+    "file": "Guitar/Thrum_DINote_E3_v100.wav",
+    "pitch": -5,
+    "volume": -12.9,
+    "onset": 0.001335
+   },
+   {
+    "midi": 48,
+    "file": "Guitar/Thrum_DINote_E3_v100.wav",
+    "pitch": -4,
+    "volume": -12.9,
+    "onset": 0.00126
+   },
+   {
+    "midi": 50,
+    "file": "Guitar/Thrum_DINote_E3_v100.wav",
+    "pitch": -2,
+    "volume": -12.9,
+    "onset": 0.001122
+   },
+   {
+    "midi": 52,
+    "file": "Guitar/Thrum_DINote_E3_v100.wav",
+    "pitch": 0,
+    "volume": -12.9,
+    "onset": 0.001
+   },
+   {
+    "midi": 53,
+    "file": "Guitar/Thrum_DINote_E3_v100.wav",
+    "pitch": 1,
+    "volume": -12.9,
+    "onset": 0.000944
+   },
+   {
+    "midi": 55,
+    "file": "Guitar/Thrum_DINote_A3_v100.wav",
+    "pitch": -2,
+    "volume": -12.5,
+    "onset": 0.002245
+   },
+   {
+    "midi": 57,
+    "file": "Guitar/Thrum_DINote_A3_v100.wav",
+    "pitch": 0,
+    "volume": -12.5,
+    "onset": 0.002
+   },
+   {
+    "midi": 59,
+    "file": "Guitar/Thrum_DINote_A3_v100.wav",
+    "pitch": 2,
+    "volume": -12.5,
+    "onset": 0.001782
+   },
+   {
+    "midi": 60,
+    "file": "Guitar/Thrum_DINote_A3_v100.wav",
+    "pitch": 3,
+    "volume": -12.5,
+    "onset": 0.001682
+   },
+   {
+    "midi": 62,
+    "file": "Guitar/Thrum_DINote_E4_v100.wav",
+    "pitch": -2,
+    "volume": -11.1,
+    "onset": 0.003367
+   },
+   {
+    "midi": 64,
+    "file": "Guitar/Thrum_DINote_E4_v100.wav",
+    "pitch": 0,
+    "volume": -11.1,
+    "onset": 0.003
+   },
+   {
+    "midi": 65,
+    "file": "Guitar/Thrum_DINote_E4_v100.wav",
+    "pitch": 1,
+    "volume": -11.1,
+    "onset": 0.002832
+   },
+   {
+    "midi": 67,
+    "file": "Guitar/Thrum_DINote_E4_v100.wav",
+    "pitch": 3,
+    "volume": -11.1,
+    "onset": 0.002523
+   },
+   {
+    "midi": 69,
+    "file": "Guitar/Thrum_DINote_E4_v100.wav",
+    "pitch": 5,
+    "volume": -11.1,
+    "onset": 0.002247
+   },
+   {
+    "midi": 71,
+    "file": "Guitar/Thrum_DINote_E4_v100.wav",
+    "pitch": 7,
+    "volume": -11.1,
+    "onset": 0.002002
+   },
+   {
+    "midi": 72,
+    "file": "Guitar/Thrum_DINote_E4_v100.wav",
+    "pitch": 8,
+    "volume": -11.1,
+    "onset": 0.00189
+   },
+   {
+    "midi": 74,
+    "file": "Guitar/Thrum_DINote_E4_v100.wav",
+    "pitch": 10,
+    "volume": -11.1,
+    "onset": 0.001684
+   },
+   {
+    "midi": 76,
+    "file": "Guitar/Thrum_DINote_E4_v100.wav",
+    "pitch": 12,
+    "volume": -11.1,
+    "onset": 0.0015
+   }
+  ]
+ },
+ {
+  "name": "DeepRootBass",
+  "bus": "Music Bed/Layers/Bass",
+  "busFolder": "Bass",
+  "max": 7,
+  "attack": 0,
+  "release": 0,
+  "notes": [
+   {
+    "midi": 28,
+    "file": "SynthBass/AT303_DeepRoot_F1_v100.wav",
+    "pitch": -1,
+    "volume": -1.7,
+    "onset": 0.002119
+   },
+   {
+    "midi": 29,
+    "file": "SynthBass/AT303_DeepRoot_F1_v100.wav",
+    "pitch": 0,
+    "volume": -1.7,
+    "onset": 0.002
+   },
+   {
+    "midi": 31,
+    "file": "SynthBass/AT303_DeepRoot_F1_v100.wav",
+    "pitch": 2,
+    "volume": -1.7,
+    "onset": 0.001782
+   },
+   {
+    "midi": 33,
+    "file": "SynthBass/AT303_DeepRoot_C2_v100.wav",
+    "pitch": -3,
+    "volume": -14.8,
+    "onset": 0.001189
+   },
+   {
+    "midi": 35,
+    "file": "SynthBass/AT303_DeepRoot_C2_v100.wav",
+    "pitch": -1,
+    "volume": -14.8,
+    "onset": 0.001059
+   },
+   {
+    "midi": 36,
+    "file": "SynthBass/AT303_DeepRoot_C2_v100.wav",
+    "pitch": 0,
+    "volume": -14.8,
+    "onset": 0.001
+   },
+   {
+    "midi": 38,
+    "file": "SynthBass/AT303_DeepRoot_C2_v100.wav",
+    "pitch": 2,
+    "volume": -14.8,
+    "onset": 0.000891
+   },
+   {
+    "midi": 40,
+    "file": "SynthBass/AT303_DeepRoot_C2_v100.wav",
+    "pitch": 4,
+    "volume": -14.8,
+    "onset": 0.000794
+   },
+   {
+    "midi": 41,
+    "file": "SynthBass/AT303_DeepRoot_C2_v100.wav",
+    "pitch": 5,
+    "volume": -14.8,
+    "onset": 0.000749
+   },
+   {
+    "midi": 43,
+    "file": "SynthBass/AT303_DeepRoot_C2_v100.wav",
+    "pitch": 7,
+    "volume": -14.8,
+    "onset": 0.000667
+   },
+   {
+    "midi": 45,
+    "file": "SynthBass/AT303_DeepRoot_C2_v100.wav",
+    "pitch": 9,
+    "volume": -14.8,
+    "onset": 0.000595
+   },
+   {
+    "midi": 48,
+    "file": "SynthBass/AT303_DeepRoot_C2_v100.wav",
+    "pitch": 12,
+    "volume": -14.8,
+    "onset": 0.0005
+   },
+   {
+    "midi": 50,
+    "file": "SynthBass/AT303_DeepRoot_C2_v100.wav",
+    "pitch": 14,
+    "volume": -14.8,
+    "onset": 0.000445
    }
   ]
  },
@@ -1797,6 +2636,107 @@ var INSTRUMENTS = [
   ]
  },
  {
+  "name": "FatSaw",
+  "bus": "Feature/Synth",
+  "busFolder": "Synth",
+  "max": 7,
+  "attack": 2,
+  "release": 70,
+  "notes": [
+   {
+    "midi": 60,
+    "file": "Synth/AT700_FatSawLead_A3_v100.wav",
+    "pitch": 3,
+    "volume": -14.1,
+    "onset": 0.000841
+   },
+   {
+    "midi": 62,
+    "file": "Synth/AT700_FatSawLead_E4_v100.wav",
+    "pitch": -1.89,
+    "volume": -14.2,
+    "onset": 0.001122
+   },
+   {
+    "midi": 64,
+    "file": "Synth/AT700_FatSawLead_E4_v100.wav",
+    "pitch": 0.11,
+    "volume": -14.2,
+    "onset": 0.001
+   },
+   {
+    "midi": 65,
+    "file": "Synth/AT700_FatSawLead_E4_v100.wav",
+    "pitch": 1.11,
+    "volume": -14.2,
+    "onset": 0.000944
+   },
+   {
+    "midi": 67,
+    "file": "Synth/AT700_FatSawLead_A4_v100.wav",
+    "pitch": -2,
+    "volume": -15.3,
+    "onset": 0.001122
+   },
+   {
+    "midi": 69,
+    "file": "Synth/AT700_FatSawLead_A4_v100.wav",
+    "pitch": 0,
+    "volume": -15.3,
+    "onset": 0.001
+   },
+   {
+    "midi": 71,
+    "file": "Synth/AT700_FatSawLead_A4_v100.wav",
+    "pitch": 2,
+    "volume": -15.3,
+    "onset": 0.000891
+   },
+   {
+    "midi": 72,
+    "file": "Synth/AT700_FatSawLead_A4_v100.wav",
+    "pitch": 3,
+    "volume": -15.3,
+    "onset": 0.000841
+   },
+   {
+    "midi": 74,
+    "file": "Synth/AT700_FatSawLead_A4_v100.wav",
+    "pitch": 5,
+    "volume": -15.3,
+    "onset": 0.000749
+   },
+   {
+    "midi": 76,
+    "file": "Synth/AT700_FatSawLead_A4_v100.wav",
+    "pitch": 7,
+    "volume": -15.3,
+    "onset": 0.000667
+   },
+   {
+    "midi": 77,
+    "file": "Synth/AT700_FatSawLead_A4_v100.wav",
+    "pitch": 8,
+    "volume": -15.3,
+    "onset": 0.00063
+   },
+   {
+    "midi": 79,
+    "file": "Synth/AT700_FatSawLead_A4_v100.wav",
+    "pitch": 10,
+    "volume": -15.3,
+    "onset": 0.000561
+   },
+   {
+    "midi": 81,
+    "file": "Synth/AT700_FatSawLead_A4_v100.wav",
+    "pitch": 12,
+    "volume": -15.3,
+    "onset": 0.0005
+   }
+  ]
+ },
+ {
   "name": "FeatureMarimba",
   "bus": "Feature/Mallets",
   "busFolder": "Mallets",
@@ -1934,6 +2874,13 @@ var INSTRUMENTS = [
     "onset": 0.001
    },
    {
+    "midi": 53,
+    "file": "Quirky/BrakeDrum1_Hammer_v3_rr1_Mid.wav",
+    "pitch": 0,
+    "volume": -2.3,
+    "onset": 0.01
+   },
+   {
     "midi": 54,
     "file": "Sparkle/Tamb1_Hit_v2_rr1_Mid.wav",
     "pitch": 0,
@@ -1953,6 +2900,13 @@ var INSTRUMENTS = [
     "pitch": 0,
     "volume": -5.2,
     "onset": 0.01
+   },
+   {
+    "midi": 58,
+    "file": "Quirky/Ratchet1_Crank_rr1_Mid.wav",
+    "pitch": 0,
+    "volume": 10.0,
+    "onset": 0.012
    },
    {
     "midi": 60,
@@ -2046,6 +3000,13 @@ var INSTRUMENTS = [
     "onset": 0.0
    },
    {
+    "midi": 78,
+    "file": "Quirky/Main_TrainMed_Short-001.wav",
+    "pitch": 0,
+    "volume": 10.0,
+    "onset": 0.033
+   },
+   {
     "midi": 80,
     "file": "Sparkle/Triangle1_hitFM_v2_rr1_Mid.wav",
     "pitch": 0,
@@ -2074,11 +3035,81 @@ var INSTRUMENTS = [
     "onset": 0.007
    },
    {
+    "midi": 85,
+    "file": "Quirky/flexatone1.wav",
+    "pitch": 0,
+    "volume": 10.0,
+    "onset": 0.037
+   },
+   {
     "midi": 86,
     "file": "Quirky/Anvil_Hit2_v3_rr1_Mid.wav",
     "pitch": 0,
     "volume": -2.4,
     "onset": 0.01
+   },
+   {
+    "midi": 87,
+    "file": "Quirky/Didgeridoo1_Bark1_Main_rr3.wav",
+    "pitch": 0,
+    "volume": -8.8,
+    "onset": 0.003
+   },
+   {
+    "midi": 88,
+    "file": "Quirky/Didgeridoo1_BarkDown2_Main.wav",
+    "pitch": 0,
+    "volume": 2.6,
+    "onset": 0.002
+   },
+   {
+    "midi": 89,
+    "file": "Sparkle/HB_1.wav",
+    "pitch": 0,
+    "volume": 8.8,
+    "onset": 0.003
+   },
+   {
+    "midi": 90,
+    "file": "Sparkle/HB_2.wav",
+    "pitch": 0,
+    "volume": 10.0,
+    "onset": 0.003
+   },
+   {
+    "midi": 91,
+    "file": "Sparkle/Tamb1_Roll_v3_rr1_Mid.wav",
+    "pitch": 0,
+    "volume": 10.0,
+    "onset": 0.012
+   },
+   {
+    "midi": 92,
+    "file": "Sparkle/sleighbell1_shake1.wav",
+    "pitch": 0,
+    "volume": 10.0,
+    "onset": 0.047
+   },
+   {
+    "midi": 94,
+    "file": "WorldPerc/Cowbell1_Hit_v4_rr1_Mid.wav",
+    "pitch": 0,
+    "volume": 0.0,
+    "onset": 0.012
+   },
+   {
+    "midi": 95,
+    "file": "WorldPerc/Claves2_Hit_v3_rr1_Mid.wav",
+    "pitch": 0,
+    "volume": 10.0,
+    "onset": 0.009
+   },
+   {
+    "midi": 96,
+    "file": "WorldPerc/Conga_HitFM_v2_rr1_Sum.wav",
+    "pitch": 0,
+    "volume": -3.2,
+    "onset": 0.001
    }
   ]
  },
@@ -2641,6 +3672,225 @@ var INSTRUMENTS = [
   ]
  },
  {
+  "name": "FormantBass",
+  "bus": "Music Bed/Layers/Bass",
+  "busFolder": "Bass",
+  "max": 7,
+  "attack": 0,
+  "release": 0,
+  "notes": [
+   {
+    "midi": 28,
+    "file": "SynthBass/ATFS1_FormantBass_E1_v100.wav",
+    "pitch": 0,
+    "volume": -15.2,
+    "onset": 0.001
+   },
+   {
+    "midi": 29,
+    "file": "SynthBass/ATFS1_FormantBass_E1_v100.wav",
+    "pitch": 1,
+    "volume": -15.2,
+    "onset": 0.000944
+   },
+   {
+    "midi": 31,
+    "file": "SynthBass/ATFS1_FormantBass_A1_v100.wav",
+    "pitch": -2,
+    "volume": -15.3,
+    "onset": 0.0
+   },
+   {
+    "midi": 33,
+    "file": "SynthBass/ATFS1_FormantBass_A1_v100.wav",
+    "pitch": 0,
+    "volume": -15.3,
+    "onset": 0.0
+   },
+   {
+    "midi": 35,
+    "file": "SynthBass/ATFS1_FormantBass_A1_v100.wav",
+    "pitch": 2,
+    "volume": -15.3,
+    "onset": 0.0
+   },
+   {
+    "midi": 36,
+    "file": "SynthBass/ATFS1_FormantBass_A1_v100.wav",
+    "pitch": 3,
+    "volume": -15.3,
+    "onset": 0.0
+   },
+   {
+    "midi": 38,
+    "file": "SynthBass/ATFS1_FormantBass_E2_v100.wav",
+    "pitch": -2,
+    "volume": -15.5,
+    "onset": 0.0
+   },
+   {
+    "midi": 40,
+    "file": "SynthBass/ATFS1_FormantBass_E2_v100.wav",
+    "pitch": 0,
+    "volume": -15.5,
+    "onset": 0.0
+   },
+   {
+    "midi": 41,
+    "file": "SynthBass/ATFS1_FormantBass_E2_v100.wav",
+    "pitch": 1,
+    "volume": -15.5,
+    "onset": 0.0
+   },
+   {
+    "midi": 43,
+    "file": "SynthBass/ATFS1_FormantBass_E2_v100.wav",
+    "pitch": 3,
+    "volume": -15.5,
+    "onset": 0.0
+   },
+   {
+    "midi": 45,
+    "file": "SynthBass/ATFS1_FormantBass_E2_v100.wav",
+    "pitch": 5,
+    "volume": -15.5,
+    "onset": 0.0
+   },
+   {
+    "midi": 48,
+    "file": "SynthBass/ATFS1_FormantBass_E2_v100.wav",
+    "pitch": 8,
+    "volume": -15.5,
+    "onset": 0.0
+   },
+   {
+    "midi": 50,
+    "file": "SynthBass/ATFS1_FormantBass_E2_v100.wav",
+    "pitch": 10,
+    "volume": -15.5,
+    "onset": 0.0
+   }
+  ]
+ },
+ {
+  "name": "FunkTineMinor7",
+  "bus": "Feature/Keys",
+  "busFolder": "Keys",
+  "max": 5,
+  "attack": 2,
+  "release": 70,
+  "notes": [
+   {
+    "midi": 50,
+    "file": "Synth/DeviceNTI_FunkTine_C3Eb3G3Bb3_v110.wav",
+    "pitch": 2,
+    "volume": -13.8,
+    "onset": 0.0
+   },
+   {
+    "midi": 52,
+    "file": "Synth/DeviceNTI_FunkTine_C3Eb3G3Bb3_v110.wav",
+    "pitch": 4,
+    "volume": -13.8,
+    "onset": 0.0
+   },
+   {
+    "midi": 57,
+    "file": "Synth/DeviceNTI_FunkTine_C3Eb3G3Bb3_v110.wav",
+    "pitch": 9,
+    "volume": -13.8,
+    "onset": 0.0
+   }
+  ]
+ },
+ {
+  "name": "FuzzPower",
+  "bus": "Feature/Guitar",
+  "busFolder": "Guitar",
+  "max": 8,
+  "attack": 2,
+  "release": 70,
+  "notes": [
+   {
+    "midi": 40,
+    "file": "Guitar/Thrum_FuzzPowerA5_A1E2A2_v100.wav",
+    "pitch": -5,
+    "volume": -13.7,
+    "onset": 0.033371
+   },
+   {
+    "midi": 41,
+    "file": "Guitar/Thrum_FuzzPowerA5_A1E2A2_v100.wav",
+    "pitch": -4,
+    "volume": -13.7,
+    "onset": 0.031498
+   },
+   {
+    "midi": 43,
+    "file": "Guitar/Thrum_FuzzPowerA5_A1E2A2_v100.wav",
+    "pitch": -2,
+    "volume": -13.7,
+    "onset": 0.028062
+   },
+   {
+    "midi": 45,
+    "file": "Guitar/Thrum_FuzzPowerA5_A1E2A2_v100.wav",
+    "pitch": 0,
+    "volume": -13.7,
+    "onset": 0.025
+   },
+   {
+    "midi": 47,
+    "file": "Guitar/Thrum_FuzzPowerA5_A1E2A2_v100.wav",
+    "pitch": 2,
+    "volume": -13.7,
+    "onset": 0.022272
+   },
+   {
+    "midi": 48,
+    "file": "Guitar/Thrum_FuzzPowerA5_A1E2A2_v100.wav",
+    "pitch": 3,
+    "volume": -13.7,
+    "onset": 0.021022
+   },
+   {
+    "midi": 50,
+    "file": "Guitar/Thrum_FuzzPowerA5_A1E2A2_v100.wav",
+    "pitch": 5,
+    "volume": -13.7,
+    "onset": 0.018729
+   },
+   {
+    "midi": 52,
+    "file": "Guitar/Thrum_FuzzPowerA5_A1E2A2_v100.wav",
+    "pitch": 7,
+    "volume": -13.7,
+    "onset": 0.016685
+   },
+   {
+    "midi": 53,
+    "file": "Guitar/Thrum_FuzzPowerA5_A1E2A2_v100.wav",
+    "pitch": 8,
+    "volume": -13.7,
+    "onset": 0.015749
+   },
+   {
+    "midi": 55,
+    "file": "Guitar/Thrum_FuzzPowerA5_A1E2A2_v100.wav",
+    "pitch": 10,
+    "volume": -13.7,
+    "onset": 0.014031
+   },
+   {
+    "midi": 57,
+    "file": "Guitar/Thrum_FuzzPowerA5_A1E2A2_v100.wav",
+    "pitch": 12,
+    "volume": -13.7,
+    "onset": 0.0125
+   }
+  ]
+ },
+ {
   "name": "Glass",
   "bus": "Kill Chords",
   "busFolder": "KillChords",
@@ -2765,6 +4015,107 @@ var INSTRUMENTS = [
     "file": "Synth/ATFS1_GlassMarimba_C5_v100.wav",
     "pitch": 7,
     "volume": -13.7,
+    "onset": 0.0
+   }
+  ]
+ },
+ {
+  "name": "Glass",
+  "bus": "SFX",
+  "busFolder": "Sfx",
+  "max": 24,
+  "attack": 1,
+  "release": 120,
+  "notes": [
+   {
+    "midi": 56,
+    "file": "Synth/ATFS1_GlassMarimba_C4_v100.wav",
+    "pitch": -4,
+    "volume": -13.3,
+    "onset": 0.00126
+   },
+   {
+    "midi": 57,
+    "file": "Synth/ATFS1_GlassMarimba_C4_v100.wav",
+    "pitch": -3,
+    "volume": -13.3,
+    "onset": 0.001189
+   },
+   {
+    "midi": 58,
+    "file": "Synth/ATFS1_GlassMarimba_C4_v100.wav",
+    "pitch": -2,
+    "volume": -13.3,
+    "onset": 0.001122
+   },
+   {
+    "midi": 59,
+    "file": "Synth/ATFS1_GlassMarimba_C4_v100.wav",
+    "pitch": -1,
+    "volume": -13.3,
+    "onset": 0.001059
+   },
+   {
+    "midi": 60,
+    "file": "Synth/ATFS1_GlassMarimba_C4_v100.wav",
+    "pitch": 0,
+    "volume": -13.3,
+    "onset": 0.001
+   },
+   {
+    "midi": 61,
+    "file": "Synth/ATFS1_GlassMarimba_C4_v100.wav",
+    "pitch": 1,
+    "volume": -13.3,
+    "onset": 0.000944
+   },
+   {
+    "midi": 62,
+    "file": "Synth/ATFS1_GlassMarimba_C4_v100.wav",
+    "pitch": 2,
+    "volume": -13.3,
+    "onset": 0.000891
+   },
+   {
+    "midi": 63,
+    "file": "Synth/ATFS1_GlassMarimba_C4_v100.wav",
+    "pitch": 3,
+    "volume": -13.3,
+    "onset": 0.000841
+   },
+   {
+    "midi": 64,
+    "file": "Synth/ATFS1_GlassMarimba_G4_v100.wav",
+    "pitch": -3,
+    "volume": -13.8,
+    "onset": 0.0
+   },
+   {
+    "midi": 65,
+    "file": "Synth/ATFS1_GlassMarimba_G4_v100.wav",
+    "pitch": -2,
+    "volume": -13.8,
+    "onset": 0.0
+   },
+   {
+    "midi": 66,
+    "file": "Synth/ATFS1_GlassMarimba_G4_v100.wav",
+    "pitch": -1,
+    "volume": -13.8,
+    "onset": 0.0
+   },
+   {
+    "midi": 67,
+    "file": "Synth/ATFS1_GlassMarimba_G4_v100.wav",
+    "pitch": 0,
+    "volume": -13.8,
+    "onset": 0.0
+   },
+   {
+    "midi": 68,
+    "file": "Synth/ATFS1_GlassMarimba_G4_v100.wav",
+    "pitch": 1,
+    "volume": -13.8,
     "onset": 0.0
    }
   ]
@@ -3129,6 +4480,124 @@ var INSTRUMENTS = [
   ]
  },
  {
+  "name": "Glock",
+  "bus": "SFX",
+  "busFolder": "Sfx",
+  "max": 24,
+  "attack": 1,
+  "release": 120,
+  "notes": [
+   {
+    "midi": 80,
+    "file": "Mallets/glock_medium_G4.wav",
+    "pitch": 1,
+    "volume": 10.0,
+    "onset": 0.006607
+   },
+   {
+    "midi": 81,
+    "file": "Mallets/glock_medium_G4.wav",
+    "pitch": 2,
+    "volume": 10.0,
+    "onset": 0.006236
+   },
+   {
+    "midi": 82,
+    "file": "Mallets/glock_medium_C5.wav",
+    "pitch": -2,
+    "volume": 10.0,
+    "onset": 0.007857
+   },
+   {
+    "midi": 83,
+    "file": "Mallets/glock_medium_C5.wav",
+    "pitch": -1,
+    "volume": 10.0,
+    "onset": 0.007416
+   },
+   {
+    "midi": 84,
+    "file": "Mallets/glock_medium_C5.wav",
+    "pitch": 0,
+    "volume": 10.0,
+    "onset": 0.007
+   },
+   {
+    "midi": 85,
+    "file": "Mallets/glock_medium_C5.wav",
+    "pitch": 1,
+    "volume": 10.0,
+    "onset": 0.006607
+   },
+   {
+    "midi": 86,
+    "file": "Mallets/glock_medium_C5.wav",
+    "pitch": 2,
+    "volume": 10.0,
+    "onset": 0.006236
+   },
+   {
+    "midi": 87,
+    "file": "Mallets/glock_medium_C5.wav",
+    "pitch": 3,
+    "volume": 10.0,
+    "onset": 0.005886
+   },
+   {
+    "midi": 88,
+    "file": "Mallets/glock_medium_G5.wav",
+    "pitch": -3,
+    "volume": 10.0,
+    "onset": 0.008324
+   },
+   {
+    "midi": 89,
+    "file": "Mallets/glock_medium_G5.wav",
+    "pitch": -2,
+    "volume": 10.0,
+    "onset": 0.007857
+   },
+   {
+    "midi": 90,
+    "file": "Mallets/glock_medium_G5.wav",
+    "pitch": -1,
+    "volume": 10.0,
+    "onset": 0.007416
+   },
+   {
+    "midi": 91,
+    "file": "Mallets/glock_medium_G5.wav",
+    "pitch": 0,
+    "volume": 10.0,
+    "onset": 0.007
+   },
+   {
+    "midi": 92,
+    "file": "Mallets/glock_medium_G5.wav",
+    "pitch": 1,
+    "volume": 10.0,
+    "onset": 0.006607
+   }
+  ]
+ },
+ {
+  "name": "Gong",
+  "bus": "Music Bed/Layers",
+  "busFolder": "MusicBed",
+  "max": 5,
+  "attack": 0,
+  "release": 0,
+  "notes": [
+   {
+    "midi": 24,
+    "file": "Synth/DeviceNTI_HollowGong_C2_v100.wav",
+    "pitch": 0,
+    "volume": -17.9,
+    "onset": 0.064
+   }
+  ]
+ },
+ {
   "name": "Guitar",
   "bus": "Kill Chords",
   "busFolder": "KillChords",
@@ -3303,6 +4772,302 @@ var INSTRUMENTS = [
   ]
  },
  {
+  "name": "Guitar",
+  "bus": "SFX",
+  "busFolder": "Sfx",
+  "max": 24,
+  "attack": 1,
+  "release": 120,
+  "notes": [
+   {
+    "midi": 44,
+    "file": "Guitar/Thrum_CleanNote_E3_v100.wav",
+    "pitch": -8,
+    "volume": -16.0,
+    "onset": 0.039685
+   },
+   {
+    "midi": 45,
+    "file": "Guitar/Thrum_CleanNote_E3_v100.wav",
+    "pitch": -7,
+    "volume": -16.0,
+    "onset": 0.037458
+   },
+   {
+    "midi": 46,
+    "file": "Guitar/Thrum_CleanNote_E3_v100.wav",
+    "pitch": -6,
+    "volume": -16.0,
+    "onset": 0.035355
+   },
+   {
+    "midi": 47,
+    "file": "Guitar/Thrum_CleanNote_E3_v100.wav",
+    "pitch": -5,
+    "volume": -16.0,
+    "onset": 0.033371
+   },
+   {
+    "midi": 48,
+    "file": "Guitar/Thrum_CleanNote_E3_v100.wav",
+    "pitch": -4,
+    "volume": -16.0,
+    "onset": 0.031498
+   },
+   {
+    "midi": 49,
+    "file": "Guitar/Thrum_CleanNote_E3_v100.wav",
+    "pitch": -3,
+    "volume": -16.0,
+    "onset": 0.02973
+   },
+   {
+    "midi": 50,
+    "file": "Guitar/Thrum_CleanNote_E3_v100.wav",
+    "pitch": -2,
+    "volume": -16.0,
+    "onset": 0.028062
+   },
+   {
+    "midi": 51,
+    "file": "Guitar/Thrum_CleanNote_E3_v100.wav",
+    "pitch": -1,
+    "volume": -16.0,
+    "onset": 0.026487
+   },
+   {
+    "midi": 52,
+    "file": "Guitar/Thrum_CleanNote_E3_v100.wav",
+    "pitch": 0,
+    "volume": -16.0,
+    "onset": 0.025
+   },
+   {
+    "midi": 53,
+    "file": "Guitar/Thrum_CleanNote_E3_v100.wav",
+    "pitch": 1,
+    "volume": -16.0,
+    "onset": 0.023597
+   },
+   {
+    "midi": 54,
+    "file": "Guitar/Thrum_CleanNote_G4_v100.wav",
+    "pitch": -1,
+    "volume": -12.9,
+    "onset": 0.026487
+   },
+   {
+    "midi": 55,
+    "file": "Guitar/Thrum_CleanNote_G4_v100.wav",
+    "pitch": 0,
+    "volume": -12.9,
+    "onset": 0.025
+   },
+   {
+    "midi": 56,
+    "file": "Guitar/Thrum_CleanNote_A3_v100.wav",
+    "pitch": -1,
+    "volume": -12.8,
+    "onset": 0.026487
+   },
+   {
+    "midi": 57,
+    "file": "Guitar/Thrum_CleanNote_A3_v100.wav",
+    "pitch": 0,
+    "volume": -12.8,
+    "onset": 0.025
+   },
+   {
+    "midi": 58,
+    "file": "Guitar/Thrum_CleanNote_A3_v100.wav",
+    "pitch": 1,
+    "volume": -12.8,
+    "onset": 0.023597
+   },
+   {
+    "midi": 59,
+    "file": "Guitar/Thrum_CleanNote_A3_v100.wav",
+    "pitch": 2,
+    "volume": -12.8,
+    "onset": 0.022272
+   },
+   {
+    "midi": 60,
+    "file": "Guitar/Thrum_CleanNote_D4_v100.wav",
+    "pitch": -2,
+    "volume": -10.4,
+    "onset": 0.028062
+   },
+   {
+    "midi": 61,
+    "file": "Guitar/Thrum_CleanNote_D4_v100.wav",
+    "pitch": -1,
+    "volume": -10.4,
+    "onset": 0.026487
+   },
+   {
+    "midi": 62,
+    "file": "Guitar/Thrum_CleanNote_D4_v100.wav",
+    "pitch": 0,
+    "volume": -10.4,
+    "onset": 0.025
+   },
+   {
+    "midi": 63,
+    "file": "Guitar/Thrum_CleanNote_D4_v100.wav",
+    "pitch": 1,
+    "volume": -10.4,
+    "onset": 0.023597
+   },
+   {
+    "midi": 64,
+    "file": "Guitar/Thrum_CleanNote_D4_v100.wav",
+    "pitch": 2,
+    "volume": -10.4,
+    "onset": 0.022272
+   },
+   {
+    "midi": 65,
+    "file": "Guitar/Thrum_CleanNote_D4_v100.wav",
+    "pitch": 3,
+    "volume": -10.4,
+    "onset": 0.021022
+   },
+   {
+    "midi": 66,
+    "file": "Guitar/Thrum_CleanNote_D4_v100.wav",
+    "pitch": 4,
+    "volume": -10.4,
+    "onset": 0.019843
+   },
+   {
+    "midi": 67,
+    "file": "Guitar/Thrum_CleanNote_D4_v100.wav",
+    "pitch": 5,
+    "volume": -10.4,
+    "onset": 0.018729
+   },
+   {
+    "midi": 68,
+    "file": "Guitar/Thrum_CleanNote_D4_v100.wav",
+    "pitch": 6,
+    "volume": -10.4,
+    "onset": 0.017678
+   }
+  ]
+ },
+ {
+  "name": "GuitarHarmonic",
+  "bus": "Feature/Guitar",
+  "busFolder": "Guitar",
+  "max": 6,
+  "attack": 2,
+  "release": 70,
+  "notes": [
+   {
+    "midi": 64,
+    "file": "Guitar/Thrum_HarmonicBell_E4_v100.wav",
+    "pitch": 0,
+    "volume": -6.8,
+    "onset": 0.001
+   },
+   {
+    "midi": 65,
+    "file": "Guitar/Thrum_HarmonicBell_E4_v100.wav",
+    "pitch": 1,
+    "volume": -6.8,
+    "onset": 0.000944
+   },
+   {
+    "midi": 67,
+    "file": "Guitar/Thrum_HarmonicBell_E4_v100.wav",
+    "pitch": 3,
+    "volume": -6.8,
+    "onset": 0.000841
+   },
+   {
+    "midi": 69,
+    "file": "Guitar/Thrum_HarmonicBell_B4_v100.wav",
+    "pitch": -2,
+    "volume": -10.7,
+    "onset": 0.002245
+   },
+   {
+    "midi": 72,
+    "file": "Guitar/Thrum_HarmonicBell_B4_v100.wav",
+    "pitch": 1,
+    "volume": -10.7,
+    "onset": 0.001888
+   },
+   {
+    "midi": 74,
+    "file": "Guitar/Thrum_HarmonicBell_B4_v100.wav",
+    "pitch": 3,
+    "volume": -10.7,
+    "onset": 0.001682
+   },
+   {
+    "midi": 76,
+    "file": "Guitar/Thrum_HarmonicBell_B4_v100.wav",
+    "pitch": 5,
+    "volume": -10.7,
+    "onset": 0.001498
+   },
+   {
+    "midi": 77,
+    "file": "Guitar/Thrum_HarmonicBell_B4_v100.wav",
+    "pitch": 6,
+    "volume": -10.7,
+    "onset": 0.001414
+   },
+   {
+    "midi": 79,
+    "file": "Guitar/Thrum_HarmonicBell_B4_v100.wav",
+    "pitch": 8,
+    "volume": -10.7,
+    "onset": 0.00126
+   },
+   {
+    "midi": 81,
+    "file": "Guitar/Thrum_HarmonicBell_B4_v100.wav",
+    "pitch": 10,
+    "volume": -10.7,
+    "onset": 0.001122
+   }
+  ]
+ },
+ {
+  "name": "HammerMinor",
+  "bus": "Feature/Keys",
+  "busFolder": "Keys",
+  "max": 6,
+  "attack": 2,
+  "release": 70,
+  "notes": [
+   {
+    "midi": 52,
+    "file": "Synth/DeviceNTI_HammerStab_F3Ab3C4_v100.wav",
+    "pitch": -1,
+    "volume": -13.9,
+    "onset": 0.0
+   },
+   {
+    "midi": 57,
+    "file": "Synth/DeviceNTI_HammerStab_F3Ab3C4_v100.wav",
+    "pitch": 4,
+    "volume": -13.9,
+    "onset": 0.0
+   },
+   {
+    "midi": 62,
+    "file": "Synth/DeviceNTI_HammerStab_F3Ab3C4_v100.wav",
+    "pitch": 9,
+    "volume": -13.9,
+    "onset": 0.0
+   }
+  ]
+ },
+ {
   "name": "Harp",
   "bus": "Kill Chords",
   "busFolder": "KillChords",
@@ -3432,6 +5197,271 @@ var INSTRUMENTS = [
   ]
  },
  {
+  "name": "Harp",
+  "bus": "SFX",
+  "busFolder": "Sfx",
+  "max": 24,
+  "attack": 1,
+  "release": 120,
+  "notes": [
+   {
+    "midi": 56,
+    "file": "Mallets/KSHarp_D4_mf.wav",
+    "pitch": -6,
+    "volume": 4.6,
+    "onset": 0.03677
+   },
+   {
+    "midi": 57,
+    "file": "Mallets/KSHarp_D4_mf.wav",
+    "pitch": -5,
+    "volume": 4.6,
+    "onset": 0.034706
+   },
+   {
+    "midi": 58,
+    "file": "Mallets/KSHarp_D4_mf.wav",
+    "pitch": -4,
+    "volume": 4.6,
+    "onset": 0.032758
+   },
+   {
+    "midi": 59,
+    "file": "Mallets/KSHarp_D4_mf.wav",
+    "pitch": -3,
+    "volume": 4.6,
+    "onset": 0.030919
+   },
+   {
+    "midi": 60,
+    "file": "Mallets/KSHarp_D4_mf.wav",
+    "pitch": -2,
+    "volume": 4.6,
+    "onset": 0.029184
+   },
+   {
+    "midi": 61,
+    "file": "Mallets/KSHarp_D4_mf.wav",
+    "pitch": -1,
+    "volume": 4.6,
+    "onset": 0.027546
+   },
+   {
+    "midi": 62,
+    "file": "Mallets/KSHarp_D4_mf.wav",
+    "pitch": 0,
+    "volume": 4.6,
+    "onset": 0.026
+   },
+   {
+    "midi": 63,
+    "file": "Mallets/KSHarp_D4_mf.wav",
+    "pitch": 1,
+    "volume": 4.6,
+    "onset": 0.024541
+   },
+   {
+    "midi": 64,
+    "file": "Mallets/KSHarp_F4_mf.wav",
+    "pitch": -1,
+    "volume": 1.9,
+    "onset": 0.015892
+   },
+   {
+    "midi": 65,
+    "file": "Mallets/KSHarp_F4_mf.wav",
+    "pitch": 0,
+    "volume": 1.9,
+    "onset": 0.015
+   },
+   {
+    "midi": 66,
+    "file": "Mallets/KSHarp_F4_mf.wav",
+    "pitch": 1,
+    "volume": 1.9,
+    "onset": 0.014158
+   },
+   {
+    "midi": 67,
+    "file": "Mallets/KSHarp_A4_mf.wav",
+    "pitch": -2,
+    "volume": 3.8,
+    "onset": 0.023572
+   },
+   {
+    "midi": 68,
+    "file": "Mallets/KSHarp_A4_mf.wav",
+    "pitch": -1,
+    "volume": 3.8,
+    "onset": 0.022249
+   },
+   {
+    "midi": 69,
+    "file": "Mallets/KSHarp_A4_mf.wav",
+    "pitch": 0,
+    "volume": 3.8,
+    "onset": 0.021
+   },
+   {
+    "midi": 70,
+    "file": "Mallets/KSHarp_A4_mf.wav",
+    "pitch": 1,
+    "volume": 3.8,
+    "onset": 0.019821
+   },
+   {
+    "midi": 71,
+    "file": "Mallets/KSHarp_C5_mf.wav",
+    "pitch": -1,
+    "volume": 5.0,
+    "onset": 0.027546
+   },
+   {
+    "midi": 72,
+    "file": "Mallets/KSHarp_C5_mf.wav",
+    "pitch": 0,
+    "volume": 5.0,
+    "onset": 0.026
+   },
+   {
+    "midi": 73,
+    "file": "Mallets/KSHarp_C5_mf.wav",
+    "pitch": 1,
+    "volume": 5.0,
+    "onset": 0.024541
+   },
+   {
+    "midi": 74,
+    "file": "Mallets/KSHarp_E5_mf.wav",
+    "pitch": -2,
+    "volume": 2.7,
+    "onset": 0.028062
+   },
+   {
+    "midi": 75,
+    "file": "Mallets/KSHarp_E5_mf.wav",
+    "pitch": -1,
+    "volume": 2.7,
+    "onset": 0.026487
+   },
+   {
+    "midi": 76,
+    "file": "Mallets/KSHarp_E5_mf.wav",
+    "pitch": 0,
+    "volume": 2.7,
+    "onset": 0.025
+   },
+   {
+    "midi": 77,
+    "file": "Mallets/KSHarp_E5_mf.wav",
+    "pitch": 1,
+    "volume": 2.7,
+    "onset": 0.023597
+   },
+   {
+    "midi": 78,
+    "file": "Mallets/KSHarp_E5_mf.wav",
+    "pitch": 2,
+    "volume": 2.7,
+    "onset": 0.022272
+   },
+   {
+    "midi": 79,
+    "file": "Mallets/KSHarp_E5_mf.wav",
+    "pitch": 3,
+    "volume": 2.7,
+    "onset": 0.021022
+   },
+   {
+    "midi": 80,
+    "file": "Mallets/KSHarp_E5_mf.wav",
+    "pitch": 4,
+    "volume": 2.7,
+    "onset": 0.019843
+   }
+  ]
+ },
+ {
+  "name": "HighChoir",
+  "bus": "Feature/Voice",
+  "busFolder": "Voice",
+  "max": 6,
+  "attack": 2,
+  "release": 70,
+  "notes": [
+   {
+    "midi": 67,
+    "file": "Synth/ATFS1_HighChoir_E4_v90.wav",
+    "pitch": 3,
+    "volume": -15.7,
+    "onset": 0.061385
+   },
+   {
+    "midi": 69,
+    "file": "Synth/ATFS1_HighChoir_B4_v90.wav",
+    "pitch": -2,
+    "volume": -16.5,
+    "onset": 0.078572
+   },
+   {
+    "midi": 71,
+    "file": "Synth/ATFS1_HighChoir_B4_v90.wav",
+    "pitch": 0,
+    "volume": -16.5,
+    "onset": 0.07
+   },
+   {
+    "midi": 72,
+    "file": "Synth/ATFS1_HighChoir_B4_v90.wav",
+    "pitch": 1,
+    "volume": -16.5,
+    "onset": 0.066071
+   },
+   {
+    "midi": 74,
+    "file": "Synth/ATFS1_HighChoir_B4_v90.wav",
+    "pitch": 3,
+    "volume": -16.5,
+    "onset": 0.058863
+   },
+   {
+    "midi": 76,
+    "file": "Synth/ATFS1_HighChoir_B4_v90.wav",
+    "pitch": 5,
+    "volume": -16.5,
+    "onset": 0.052441
+   },
+   {
+    "midi": 77,
+    "file": "Synth/ATFS1_HighChoir_B4_v90.wav",
+    "pitch": 6,
+    "volume": -16.5,
+    "onset": 0.049497
+   },
+   {
+    "midi": 79,
+    "file": "Synth/ATFS1_HighChoir_B4_v90.wav",
+    "pitch": 8,
+    "volume": -16.5,
+    "onset": 0.044097
+   },
+   {
+    "midi": 81,
+    "file": "Synth/ATFS1_HighChoir_B4_v90.wav",
+    "pitch": 10,
+    "volume": -16.5,
+    "onset": 0.039286
+   },
+   {
+    "midi": 83,
+    "file": "Synth/ATFS1_HighChoir_B4_v90.wav",
+    "pitch": 12,
+    "volume": -16.5,
+    "onset": 0.035
+   }
+  ]
+ },
+ {
   "name": "Horn",
   "bus": "Feature/Winds",
   "busFolder": "Winds",
@@ -3515,6 +5545,190 @@ var INSTRUMENTS = [
     "pitch": 12,
     "volume": -13.0,
     "onset": 0.005
+   }
+  ]
+ },
+ {
+  "name": "HornSectionMinor",
+  "bus": "Feature/Winds",
+  "busFolder": "Winds",
+  "max": 5,
+  "attack": 2,
+  "release": 70,
+  "notes": [
+   {
+    "midi": 52,
+    "file": "Synth/DeviceNTI_HornSection_G3Bb3D4_v100.wav",
+    "pitch": -3,
+    "volume": -14.7,
+    "onset": 0.0
+   },
+   {
+    "midi": 57,
+    "file": "Synth/DeviceNTI_HornSection_G3Bb3D4_v100.wav",
+    "pitch": 2,
+    "volume": -14.7,
+    "onset": 0.0
+   },
+   {
+    "midi": 62,
+    "file": "Synth/DeviceNTI_HornSection_G3Bb3D4_v100.wav",
+    "pitch": 7,
+    "volume": -14.7,
+    "onset": 0.0
+   }
+  ]
+ },
+ {
+  "name": "HotBoxBass",
+  "bus": "Music Bed/Layers/Bass",
+  "busFolder": "Bass",
+  "max": 7,
+  "attack": 0,
+  "release": 0,
+  "notes": [
+   {
+    "midi": 28,
+    "file": "SynthBass/AT303_HotBox_D2_v100.wav",
+    "pitch": -9.8,
+    "volume": -12.3,
+    "onset": 0.001782
+   },
+   {
+    "midi": 29,
+    "file": "SynthBass/AT303_HotBox_D2_v100.wav",
+    "pitch": -8.8,
+    "volume": -12.3,
+    "onset": 0.001682
+   },
+   {
+    "midi": 31,
+    "file": "SynthBass/AT303_HotBox_D2_v100.wav",
+    "pitch": -6.8,
+    "volume": -12.3,
+    "onset": 0.001498
+   },
+   {
+    "midi": 33,
+    "file": "SynthBass/AT303_HotBox_D2_v100.wav",
+    "pitch": -4.8,
+    "volume": -12.3,
+    "onset": 0.001335
+   },
+   {
+    "midi": 35,
+    "file": "SynthBass/AT303_HotBox_D2_v100.wav",
+    "pitch": -2.8,
+    "volume": -12.3,
+    "onset": 0.001189
+   },
+   {
+    "midi": 36,
+    "file": "SynthBass/AT303_HotBox_D2_v100.wav",
+    "pitch": -1.8,
+    "volume": -12.3,
+    "onset": 0.001122
+   },
+   {
+    "midi": 38,
+    "file": "SynthBass/AT303_HotBox_D2_v100.wav",
+    "pitch": 0.2,
+    "volume": -12.3,
+    "onset": 0.001
+   },
+   {
+    "midi": 40,
+    "file": "SynthBass/AT303_HotBox_D2_v100.wav",
+    "pitch": 2.2,
+    "volume": -12.3,
+    "onset": 0.000891
+   },
+   {
+    "midi": 41,
+    "file": "SynthBass/AT303_HotBox_D2_v100.wav",
+    "pitch": 3.2,
+    "volume": -12.3,
+    "onset": 0.000841
+   },
+   {
+    "midi": 43,
+    "file": "SynthBass/AT303_HotBox_A2_v100.wav",
+    "pitch": -1.89,
+    "volume": -17.4,
+    "onset": 0.001122
+   },
+   {
+    "midi": 45,
+    "file": "SynthBass/AT303_HotBox_A2_v100.wav",
+    "pitch": 0.11,
+    "volume": -17.4,
+    "onset": 0.001
+   },
+   {
+    "midi": 48,
+    "file": "SynthBass/AT303_HotBox_A2_v100.wav",
+    "pitch": 3.11,
+    "volume": -17.4,
+    "onset": 0.000841
+   },
+   {
+    "midi": 50,
+    "file": "SynthBass/AT303_HotBox_A2_v100.wav",
+    "pitch": 5.11,
+    "volume": -17.4,
+    "onset": 0.000749
+   }
+  ]
+ },
+ {
+  "name": "JazzKit",
+  "bus": "Feature/Perc",
+  "busFolder": "Perc",
+  "max": 11,
+  "attack": 2,
+  "release": 70,
+  "notes": [
+   {
+    "midi": 37,
+    "file": "AcousticDrums/JazzKit/Virtuosity_mid_snare_crossstick_vl16.flac",
+    "pitch": 0,
+    "volume": 4.6,
+    "onset": 0.01
+   },
+   {
+    "midi": 43,
+    "file": "AcousticDrums/JazzKit/Virtuosity_mid_ltom_center_vl16.flac",
+    "pitch": 0,
+    "volume": -11.6,
+    "onset": 0.009
+   },
+   {
+    "midi": 44,
+    "file": "AcousticDrums/JazzKit/Virtuosity_mid_hh_pedal_vl3_rr1.flac",
+    "pitch": 0,
+    "volume": 9.0,
+    "onset": 0.057
+   },
+   {
+    "midi": 48,
+    "file": "AcousticDrums/JazzKit/Virtuosity_mid_htom_center_vl16.flac",
+    "pitch": 0,
+    "volume": -9.5,
+    "onset": 0.009
+   },
+   {
+    "midi": 51,
+    "file": "AcousticDrums/JazzKit/Virtuosity_mid_ride_ride_vl3_rr1.flac",
+    "pitch": 0,
+    "volume": 10.0,
+    "onset": 0.007
+   },
+   {
+    "midi": 53,
+    "file": "AcousticDrums/JazzKit/Virtuosity_mid_ride_bell_vl3_rr1.flac",
+    "pitch": 0,
+    "volume": 7.7,
+    "onset": 0.007
    }
   ]
  },
@@ -3609,6 +5823,183 @@ var INSTRUMENTS = [
     "pitch": 11.72,
     "volume": -16.3,
     "onset": 0.0005
+   }
+  ]
+ },
+ {
+  "name": "LofiBass",
+  "bus": "Music Bed/Layers/Bass",
+  "busFolder": "Bass",
+  "max": 7,
+  "attack": 5,
+  "release": 120,
+  "notes": [
+   {
+    "midi": 28,
+    "file": "SynthBass/ATFS1_FormantBass_E1_v100.wav",
+    "pitch": 0,
+    "volume": -15.2,
+    "onset": 0.001
+   },
+   {
+    "midi": 29,
+    "file": "SynthBass/ATFS1_FormantBass_E1_v100.wav",
+    "pitch": 1,
+    "volume": -15.2,
+    "onset": 0.000944
+   },
+   {
+    "midi": 31,
+    "file": "SynthBass/ATFS1_FormantBass_A1_v100.wav",
+    "pitch": -2,
+    "volume": -15.3,
+    "onset": 0.0
+   },
+   {
+    "midi": 33,
+    "file": "SynthBass/ATFS1_FormantBass_A1_v100.wav",
+    "pitch": 0,
+    "volume": -15.3,
+    "onset": 0.0
+   },
+   {
+    "midi": 35,
+    "file": "SynthBass/ATFS1_FormantBass_A1_v100.wav",
+    "pitch": 2,
+    "volume": -15.3,
+    "onset": 0.0
+   },
+   {
+    "midi": 36,
+    "file": "SynthBass/ATFS1_FormantBass_A1_v100.wav",
+    "pitch": 3,
+    "volume": -15.3,
+    "onset": 0.0
+   },
+   {
+    "midi": 38,
+    "file": "SynthBass/ATFS1_FormantBass_E2_v100.wav",
+    "pitch": -2,
+    "volume": -15.5,
+    "onset": 0.0
+   }
+  ]
+ },
+ {
+  "name": "LofiKeys",
+  "bus": "Music Bed/Harmony/Funk Keys",
+  "busFolder": "FunkKeys",
+  "max": 12,
+  "attack": 0,
+  "release": 0,
+  "notes": [
+   {
+    "midi": 57,
+    "file": "Synth/ATFS1_TinePiano_G3_v110.wav",
+    "pitch": 2,
+    "volume": -15.6,
+    "onset": 0.0
+   },
+   {
+    "midi": 59,
+    "file": "Synth/ATFS1_TinePiano_C4_v110.wav",
+    "pitch": -1,
+    "volume": -18.3,
+    "onset": 0.0
+   },
+   {
+    "midi": 60,
+    "file": "Synth/ATFS1_TinePiano_C4_v110.wav",
+    "pitch": 0,
+    "volume": -18.3,
+    "onset": 0.0
+   },
+   {
+    "midi": 62,
+    "file": "Synth/ATFS1_TinePiano_C4_v110.wav",
+    "pitch": 2,
+    "volume": -18.3,
+    "onset": 0.0
+   },
+   {
+    "midi": 64,
+    "file": "Synth/ATFS1_TinePiano_C4_v110.wav",
+    "pitch": 4,
+    "volume": -18.3,
+    "onset": 0.0
+   },
+   {
+    "midi": 65,
+    "file": "Synth/ATFS1_TinePiano_C4_v110.wav",
+    "pitch": 5,
+    "volume": -18.3,
+    "onset": 0.0
+   },
+   {
+    "midi": 67,
+    "file": "Synth/ATFS1_TinePiano_C4_v110.wav",
+    "pitch": 7,
+    "volume": -18.3,
+    "onset": 0.0
+   },
+   {
+    "midi": 69,
+    "file": "Synth/ATFS1_TinePiano_C4_v110.wav",
+    "pitch": 9,
+    "volume": -18.3,
+    "onset": 0.0
+   },
+   {
+    "midi": 71,
+    "file": "Synth/ATFS1_TinePiano_C4_v110.wav",
+    "pitch": 11,
+    "volume": -18.3,
+    "onset": 0.0
+   }
+  ]
+ },
+ {
+  "name": "LofiKit",
+  "bus": "Music Bed/Layers",
+  "busFolder": "MusicBed",
+  "max": 14,
+  "attack": 0,
+  "release": 250,
+  "notes": [
+   {
+    "midi": 36,
+    "file": "AcousticDrums/JazzKit/Virtuosity_lofi_kick_snoff_vl4_rr1.flac",
+    "pitch": 0,
+    "volume": 3.6,
+    "onset": 0.009
+   },
+   {
+    "midi": 37,
+    "file": "AcousticDrums/JazzKit/Virtuosity_mid_snare_crossstick_vl16.flac",
+    "pitch": 0,
+    "volume": 4.6,
+    "onset": 0.01
+   },
+   {
+    "midi": 38,
+    "file": "AcousticDrums/JazzKit/Virtuosity_lofi_snare_center_vl36.flac",
+    "pitch": 0,
+    "volume": -7.9,
+    "onset": 0.01
+   },
+   {
+    "midi": 42,
+    "file": "AcousticDrums/JazzKit/Virtuosity_lofi_hh_closed_vl4_rr1.flac",
+    "pitch": 0,
+    "volume": 1.0,
+    "onset": 0.008
+   },
+   {
+    "midi": 46,
+    "file": "AcousticDrums/JazzKit/Virtuosity_mid_hh_open_vl4_rr1.flac",
+    "pitch": 0,
+    "volume": -1.5,
+    "onset": 0.008
    }
   ]
  },
@@ -3815,6 +6206,107 @@ var INSTRUMENTS = [
   ]
  },
  {
+  "name": "Marimba",
+  "bus": "SFX",
+  "busFolder": "Sfx",
+  "max": 24,
+  "attack": 1,
+  "release": 120,
+  "notes": [
+   {
+    "midi": 56,
+    "file": "Mallets/Marimba_hit_Outrigger_F3_loud_01.wav",
+    "pitch": -9,
+    "volume": 3.7,
+    "onset": 0.010091
+   },
+   {
+    "midi": 57,
+    "file": "Mallets/Marimba_hit_Outrigger_F3_loud_01.wav",
+    "pitch": -8,
+    "volume": 3.7,
+    "onset": 0.009524
+   },
+   {
+    "midi": 58,
+    "file": "Mallets/Marimba_hit_Outrigger_F3_loud_01.wav",
+    "pitch": -7,
+    "volume": 3.7,
+    "onset": 0.00899
+   },
+   {
+    "midi": 59,
+    "file": "Mallets/Marimba_hit_Outrigger_F3_loud_01.wav",
+    "pitch": -6,
+    "volume": 3.7,
+    "onset": 0.008485
+   },
+   {
+    "midi": 60,
+    "file": "Mallets/Marimba_hit_Outrigger_F3_loud_01.wav",
+    "pitch": -5,
+    "volume": 3.7,
+    "onset": 0.008009
+   },
+   {
+    "midi": 61,
+    "file": "Mallets/Marimba_hit_Outrigger_F3_loud_01.wav",
+    "pitch": -4,
+    "volume": 3.7,
+    "onset": 0.00756
+   },
+   {
+    "midi": 62,
+    "file": "Mallets/Marimba_hit_Outrigger_F3_loud_01.wav",
+    "pitch": -3,
+    "volume": 3.7,
+    "onset": 0.007135
+   },
+   {
+    "midi": 63,
+    "file": "Mallets/Marimba_hit_Outrigger_F3_loud_01.wav",
+    "pitch": -2,
+    "volume": 3.7,
+    "onset": 0.006735
+   },
+   {
+    "midi": 64,
+    "file": "Mallets/Marimba_hit_Outrigger_F3_loud_01.wav",
+    "pitch": -1,
+    "volume": 3.7,
+    "onset": 0.006357
+   },
+   {
+    "midi": 65,
+    "file": "Mallets/Marimba_hit_Outrigger_F3_loud_01.wav",
+    "pitch": 0,
+    "volume": 3.7,
+    "onset": 0.006
+   },
+   {
+    "midi": 66,
+    "file": "Mallets/Marimba_hit_Outrigger_F3_loud_01.wav",
+    "pitch": 1,
+    "volume": 3.7,
+    "onset": 0.005663
+   },
+   {
+    "midi": 67,
+    "file": "Mallets/Marimba_hit_Outrigger_F3_loud_01.wav",
+    "pitch": 2,
+    "volume": 3.7,
+    "onset": 0.005345
+   },
+   {
+    "midi": 68,
+    "file": "Mallets/Marimba_hit_Outrigger_F3_loud_01.wav",
+    "pitch": 3,
+    "volume": 3.7,
+    "onset": 0.005045
+   }
+  ]
+ },
+ {
   "name": "Mbira",
   "bus": "Feature/Keys",
   "busFolder": "Keys",
@@ -3919,6 +6411,72 @@ var INSTRUMENTS = [
     "pitch": 10.72,
     "volume": 1.7,
     "onset": 0.001059
+   }
+  ]
+ },
+ {
+  "name": "OrganPower",
+  "bus": "Feature/Keys",
+  "busFolder": "Keys",
+  "max": 7,
+  "attack": 2,
+  "release": 70,
+  "notes": [
+   {
+    "midi": 43,
+    "file": "Synth/DeviceNTI_SundayOrgan_F2C3F3_v100.wav",
+    "pitch": 2,
+    "volume": -14.8,
+    "onset": 0.0
+   },
+   {
+    "midi": 45,
+    "file": "Synth/DeviceNTI_SundayOrgan_C3G3C4_v100.wav",
+    "pitch": -3,
+    "volume": -14.2,
+    "onset": 0.001189
+   },
+   {
+    "midi": 48,
+    "file": "Synth/DeviceNTI_SundayOrgan_C3G3C4_v100.wav",
+    "pitch": 0,
+    "volume": -14.2,
+    "onset": 0.001
+   },
+   {
+    "midi": 50,
+    "file": "Synth/DeviceNTI_SundayOrgan_C3G3C4_v100.wav",
+    "pitch": 2,
+    "volume": -14.2,
+    "onset": 0.000891
+   },
+   {
+    "midi": 52,
+    "file": "Synth/DeviceNTI_SundayOrgan_C3G3C4_v100.wav",
+    "pitch": 4,
+    "volume": -14.2,
+    "onset": 0.000794
+   },
+   {
+    "midi": 53,
+    "file": "Synth/DeviceNTI_SundayOrgan_C3G3C4_v100.wav",
+    "pitch": 5,
+    "volume": -14.2,
+    "onset": 0.000749
+   },
+   {
+    "midi": 55,
+    "file": "Synth/DeviceNTI_SundayOrgan_C3G3C4_v100.wav",
+    "pitch": 7,
+    "volume": -14.2,
+    "onset": 0.000667
+   },
+   {
+    "midi": 60,
+    "file": "Synth/DeviceNTI_SundayOrgan_C3G3C4_v100.wav",
+    "pitch": 12,
+    "volume": -14.2,
+    "onset": 0.0005
    }
   ]
  },
@@ -4046,6 +6604,191 @@ var INSTRUMENTS = [
     "midi": 79,
     "file": "ATMD_LuckyLead_E4_v100.wav",
     "pitch": 15,
+    "volume": -15.0,
+    "onset": 0.0
+   }
+  ]
+ },
+ {
+  "name": "OrigBlue",
+  "bus": "SFX",
+  "busFolder": "Sfx",
+  "max": 24,
+  "attack": 1,
+  "release": 120,
+  "notes": [
+   {
+    "midi": 44,
+    "file": "ATMD_LuckyLead_E4_v100.wav",
+    "pitch": -20,
+    "volume": -15.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 45,
+    "file": "ATMD_LuckyLead_E4_v100.wav",
+    "pitch": -19,
+    "volume": -15.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 46,
+    "file": "ATMD_LuckyLead_E4_v100.wav",
+    "pitch": -18,
+    "volume": -15.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 47,
+    "file": "ATMD_LuckyLead_E4_v100.wav",
+    "pitch": -17,
+    "volume": -15.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 48,
+    "file": "ATMD_LuckyLead_E4_v100.wav",
+    "pitch": -16,
+    "volume": -15.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 49,
+    "file": "ATMD_LuckyLead_E4_v100.wav",
+    "pitch": -15,
+    "volume": -15.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 50,
+    "file": "ATMD_LuckyLead_E4_v100.wav",
+    "pitch": -14,
+    "volume": -15.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 51,
+    "file": "ATMD_LuckyLead_E4_v100.wav",
+    "pitch": -13,
+    "volume": -15.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 52,
+    "file": "ATMD_LuckyLead_E4_v100.wav",
+    "pitch": -12,
+    "volume": -15.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 53,
+    "file": "ATMD_LuckyLead_E4_v100.wav",
+    "pitch": -11,
+    "volume": -15.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 54,
+    "file": "ATMD_LuckyLead_E4_v100.wav",
+    "pitch": -10,
+    "volume": -15.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 55,
+    "file": "ATMD_LuckyLead_E4_v100.wav",
+    "pitch": -9,
+    "volume": -15.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 56,
+    "file": "ATMD_LuckyLead_E4_v100.wav",
+    "pitch": -8,
+    "volume": -15.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 57,
+    "file": "ATMD_LuckyLead_E4_v100.wav",
+    "pitch": -7,
+    "volume": -15.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 58,
+    "file": "ATMD_LuckyLead_E4_v100.wav",
+    "pitch": -6,
+    "volume": -15.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 59,
+    "file": "ATMD_LuckyLead_E4_v100.wav",
+    "pitch": -5,
+    "volume": -15.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 60,
+    "file": "ATMD_LuckyLead_E4_v100.wav",
+    "pitch": -4,
+    "volume": -15.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 61,
+    "file": "ATMD_LuckyLead_E4_v100.wav",
+    "pitch": -3,
+    "volume": -15.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 62,
+    "file": "ATMD_LuckyLead_E4_v100.wav",
+    "pitch": -2,
+    "volume": -15.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 63,
+    "file": "ATMD_LuckyLead_E4_v100.wav",
+    "pitch": -1,
+    "volume": -15.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 64,
+    "file": "ATMD_LuckyLead_E4_v100.wav",
+    "pitch": 0,
+    "volume": -15.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 65,
+    "file": "ATMD_LuckyLead_E4_v100.wav",
+    "pitch": 1,
+    "volume": -15.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 66,
+    "file": "ATMD_LuckyLead_E4_v100.wav",
+    "pitch": 2,
+    "volume": -15.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 67,
+    "file": "ATMD_LuckyLead_E4_v100.wav",
+    "pitch": 3,
+    "volume": -15.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 68,
+    "file": "ATMD_LuckyLead_E4_v100.wav",
+    "pitch": 4,
     "volume": -15.0,
     "onset": 0.0
    }
@@ -4181,6 +6924,107 @@ var INSTRUMENTS = [
   ]
  },
  {
+  "name": "OrigRed",
+  "bus": "SFX",
+  "busFolder": "Sfx",
+  "max": 24,
+  "attack": 1,
+  "release": 120,
+  "notes": [
+   {
+    "midi": 56,
+    "file": "AT101V_ClassicLead_C4_v100.wav",
+    "pitch": -4,
+    "volume": -15.2,
+    "onset": 0.0
+   },
+   {
+    "midi": 57,
+    "file": "AT101V_ClassicLead_C4_v100.wav",
+    "pitch": -3,
+    "volume": -15.2,
+    "onset": 0.0
+   },
+   {
+    "midi": 58,
+    "file": "AT101V_ClassicLead_C4_v100.wav",
+    "pitch": -2,
+    "volume": -15.2,
+    "onset": 0.0
+   },
+   {
+    "midi": 59,
+    "file": "AT101V_ClassicLead_C4_v100.wav",
+    "pitch": -1,
+    "volume": -15.2,
+    "onset": 0.0
+   },
+   {
+    "midi": 60,
+    "file": "AT101V_ClassicLead_C4_v100.wav",
+    "pitch": 0,
+    "volume": -15.2,
+    "onset": 0.0
+   },
+   {
+    "midi": 61,
+    "file": "AT101V_ClassicLead_C4_v100.wav",
+    "pitch": 1,
+    "volume": -15.2,
+    "onset": 0.0
+   },
+   {
+    "midi": 62,
+    "file": "AT101V_ClassicLead_C4_v100.wav",
+    "pitch": 2,
+    "volume": -15.2,
+    "onset": 0.0
+   },
+   {
+    "midi": 63,
+    "file": "AT101V_ClassicLead_C4_v100.wav",
+    "pitch": 3,
+    "volume": -15.2,
+    "onset": 0.0
+   },
+   {
+    "midi": 64,
+    "file": "AT101V_ClassicLead_C4_v100.wav",
+    "pitch": 4,
+    "volume": -15.2,
+    "onset": 0.0
+   },
+   {
+    "midi": 65,
+    "file": "AT101V_ClassicLead_C4_v100.wav",
+    "pitch": 5,
+    "volume": -15.2,
+    "onset": 0.0
+   },
+   {
+    "midi": 66,
+    "file": "AT101V_ClassicLead_C4_v100.wav",
+    "pitch": 6,
+    "volume": -15.2,
+    "onset": 0.0
+   },
+   {
+    "midi": 67,
+    "file": "AT101V_ClassicLead_C4_v100.wav",
+    "pitch": 7,
+    "volume": -15.2,
+    "onset": 0.0
+   },
+   {
+    "midi": 68,
+    "file": "AT101V_ClassicLead_C4_v100.wav",
+    "pitch": 8,
+    "volume": -15.2,
+    "onset": 0.0
+   }
+  ]
+ },
+ {
   "name": "OrigYellow",
   "bus": "Kill Chords",
   "busFolder": "KillChords",
@@ -4304,6 +7148,107 @@ var INSTRUMENTS = [
     "midi": 79,
     "file": "AT101V_PolyPluck_C4_v100.wav",
     "pitch": 19,
+    "volume": -13.0,
+    "onset": 0.0
+   }
+  ]
+ },
+ {
+  "name": "OrigYellow",
+  "bus": "SFX",
+  "busFolder": "Sfx",
+  "max": 24,
+  "attack": 1,
+  "release": 120,
+  "notes": [
+   {
+    "midi": 56,
+    "file": "AT101V_PolyPluck_C4_v100.wav",
+    "pitch": -4,
+    "volume": -13.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 57,
+    "file": "AT101V_PolyPluck_C4_v100.wav",
+    "pitch": -3,
+    "volume": -13.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 58,
+    "file": "AT101V_PolyPluck_C4_v100.wav",
+    "pitch": -2,
+    "volume": -13.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 59,
+    "file": "AT101V_PolyPluck_C4_v100.wav",
+    "pitch": -1,
+    "volume": -13.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 60,
+    "file": "AT101V_PolyPluck_C4_v100.wav",
+    "pitch": 0,
+    "volume": -13.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 61,
+    "file": "AT101V_PolyPluck_C4_v100.wav",
+    "pitch": 1,
+    "volume": -13.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 62,
+    "file": "AT101V_PolyPluck_C4_v100.wav",
+    "pitch": 2,
+    "volume": -13.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 63,
+    "file": "AT101V_PolyPluck_C4_v100.wav",
+    "pitch": 3,
+    "volume": -13.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 64,
+    "file": "AT101V_PolyPluck_C4_v100.wav",
+    "pitch": 4,
+    "volume": -13.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 65,
+    "file": "AT101V_PolyPluck_C4_v100.wav",
+    "pitch": 5,
+    "volume": -13.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 66,
+    "file": "AT101V_PolyPluck_C4_v100.wav",
+    "pitch": 6,
+    "volume": -13.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 67,
+    "file": "AT101V_PolyPluck_C4_v100.wav",
+    "pitch": 7,
+    "volume": -13.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 68,
+    "file": "AT101V_PolyPluck_C4_v100.wav",
+    "pitch": 8,
     "volume": -13.0,
     "onset": 0.0
    }
@@ -4480,6 +7425,364 @@ var INSTRUMENTS = [
     "pitch": 10,
     "volume": -13.9,
     "onset": 0.000561
+   }
+  ]
+ },
+ {
+  "name": "ResoPluck",
+  "bus": "Feature/Keys",
+  "busFolder": "Keys",
+  "max": 11,
+  "attack": 2,
+  "release": 70,
+  "notes": [
+   {
+    "midi": 52,
+    "file": "Synth/AT20V_ResoPluck_A3_v100.wav",
+    "pitch": -4.84,
+    "volume": -15.3,
+    "onset": 0.001335
+   },
+   {
+    "midi": 53,
+    "file": "Synth/AT20V_ResoPluck_A3_v100.wav",
+    "pitch": -3.84,
+    "volume": -15.3,
+    "onset": 0.00126
+   },
+   {
+    "midi": 55,
+    "file": "Synth/AT20V_ResoPluck_A3_v100.wav",
+    "pitch": -1.84,
+    "volume": -15.3,
+    "onset": 0.001122
+   },
+   {
+    "midi": 57,
+    "file": "Synth/AT20V_ResoPluck_A3_v100.wav",
+    "pitch": 0.16,
+    "volume": -15.3,
+    "onset": 0.001
+   },
+   {
+    "midi": 59,
+    "file": "Synth/AT20V_ResoPluck_C4_v100.wav",
+    "pitch": -0.85,
+    "volume": -15.3,
+    "onset": 0.0
+   },
+   {
+    "midi": 60,
+    "file": "Synth/AT20V_ResoPluck_C4_v100.wav",
+    "pitch": 0.15,
+    "volume": -15.3,
+    "onset": 0.0
+   },
+   {
+    "midi": 62,
+    "file": "Synth/AT20V_ResoPluck_E4_v100.wav",
+    "pitch": -1.86,
+    "volume": -15.3,
+    "onset": 0.0
+   },
+   {
+    "midi": 64,
+    "file": "Synth/AT20V_ResoPluck_E4_v100.wav",
+    "pitch": 0.14,
+    "volume": -15.3,
+    "onset": 0.0
+   },
+   {
+    "midi": 65,
+    "file": "Synth/AT20V_ResoPluck_E4_v100.wav",
+    "pitch": 1.14,
+    "volume": -15.3,
+    "onset": 0.0
+   },
+   {
+    "midi": 67,
+    "file": "Synth/AT20V_ResoPluck_A4_v100.wav",
+    "pitch": -2,
+    "volume": -15.2,
+    "onset": 0.0
+   },
+   {
+    "midi": 69,
+    "file": "Synth/AT20V_ResoPluck_A4_v100.wav",
+    "pitch": 0,
+    "volume": -15.2,
+    "onset": 0.0
+   },
+   {
+    "midi": 71,
+    "file": "Synth/AT20V_ResoPluck_A4_v100.wav",
+    "pitch": 2,
+    "volume": -15.2,
+    "onset": 0.0
+   },
+   {
+    "midi": 72,
+    "file": "Synth/AT20V_ResoPluck_A4_v100.wav",
+    "pitch": 3,
+    "volume": -15.2,
+    "onset": 0.0
+   },
+   {
+    "midi": 74,
+    "file": "Synth/AT20V_ResoPluck_A4_v100.wav",
+    "pitch": 5,
+    "volume": -15.2,
+    "onset": 0.0
+   },
+   {
+    "midi": 76,
+    "file": "Synth/AT20V_ResoPluck_A4_v100.wav",
+    "pitch": 7,
+    "volume": -15.2,
+    "onset": 0.0
+   },
+   {
+    "midi": 77,
+    "file": "Synth/AT20V_ResoPluck_A4_v100.wav",
+    "pitch": 8,
+    "volume": -15.2,
+    "onset": 0.0
+   },
+   {
+    "midi": 79,
+    "file": "Synth/AT20V_ResoPluck_A4_v100.wav",
+    "pitch": 10,
+    "volume": -15.2,
+    "onset": 0.0
+   },
+   {
+    "midi": 81,
+    "file": "Synth/AT20V_ResoPluck_A4_v100.wav",
+    "pitch": 12,
+    "volume": -15.2,
+    "onset": 0.0
+   }
+  ]
+ },
+ {
+  "name": "RockBass",
+  "bus": "Music Bed/Layers/Bass",
+  "busFolder": "Bass",
+  "max": 8,
+  "attack": 2,
+  "release": 60,
+  "notes": [
+   {
+    "midi": 28,
+    "file": "SynthBass/AT303_HotBox_D2_v100.wav",
+    "pitch": -9.8,
+    "volume": -12.3,
+    "onset": 0.001782
+   },
+   {
+    "midi": 29,
+    "file": "SynthBass/AT303_HotBox_D2_v100.wav",
+    "pitch": -8.8,
+    "volume": -12.3,
+    "onset": 0.001682
+   },
+   {
+    "midi": 31,
+    "file": "SynthBass/AT303_HotBox_D2_v100.wav",
+    "pitch": -6.8,
+    "volume": -12.3,
+    "onset": 0.001498
+   },
+   {
+    "midi": 33,
+    "file": "SynthBass/AT303_HotBox_D2_v100.wav",
+    "pitch": -4.8,
+    "volume": -12.3,
+    "onset": 0.001335
+   },
+   {
+    "midi": 36,
+    "file": "SynthBass/AT303_HotBox_D2_v100.wav",
+    "pitch": -1.8,
+    "volume": -12.3,
+    "onset": 0.001122
+   },
+   {
+    "midi": 38,
+    "file": "SynthBass/AT303_HotBox_D2_v100.wav",
+    "pitch": 0.2,
+    "volume": -12.3,
+    "onset": 0.001
+   }
+  ]
+ },
+ {
+  "name": "RockGuitar",
+  "bus": "Music Bed/Harmony/Funk Guitar",
+  "busFolder": "FunkGuitar",
+  "max": 6,
+  "attack": 0,
+  "release": 0,
+  "notes": [
+   {
+    "midi": 40,
+    "file": "Guitar/Thrum_FuzzPowerA5_A1E2A2_v100.wav",
+    "pitch": -5,
+    "volume": -13.7,
+    "onset": 0.033371
+   },
+   {
+    "midi": 41,
+    "file": "Guitar/Thrum_FuzzPowerA5_A1E2A2_v100.wav",
+    "pitch": -4,
+    "volume": -13.7,
+    "onset": 0.031498
+   },
+   {
+    "midi": 43,
+    "file": "Guitar/Thrum_FuzzPowerA5_A1E2A2_v100.wav",
+    "pitch": -2,
+    "volume": -13.7,
+    "onset": 0.028062
+   },
+   {
+    "midi": 45,
+    "file": "Guitar/Thrum_FuzzPowerA5_A1E2A2_v100.wav",
+    "pitch": 0,
+    "volume": -13.7,
+    "onset": 0.025
+   },
+   {
+    "midi": 48,
+    "file": "Guitar/Thrum_FuzzPowerA5_A1E2A2_v100.wav",
+    "pitch": 3,
+    "volume": -13.7,
+    "onset": 0.021022
+   },
+   {
+    "midi": 50,
+    "file": "Guitar/Thrum_FuzzPowerA5_A1E2A2_v100.wav",
+    "pitch": 5,
+    "volume": -13.7,
+    "onset": 0.018729
+   }
+  ]
+ },
+ {
+  "name": "RockKit",
+  "bus": "Feature/Perc",
+  "busFolder": "Perc",
+  "max": 13,
+  "attack": 2,
+  "release": 70,
+  "notes": [
+   {
+    "midi": 36,
+    "file": "AcousticDrums/RockKit/BigRusty_kick_k_vl14_rr1.flac",
+    "pitch": 0,
+    "volume": -12.9,
+    "onset": 0.001
+   },
+   {
+    "midi": 40,
+    "file": "AcousticDrums/RockKit/BigRusty_oh_sn_rims_vl6_rr1.flac",
+    "pitch": 0,
+    "volume": -3.8,
+    "onset": 0.003
+   },
+   {
+    "midi": 41,
+    "file": "AcousticDrums/RockKit/BigRusty_cl_t22_vl7_rr1.flac",
+    "pitch": 0,
+    "volume": -11.2,
+    "onset": 0.0
+   },
+   {
+    "midi": 43,
+    "file": "AcousticDrums/RockKit/BigRusty_cl_t18_vl8_rr1.flac",
+    "pitch": 0,
+    "volume": -13.1,
+    "onset": 0.0
+   },
+   {
+    "midi": 47,
+    "file": "AcousticDrums/RockKit/BigRusty_cl_t14_vl6_rr1.flac",
+    "pitch": 0,
+    "volume": -9.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 49,
+    "file": "AcousticDrums/RockKit/BigRusty_oh_cr_vl5_rr1.flac",
+    "pitch": 0,
+    "volume": 3.6,
+    "onset": 0.001
+   }
+  ]
+ },
+ {
+  "name": "RockKit",
+  "bus": "Music Bed/Layers",
+  "busFolder": "MusicBed",
+  "max": 18,
+  "attack": 0,
+  "release": 250,
+  "notes": [
+   {
+    "midi": 36,
+    "file": "AcousticDrums/RockKit/BigRusty_kick_k_vl14_rr1.flac",
+    "pitch": 0,
+    "volume": -12.9,
+    "onset": 0.001
+   },
+   {
+    "midi": 38,
+    "file": "AcousticDrums/RockKit/BigRusty_oh_sn_center_vl10_rr1.flac",
+    "pitch": 0,
+    "volume": -2.9,
+    "onset": 0.003
+   },
+   {
+    "midi": 41,
+    "file": "AcousticDrums/RockKit/BigRusty_cl_t22_vl7_rr1.flac",
+    "pitch": 0,
+    "volume": -11.2,
+    "onset": 0.0
+   },
+   {
+    "midi": 42,
+    "file": "AcousticDrums/RockKit/BigRusty_oh_ht_cl_vl6_rr1.flac",
+    "pitch": 0,
+    "volume": 2.6,
+    "onset": 0.002
+   },
+   {
+    "midi": 43,
+    "file": "AcousticDrums/RockKit/BigRusty_cl_t18_vl8_rr1.flac",
+    "pitch": 0,
+    "volume": -13.1,
+    "onset": 0.0
+   },
+   {
+    "midi": 46,
+    "file": "AcousticDrums/RockKit/BigRusty_oh_ht_open_vl6_rr1.flac",
+    "pitch": 0,
+    "volume": 0.2,
+    "onset": 0.002
+   },
+   {
+    "midi": 47,
+    "file": "AcousticDrums/RockKit/BigRusty_cl_t14_vl6_rr1.flac",
+    "pitch": 0,
+    "volume": -9.0,
+    "onset": 0.0
+   },
+   {
+    "midi": 49,
+    "file": "AcousticDrums/RockKit/BigRusty_oh_cr_vl5_rr1.flac",
+    "pitch": 0,
+    "volume": 3.6,
+    "onset": 0.001
    }
   ]
  },
@@ -4850,6 +8153,107 @@ var INSTRUMENTS = [
   ]
  },
  {
+  "name": "ScreamerBass",
+  "bus": "Music Bed/Layers/Bass",
+  "busFolder": "Bass",
+  "max": 7,
+  "attack": 0,
+  "release": 0,
+  "notes": [
+   {
+    "midi": 28,
+    "file": "SynthBass/AT303_Screamer_A2_v127.wav",
+    "pitch": -17,
+    "volume": -13.3,
+    "onset": 0.00267
+   },
+   {
+    "midi": 29,
+    "file": "SynthBass/AT303_Screamer_A2_v127.wav",
+    "pitch": -16,
+    "volume": -13.3,
+    "onset": 0.00252
+   },
+   {
+    "midi": 31,
+    "file": "SynthBass/AT303_Screamer_A2_v127.wav",
+    "pitch": -14,
+    "volume": -13.3,
+    "onset": 0.002245
+   },
+   {
+    "midi": 33,
+    "file": "SynthBass/AT303_Screamer_A2_v127.wav",
+    "pitch": -12,
+    "volume": -13.3,
+    "onset": 0.002
+   },
+   {
+    "midi": 35,
+    "file": "SynthBass/AT303_Screamer_A2_v127.wav",
+    "pitch": -10,
+    "volume": -13.3,
+    "onset": 0.001782
+   },
+   {
+    "midi": 36,
+    "file": "SynthBass/AT303_Screamer_A2_v127.wav",
+    "pitch": -9,
+    "volume": -13.3,
+    "onset": 0.001682
+   },
+   {
+    "midi": 38,
+    "file": "SynthBass/AT303_Screamer_A2_v127.wav",
+    "pitch": -7,
+    "volume": -13.3,
+    "onset": 0.001498
+   },
+   {
+    "midi": 40,
+    "file": "SynthBass/AT303_Screamer_A2_v127.wav",
+    "pitch": -5,
+    "volume": -13.3,
+    "onset": 0.001335
+   },
+   {
+    "midi": 41,
+    "file": "SynthBass/AT303_Screamer_A2_v127.wav",
+    "pitch": -4,
+    "volume": -13.3,
+    "onset": 0.00126
+   },
+   {
+    "midi": 43,
+    "file": "SynthBass/AT303_Screamer_A2_v127.wav",
+    "pitch": -2,
+    "volume": -13.3,
+    "onset": 0.001122
+   },
+   {
+    "midi": 45,
+    "file": "SynthBass/AT303_Screamer_A2_v127.wav",
+    "pitch": 0,
+    "volume": -13.3,
+    "onset": 0.001
+   },
+   {
+    "midi": 48,
+    "file": "SynthBass/AT303_Screamer_A2_v127.wav",
+    "pitch": 3,
+    "volume": -13.3,
+    "onset": 0.000841
+   },
+   {
+    "midi": 50,
+    "file": "SynthBass/AT303_Screamer_E3_v127.wav",
+    "pitch": -2,
+    "volume": -13.4,
+    "onset": 0.001122
+   }
+  ]
+ },
+ {
   "name": "SineSub",
   "bus": "Music Bed/Layers",
   "busFolder": "MusicBed",
@@ -5098,6 +8502,37 @@ var INSTRUMENTS = [
   ]
  },
  {
+  "name": "StrumMinor",
+  "bus": "Feature/Guitar",
+  "busFolder": "Guitar",
+  "max": 6,
+  "attack": 2,
+  "release": 70,
+  "notes": [
+   {
+    "midi": 40,
+    "file": "Guitar/Thrum_CleanChordEm_E2B2E3G3B3E4_v100.wav",
+    "pitch": 0,
+    "volume": -6.4,
+    "onset": 0.001
+   },
+   {
+    "midi": 45,
+    "file": "Guitar/Thrum_CleanChordEm_E2B2E3G3B3E4_v100.wav",
+    "pitch": 5,
+    "volume": -6.4,
+    "onset": 0.000749
+   },
+   {
+    "midi": 50,
+    "file": "Guitar/Thrum_CleanChordEm_E2B2E3G3B3E4_v100.wav",
+    "pitch": 10,
+    "volume": -6.4,
+    "onset": 0.000561
+   }
+  ]
+ },
+ {
   "name": "Sub",
   "bus": "Kill Chords",
   "busFolder": "KillChords",
@@ -5146,6 +8581,110 @@ var INSTRUMENTS = [
     "pitch": 14,
     "volume": -17.2,
     "onset": 0.0
+   }
+  ]
+ },
+ {
+  "name": "SynthFlute",
+  "bus": "Feature/Winds",
+  "busFolder": "Winds",
+  "max": 7,
+  "attack": 2,
+  "release": 70,
+  "notes": [
+   {
+    "midi": 64,
+    "file": "Synth/AT700_Flute_D4_v96.wav",
+    "pitch": 2,
+    "volume": -18.6,
+    "onset": 0.006236
+   },
+   {
+    "midi": 65,
+    "file": "Synth/AT700_Flute_D4_v96.wav",
+    "pitch": 3,
+    "volume": -18.6,
+    "onset": 0.005886
+   },
+   {
+    "midi": 67,
+    "file": "Synth/AT700_Flute_A4_v96.wav",
+    "pitch": -2,
+    "volume": -18.1,
+    "onset": 0.005612
+   },
+   {
+    "midi": 69,
+    "file": "Synth/AT700_Flute_A4_v96.wav",
+    "pitch": 0,
+    "volume": -18.1,
+    "onset": 0.005
+   },
+   {
+    "midi": 71,
+    "file": "Synth/AT700_Flute_A4_v96.wav",
+    "pitch": 2,
+    "volume": -18.1,
+    "onset": 0.004454
+   },
+   {
+    "midi": 72,
+    "file": "Synth/AT700_Flute_A4_v96.wav",
+    "pitch": 3,
+    "volume": -18.1,
+    "onset": 0.004204
+   },
+   {
+    "midi": 74,
+    "file": "Synth/AT700_Flute_A4_v96.wav",
+    "pitch": 5,
+    "volume": -18.1,
+    "onset": 0.003746
+   },
+   {
+    "midi": 76,
+    "file": "Synth/AT700_Flute_A4_v96.wav",
+    "pitch": 7,
+    "volume": -18.1,
+    "onset": 0.003337
+   },
+   {
+    "midi": 77,
+    "file": "Synth/AT700_Flute_A4_v96.wav",
+    "pitch": 8,
+    "volume": -18.1,
+    "onset": 0.00315
+   },
+   {
+    "midi": 79,
+    "file": "Synth/AT700_Flute_A4_v96.wav",
+    "pitch": 10,
+    "volume": -18.1,
+    "onset": 0.002806
+   },
+   {
+    "midi": 81,
+    "file": "Synth/AT700_Flute_A4_v96.wav",
+    "pitch": 12,
+    "volume": -18.1,
+    "onset": 0.0025
+   }
+  ]
+ },
+ {
+  "name": "Thunder",
+  "bus": "Music Bed/Layers",
+  "busFolder": "MusicBed",
+  "max": 5,
+  "attack": 0,
+  "release": 0,
+  "notes": [
+   {
+    "midi": 36,
+    "file": "Synth/AT700_Thunder_C2_v100.wav",
+    "pitch": 0,
+    "volume": -14.7,
+    "onset": 0.009
    }
   ]
  },
@@ -5662,6 +9201,121 @@ var INSTRUMENTS = [
   ]
  },
  {
+  "name": "VibeMallet",
+  "bus": "Feature/Keys",
+  "busFolder": "Keys",
+  "max": 10,
+  "attack": 2,
+  "release": 70,
+  "notes": [
+   {
+    "midi": 55,
+    "file": "Synth/DeviceNTI_VibeMallet_C4_v100.wav",
+    "pitch": -5,
+    "volume": -16.0,
+    "onset": 0.001335
+   },
+   {
+    "midi": 57,
+    "file": "Synth/DeviceNTI_VibeMallet_C4_v100.wav",
+    "pitch": -3,
+    "volume": -16.0,
+    "onset": 0.001189
+   },
+   {
+    "midi": 59,
+    "file": "Synth/DeviceNTI_VibeMallet_C4_v100.wav",
+    "pitch": -1,
+    "volume": -16.0,
+    "onset": 0.001059
+   },
+   {
+    "midi": 60,
+    "file": "Synth/DeviceNTI_VibeMallet_C4_v100.wav",
+    "pitch": 0,
+    "volume": -16.0,
+    "onset": 0.001
+   },
+   {
+    "midi": 62,
+    "file": "Synth/DeviceNTI_VibeMallet_Eb4_v100.wav",
+    "pitch": -1,
+    "volume": -13.9,
+    "onset": 0.001059
+   },
+   {
+    "midi": 64,
+    "file": "Synth/DeviceNTI_VibeMallet_Eb4_v100.wav",
+    "pitch": 1,
+    "volume": -13.9,
+    "onset": 0.000944
+   },
+   {
+    "midi": 65,
+    "file": "Synth/DeviceNTI_VibeMallet_G4_v100.wav",
+    "pitch": -2,
+    "volume": -16.6,
+    "onset": 0.0
+   },
+   {
+    "midi": 67,
+    "file": "Synth/DeviceNTI_VibeMallet_G4_v100.wav",
+    "pitch": 0,
+    "volume": -16.6,
+    "onset": 0.0
+   },
+   {
+    "midi": 69,
+    "file": "Synth/DeviceNTI_VibeMallet_G4_v100.wav",
+    "pitch": 2,
+    "volume": -16.6,
+    "onset": 0.0
+   },
+   {
+    "midi": 71,
+    "file": "Synth/DeviceNTI_VibeMallet_G4_v100.wav",
+    "pitch": 4,
+    "volume": -16.6,
+    "onset": 0.0
+   },
+   {
+    "midi": 72,
+    "file": "Synth/DeviceNTI_VibeMallet_G4_v100.wav",
+    "pitch": 5,
+    "volume": -16.6,
+    "onset": 0.0
+   },
+   {
+    "midi": 74,
+    "file": "Synth/DeviceNTI_VibeMallet_G4_v100.wav",
+    "pitch": 7,
+    "volume": -16.6,
+    "onset": 0.0
+   },
+   {
+    "midi": 76,
+    "file": "Synth/DeviceNTI_VibeMallet_G4_v100.wav",
+    "pitch": 9,
+    "volume": -16.6,
+    "onset": 0.0
+   },
+   {
+    "midi": 77,
+    "file": "Synth/DeviceNTI_VibeMallet_G4_v100.wav",
+    "pitch": 10,
+    "volume": -16.6,
+    "onset": 0.0
+   },
+   {
+    "midi": 79,
+    "file": "Synth/DeviceNTI_VibeMallet_G4_v100.wav",
+    "pitch": 12,
+    "volume": -16.6,
+    "onset": 0.0
+   }
+  ]
+ },
+ {
   "name": "Vibes",
   "bus": "Kill Chords",
   "busFolder": "KillChords",
@@ -5787,6 +9441,191 @@ var INSTRUMENTS = [
     "pitch": -2,
     "volume": -6.0,
     "onset": 0.007857
+   }
+  ]
+ },
+ {
+  "name": "Vibes",
+  "bus": "SFX",
+  "busFolder": "Sfx",
+  "max": 24,
+  "attack": 1,
+  "release": 120,
+  "notes": [
+   {
+    "midi": 56,
+    "file": "Mallets/Vibes_hard_C3_v3_rr1_Main.wav",
+    "pitch": -4,
+    "volume": -9.6,
+    "onset": 0.008819
+   },
+   {
+    "midi": 57,
+    "file": "Mallets/Vibes_hard_C3_v3_rr1_Main.wav",
+    "pitch": -3,
+    "volume": -9.6,
+    "onset": 0.008324
+   },
+   {
+    "midi": 58,
+    "file": "Mallets/Vibes_hard_C3_v3_rr1_Main.wav",
+    "pitch": -2,
+    "volume": -9.6,
+    "onset": 0.007857
+   },
+   {
+    "midi": 59,
+    "file": "Mallets/Vibes_hard_C3_v3_rr1_Main.wav",
+    "pitch": -1,
+    "volume": -9.6,
+    "onset": 0.007416
+   },
+   {
+    "midi": 60,
+    "file": "Mallets/Vibes_hard_C3_v3_rr1_Main.wav",
+    "pitch": 0,
+    "volume": -9.6,
+    "onset": 0.007
+   },
+   {
+    "midi": 61,
+    "file": "Mallets/Vibes_hard_C3_v3_rr1_Main.wav",
+    "pitch": 1,
+    "volume": -9.6,
+    "onset": 0.006607
+   },
+   {
+    "midi": 62,
+    "file": "Mallets/Vibes_hard_E3_v3_rr1_Main.wav",
+    "pitch": -2,
+    "volume": -2.5,
+    "onset": 0.007857
+   },
+   {
+    "midi": 63,
+    "file": "Mallets/Vibes_hard_E3_v3_rr1_Main.wav",
+    "pitch": -1,
+    "volume": -2.5,
+    "onset": 0.007416
+   },
+   {
+    "midi": 64,
+    "file": "Mallets/Vibes_hard_E3_v3_rr1_Main.wav",
+    "pitch": 0,
+    "volume": -2.5,
+    "onset": 0.007
+   },
+   {
+    "midi": 65,
+    "file": "Mallets/Vibes_hard_E3_v3_rr1_Main.wav",
+    "pitch": 1,
+    "volume": -2.5,
+    "onset": 0.006607
+   },
+   {
+    "midi": 66,
+    "file": "Mallets/Vibes_hard_E3_v3_rr1_Main.wav",
+    "pitch": 2,
+    "volume": -2.5,
+    "onset": 0.006236
+   },
+   {
+    "midi": 67,
+    "file": "Mallets/Vibes_hard_E3_v3_rr1_Main.wav",
+    "pitch": 3,
+    "volume": -2.5,
+    "onset": 0.005886
+   },
+   {
+    "midi": 68,
+    "file": "Mallets/Vibes_hard_E3_v3_rr1_Main.wav",
+    "pitch": 4,
+    "volume": -2.5,
+    "onset": 0.005556
+   },
+   {
+    "midi": 69,
+    "file": "Mallets/Vibes_hard_D4_v3_rr1_Main.wav",
+    "pitch": -5,
+    "volume": -9.0,
+    "onset": 0.009344
+   },
+   {
+    "midi": 70,
+    "file": "Mallets/Vibes_hard_D4_v3_rr1_Main.wav",
+    "pitch": -4,
+    "volume": -9.0,
+    "onset": 0.008819
+   },
+   {
+    "midi": 71,
+    "file": "Mallets/Vibes_hard_D4_v3_rr1_Main.wav",
+    "pitch": -3,
+    "volume": -9.0,
+    "onset": 0.008324
+   },
+   {
+    "midi": 72,
+    "file": "Mallets/Vibes_hard_D4_v3_rr1_Main.wav",
+    "pitch": -2,
+    "volume": -9.0,
+    "onset": 0.007857
+   },
+   {
+    "midi": 73,
+    "file": "Mallets/Vibes_hard_D4_v3_rr1_Main.wav",
+    "pitch": -1,
+    "volume": -9.0,
+    "onset": 0.007416
+   },
+   {
+    "midi": 74,
+    "file": "Mallets/Vibes_hard_D4_v3_rr1_Main.wav",
+    "pitch": 0,
+    "volume": -9.0,
+    "onset": 0.007
+   },
+   {
+    "midi": 75,
+    "file": "Mallets/Vibes_hard_D4_v3_rr1_Main.wav",
+    "pitch": 1,
+    "volume": -9.0,
+    "onset": 0.006607
+   },
+   {
+    "midi": 76,
+    "file": "Mallets/Vibes_hard_D4_v3_rr1_Main.wav",
+    "pitch": 2,
+    "volume": -9.0,
+    "onset": 0.006236
+   },
+   {
+    "midi": 77,
+    "file": "Mallets/Vibes_hard_D4_v3_rr1_Main.wav",
+    "pitch": 3,
+    "volume": -9.0,
+    "onset": 0.005886
+   },
+   {
+    "midi": 78,
+    "file": "Mallets/Vibes_hard_A4_v3_rr1_Main.wav",
+    "pitch": -3,
+    "volume": -6.0,
+    "onset": 0.008324
+   },
+   {
+    "midi": 79,
+    "file": "Mallets/Vibes_hard_A4_v3_rr1_Main.wav",
+    "pitch": -2,
+    "volume": -6.0,
+    "onset": 0.007857
+   },
+   {
+    "midi": 80,
+    "file": "Mallets/Vibes_hard_A4_v3_rr1_Main.wav",
+    "pitch": -1,
+    "volume": -6.0,
+    "onset": 0.007416
    }
   ]
  },

@@ -31,10 +31,13 @@ public sealed class FeatureSelector
         public readonly Instrument Instruments;
         /// <summary>A fever guest: plays only over fever (picked by <see cref="FeverSelector"/>), never for an ordinary phrase.</summary>
         public readonly bool Fever;
+        /// <summary>Bit per bed style the loop fits (pattern_feature.py LOOP_STYLES); it plays only over those.</summary>
+        public readonly int StyleMask;
 
-        public Loop(int id, string name, int startBar, int bars, Instrument instruments, bool fever = false)
+        public Loop(int id, string name, int startBar, int bars, Instrument instruments, int styleMask = ~0, bool fever = false)
         {
             Fever = fever;
+            StyleMask = styleMask;
             Id = id;
             Name = name;
             StartBar = startBar;
@@ -43,6 +46,8 @@ public sealed class FeatureSelector
         }
 
         public bool PlaysInBar(int barOfPhrase) => barOfPhrase >= StartBar && barOfPhrase < StartBar + Bars;
+
+        public bool Fits(int style) => style >= 0 && style < 31 && (StyleMask & (1 << style)) != 0;
     }
 
     /// <summary>Generated from FMOD/Tools/feature_loops.py together with the notes, so it cannot drift from FMOD.</summary>
@@ -75,13 +80,13 @@ public sealed class FeatureSelector
     /// <param name="allowed">False when fever is queued or playing during the next phrase.</param>
     /// <param name="excludeId">A loop that would clash with the next phrase's bed style (0 = none).</param>
     /// <param name="rung">The combo ladder's rung when the phrase starts: sets the chance and whether guests may follow each other.</param>
-    public Loop Advance(SectionSelector.Phrase next, int energy, bool allowed, int rung, int excludeId = 0)
+    public Loop Advance(SectionSelector.Phrase next, int energy, bool allowed, int rung, int excludeId = 0, int style = -1)
     {
         Current = Next;
         _phrase++;
         Next = allowed && !next.Breath && (Current == null || ComboLadder.GuestsMayRepeat(rung))
                && _phrase >= FirstPhrase && _random.NextDouble() < ComboLadder.GuestChance(rung)
-            ? Choose(energy, excludeId)
+            ? Choose(energy, excludeId, style)
             : null;
         if (Next != null)
         {
@@ -111,7 +116,8 @@ public sealed class FeatureSelector
     /// </summary>
     public void CancelCurrent() => Current = null;
 
-    Loop Choose(int energy, int excludeId)
+    // style -1: any style (tests); otherwise only loops that fit the next phrase's bed style.
+    Loop Choose(int energy, int excludeId, int style = -1)
     {
         energy = Math.Max(0, Math.Min(energy, SectionSelector.SectionCount - 1));
         var weights = new double[Loops.Length];
@@ -120,7 +126,7 @@ public sealed class FeatureSelector
         {
             var loop = Loops[i];
             double weight = loop.Bars == 4 ? 0.6 + 0.3 * energy : 1.0;
-            if (loop.Fever || loop.Id == _recent[0] || loop.Id == excludeId)
+            if (loop.Fever || loop.Id == _recent[0] || loop.Id == excludeId || (style >= 0 && !loop.Fits(style)))
                 weight = 0;
             else if (Array.IndexOf(_recent, loop.Id) >= 0)
                 weight *= 0.4;
@@ -128,6 +134,8 @@ public sealed class FeatureSelector
             total += weight;
         }
 
+        if (total <= 0)
+            return null;
         double roll = _random.NextDouble() * total;
         for (int i = 0; i < Loops.Length; i++)
         {

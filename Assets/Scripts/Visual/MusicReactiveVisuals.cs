@@ -31,6 +31,10 @@ public sealed class MusicReactiveVisuals : MonoBehaviour
     const float CameraPunch = 0.012f;  // ortho size dip on kick
     const float BuildSqueeze = 0.06f;  // arena contraction at the end of the build bar
     const float FeverZoomOut = 0.025f;
+    // Fever (Docs/MusicVisualsPlan.md 2-8): the ring takes the core's hue wheel and turns with it, one turn a bar.
+    const float FeverFadeSeconds = 0.35f;
+    const float FeverRingFlash = 0.6f;
+    const float CountdownEase = 0.15f;   // beats a quarter of the ring takes to turn white in the outro
 
     SoundManager _sound;
     Camera _camera;
@@ -49,6 +53,13 @@ public sealed class MusicReactiveVisuals : MonoBehaviour
     float _wobblePhase = float.NaN;
     float _wobbleAmount = float.NaN;
     bool _wobbled;
+    float _feverWeight;
+    double _feverStartBeat = double.NaN;
+    readonly Gradient _ringGradient = new Gradient();
+    readonly Gradient _solidGradient = new Gradient();
+    readonly GradientColorKey[] _ringColors = new GradientColorKey[8];
+    readonly GradientAlphaKey[] _ringAlphas = new GradientAlphaKey[2];
+    bool _ringGradientUsed;
 
     public void Init(Camera playCamera, LineRenderer boundary, Color boundaryColor, float arenaRadius, Material lineMaterial)
     {
@@ -84,6 +95,10 @@ public sealed class MusicReactiveVisuals : MonoBehaviour
         _flash = 0f;
         _rippleAge = -1f;
         _ripple.enabled = false;
+        _feverWeight = 0f;
+        _feverStartBeat = double.NaN;
+        Stage.Fever = 0f;
+        Stage.FeverBeat = ArenaStage.FeverBeats;
     }
 
     void LateUpdate()
@@ -113,6 +128,7 @@ public sealed class MusicReactiveVisuals : MonoBehaviour
             StartRipple(KickAccent);
         _wasFever = fever;
         _flash = Mathf.MoveTowards(_flash, 0f, Time.deltaTime * 2.5f);
+        UpdateFeverStage(fever, beatPosition);
 
         Stage.AppliedDesaturate = Mathf.Clamp01(Stage.Desaturate);
         Stage.AppliedDim = Mathf.Clamp01(Stage.Dim);
@@ -120,6 +136,29 @@ public sealed class MusicReactiveVisuals : MonoBehaviour
         UpdateBoundaryAndCamera(running, beat, sinceBeat, beatPosition, building, fever);
         UpdateRipple();
         Stage.ClearRequests();
+    }
+
+    // Fever weight and the beat inside the fever phrase, for every fever visual (ArenaStage.Fever*).
+    void UpdateFeverStage(bool fever, double beatPosition)
+    {
+        if (fever && double.IsNaN(_feverStartBeat) && beatPosition >= 0)
+        {
+            // FeverActive follows the sent step, a little ahead of the heard beat, so the fever's downbeat is the
+            // phrase boundary nearest to the heard beat: this phrase's start or the next one's.
+            double next = _sound.NextPhraseStep / (double)SoundManager.StepsPerBeat;
+            double current = next - ArenaStage.FeverBeats;
+            _feverStartBeat = beatPosition - current < next - beatPosition ? current : next;
+        }
+        if (fever && !double.IsNaN(_feverStartBeat))
+            Stage.FeverBeat = Mathf.Clamp((float)(beatPosition - _feverStartBeat), 0f, ArenaStage.FeverBeats);
+        else
+        {
+            _feverStartBeat = double.NaN;
+            Stage.FeverBeat = ArenaStage.FeverBeats;
+        }
+        // Snaps on with the fever impact, fades out after the closing ripple.
+        _feverWeight = fever ? 1f : Mathf.MoveTowards(_feverWeight, 0f, Time.deltaTime / FeverFadeSeconds);
+        Stage.Fever = _feverWeight;
     }
 
     void UpdateBackground(bool running, bool fever, bool breath)
@@ -132,6 +171,9 @@ public sealed class MusicReactiveVisuals : MonoBehaviour
             target = breath
                 ? BreathBackground
                 : Color.Lerp(BaseBackground, tint, 0.25f + 0.35f * energy + (fever ? 0.25f : 0f));
+            // Fever: the background hue steps round the wheel, one step a beat (the colour follow smooths it).
+            if (fever)
+                target = Color.Lerp(target, Color.HSVToRGB(Stage.FeverHue, 0.7f, 0.42f), 0.6f);
         }
         _background = Color.Lerp(_background, target, 1f - Mathf.Exp(-ColorFollow * Time.deltaTime));
         // Bed style palette (already cross-faded by its owner), then the danger drain, then the fever flash.
@@ -186,10 +228,61 @@ public sealed class MusicReactiveVisuals : MonoBehaviour
         color.a *= Mathf.Clamp01(Stage.RingAlpha);
 
         _boundary.transform.localScale = new Vector3(scale, scale, 1f);
+        if (_feverWeight > 0f)
+            width += 0.015f * _feverWeight;
         _boundary.startWidth = _boundary.endWidth = width;
-        _boundary.startColor = _boundary.endColor = color;
+        ApplyRingColor(color, running && !building ? Stage.BeatImpact : 0f);
         ApplyWobble(beatPosition);
         _camera.orthographicSize = Mathf.Lerp(_camera.orthographicSize, ortho, 1f - Mathf.Exp(-20f * Time.deltaTime));
+    }
+
+    // Outside fever one flat colour. In fever the core's hue wheel (same hues and turn as ChordPulsePrototype's core),
+    // whitened by the beat flash; in the outro bar a quarter more of it turns white on every beat (the countdown), so the
+    // end of fever can be seen coming. Whitened, never hidden: the boundary must always read.
+    void ApplyRingColor(Color color, float impact)
+    {
+        float w = _feverWeight;
+        if (w <= 0f)
+        {
+            if (_ringGradientUsed)
+            {
+                // startColor/endColor only recolour a gradient's end keys: go back to a two-key gradient first.
+                _ringGradientUsed = false;
+                _solidGradient.SetKeys(
+                    new[] { new GradientColorKey(color, 0f), new GradientColorKey(color, 1f) },
+                    new[] { new GradientAlphaKey(color.a, 0f), new GradientAlphaKey(color.a, 1f) });
+                _boundary.colorGradient = _solidGradient;
+                _boundary.transform.localRotation = Quaternion.identity;
+            }
+            _boundary.startColor = _boundary.endColor = color;
+            return;
+        }
+        _ringGradientUsed = true;
+        float beat = Stage.FeverBeat;
+        float outroBeats = Mathf.Max(0f, beat - (ArenaStage.FeverBeats - SoundManager.BeatsPerBar));
+        float whiteQuarters = beat >= ArenaStage.FeverBeats - SoundManager.BeatsPerBar
+            ? Mathf.Floor(outroBeats) + Mathf.Clamp01((outroBeats - Mathf.Floor(outroBeats)) / CountdownEase)
+            : 0f;
+        float whiteUpTo = Mathf.Min(SoundManager.BeatsPerBar, whiteQuarters) / SoundManager.BeatsPerBar;
+        for (int i = 0; i < _ringColors.Length; i++)
+        {
+            float t = i / (_ringColors.Length - 1f);
+            var hue = Stage.Drain(Color.HSVToRGB(t, 0.75f, 1f));
+            hue = Color.Lerp(hue, Color.white, FeverRingFlash * impact);
+            // A key turns white once the countdown has passed it (one key's width of blend).
+            float white = Mathf.Clamp01((whiteUpTo - t) * (_ringColors.Length - 1f) + 1f);
+            if (whiteUpTo <= 0f)
+                white = 0f;
+            hue = Color.Lerp(hue, Color.white, 0.85f * white);
+            _ringColors[i] = new GradientColorKey(Color.Lerp(color, hue, w), t);
+        }
+        _ringAlphas[0] = new GradientAlphaKey(color.a, 0f);
+        _ringAlphas[1] = new GradientAlphaKey(color.a, 1f);
+        _ringGradient.SetKeys(_ringColors, _ringAlphas);
+        _boundary.colorGradient = _ringGradient;
+        // One turn a bar, clockwise like the core; the phrase is whole bars, so it ends where it started.
+        float turn = Mathf.Repeat(Stage.FeverBeat / SoundManager.BeatsPerBar, 1f) * 360f;
+        _boundary.transform.localRotation = Quaternion.Euler(0f, 0f, -turn);
     }
 
     // Acid-bass wobble: the ring's radius ripples with a few lobes that turn on 8th notes.

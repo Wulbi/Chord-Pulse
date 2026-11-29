@@ -21,6 +21,8 @@ public class PulseResolverTests
     {
         var e = E(c1, distance);
         e.SecondColorIndex = c2;
+        e.ChordFirstColor = c1;
+        e.ChordSecondColor = c2;
         return e;
     }
 
@@ -37,6 +39,13 @@ public class PulseResolverTests
         var e = E(color, distance);
         e.Kind = EnemyKind.Charger;
         e.Speed = 0.8f;
+        return e;
+    }
+
+    static EnemyState Dye(int color, float distance)
+    {
+        var e = E(color, distance);
+        e.Kind = EnemyKind.Dye;
         return e;
     }
 
@@ -234,4 +243,87 @@ public class PulseResolverTests
 
     [Test] public void NoEnemies_ZeroDelta_KeepsTravelling()
     { var p = P(0); Assert.AreEqual(PulseOutcome.Travelling, _resolver.Advance(p, L(), 8f, 5f, 0f, _events)); Assert.AreEqual(0, _events.Count); }
+
+    [Test] public void IsMiss_OnlyWhenNothingKilledOrProgressed()
+    { var p = P(0); Run(p, L(E(1, 1f))); Assert.IsTrue(p.IsMiss);                    // blocked by a wrong colour
+      p = P(0); Run(p, L()); Assert.IsTrue(p.IsMiss);                                 // empty field
+      p = P(0); Run(p, L(E(0, 1f), E(1, 2f))); Assert.IsFalse(p.IsMiss);              // killed, then blocked
+      p = P(0); Run(p, L(E(1, 1f, hidden: true))); Assert.IsFalse(p.IsMiss);          // gray reveal
+      p = P(0); Run(p, L(Pair(0, 1, 1f))); Assert.IsFalse(p.IsMiss);                  // chord strip
+      p = P(0, fever: true); Run(p, L()); Assert.IsFalse(p.IsMiss); }                 // fever
+
+    [Test] public void Restore_WrongColorOnAStrippedPair_BringsBothColoursBack()
+    { var pair = Pair(0, 1, 1f); var e = L(pair); Run(P(0), e);           // 빨강이 벗김 → 남은 색 1
+      var p = P(2); Assert.AreEqual(PulseOutcome.Blocked, Run(p, e)); Assert.IsTrue(p.IsMiss);
+      Assert.AreSame(pair, PulseResolver.RestoreChordOnMiss(p, e));
+      Assert.IsTrue(pair.IsChordPair); Assert.AreEqual(0, pair.ColorIndex); Assert.AreEqual(1, pair.SecondColorIndex); Assert.AreEqual(-1, pair.StrippedColorIndex); }
+    [Test] public void Restore_AlsoWhenShootingTheAlreadyPoppedColour()
+    { var pair = Pair(0, 1, 1f); var e = L(pair); Run(P(0), e); var p = P(0); Run(p, e);
+      Assert.AreSame(pair, PulseResolver.RestoreChordOnMiss(p, e)); Assert.IsTrue(pair.IsChordPair); }
+    [Test] public void Restored_Pair_NeedsTwoHitsAgain()
+    { var pair = Pair(0, 1, 1f); var e = L(pair); Run(P(0), e); var p = P(2); Run(p, e); PulseResolver.RestoreChordOnMiss(p, e);
+      var a = P(0); Run(a, e); Assert.AreEqual(1, e.Count); Assert.AreEqual(0, a.Kills);
+      var b = P(1); Run(b, e); Assert.AreEqual(0, e.Count); Assert.AreEqual(1, b.Kills); }
+    [Test] public void Restore_LeavesOtherEnemiesAlone()
+    { var hit = Pair(0, 1, 1f); var other = Pair(0, 1, 3f); var intact = Pair(0, 2, 3.5f); var basic = E(1, 4f);
+      var e = L(hit, other, intact, basic); Run(P(0), L(hit)); Run(P(0), L(other));   // 둘 다 반쪽
+      var p = P(2); Run(p, e); Assert.AreSame(hit, PulseResolver.RestoreChordOnMiss(p, e));
+      Assert.IsTrue(other.IsStrippedPair); Assert.IsTrue(intact.IsChordPair); Assert.AreEqual(0, intact.ColorIndex); Assert.AreEqual(1, basic.ColorIndex); }
+    [Test] public void Restore_NotForAMissOnAnotherEnemy()
+    { var pair = Pair(0, 1, 3f); var e = L(E(2, 1f), pair); Run(P(0), L(pair));
+      var p = P(0); Run(p, e); Assert.IsTrue(p.IsMiss); Assert.IsNull(PulseResolver.RestoreChordOnMiss(p, e)); Assert.IsTrue(pair.IsStrippedPair); }
+    [Test] public void Restore_NotWhenThePulseKilledFirst()
+    { var pair = Pair(1, 2, 1.2f); var e = L(E(0, 1f), pair); Run(P(1), L(pair));    // 남은 색 2
+      var p = P(0); Run(p, e); Assert.IsFalse(p.IsMiss); Assert.IsNull(PulseResolver.RestoreChordOnMiss(p, e)); Assert.IsTrue(pair.IsStrippedPair); }
+    [Test] public void Restore_NotByTheStrippingPulse()
+    { var pair = Pair(0, 1, 1f); var e = L(pair); var p = P(0); Run(p, e); Assert.IsNull(PulseResolver.RestoreChordOnMiss(p, e)); Assert.IsTrue(pair.IsStrippedPair); }
+    [Test] public void Restore_SkipsAnEnemyThatIsGone()
+    { var pair = Pair(0, 1, 1f); var e = L(pair); Run(P(0), e); var p = P(2); Run(p, e); e.Remove(pair);
+      Assert.IsNull(PulseResolver.RestoreChordOnMiss(p, e)); Assert.IsTrue(pair.IsStrippedPair); }
+
+    [Test] public void Dye_WrongColor_TakesThePulseColour_AndSurvivesIt()
+    { var d = Dye(1, 1f); var e = L(d); var p = P(0);
+      Assert.AreEqual(PulseOutcome.Blocked, Run(p, e)); Assert.AreEqual(1, e.Count); Assert.AreEqual(0, d.ColorIndex);
+      Assert.IsTrue(p.HitWrongColor); Assert.AreSame(d, p.WrongColorEnemy); Assert.IsTrue(p.IsMiss); Assert.AreEqual(EnemyKind.Dye, d.Kind);
+      Assert.AreEqual(PulseEventType.Dye, _events[0].Type); Assert.AreSame(d, _events[0].Enemy); Assert.AreEqual(0, _events[0].Points); }
+    [Test] public void Dye_DiesToTheNextPulseOfThatColour()
+    { var d = Dye(1, 1f); var e = L(d); Run(P(0), e); var p = P(0);
+      Assert.AreEqual(PulseOutcome.ReachedEdge, Run(p, e)); Assert.AreEqual(0, e.Count); Assert.AreEqual(1, p.Kills); }
+    [Test] public void Dye_CyclingColoursNeverKillsIt()
+    { var d = Dye(0, 3f); var e = L(d);
+      for (int i = 0; i < 12; i++) { var p = P((i + 1) % 3); Assert.AreEqual(PulseOutcome.Blocked, Run(p, e), "shot " + i);
+        Assert.IsTrue(p.IsMiss, "shot " + i); Assert.AreEqual((i + 1) % 3, d.ColorIndex, "shot " + i); }
+      Assert.AreEqual(1, e.Count); }
+    [Test] public void Dye_RightColour_DiesLikeABasicEnemy()
+    { var e = L(Dye(0, 1f), E(0, 2f)); var p = P(0); Assert.AreEqual(PulseOutcome.ReachedEdge, Run(p, e)); Assert.AreEqual(2, p.Kills); }
+    [Test] public void Dye_Fever_KillsWhateverTheColour()
+    { var e = L(Dye(1, 1f)); var p = P(0, fever: true); Run(p, e); Assert.AreEqual(0, e.Count); }
+    [Test] public void Dye_BlocksAndShieldsWhatIsBehind()
+    { var e = L(Dye(1, 1f), E(1, 3f)); var p = P(0); Assert.AreEqual(PulseOutcome.Blocked, Run(p, e)); Assert.AreEqual(2, e.Count); }
+    [Test] public void Dye_GroupOfTwo_BothDyedNeitherDies()
+    { var a = Dye(1, 1f); var b = Dye(1, 1f); var e = L(a, b); var p = P(2);
+      Run(p, e); Assert.AreEqual(2, e.Count); Assert.AreEqual(2, a.ColorIndex); Assert.AreEqual(2, b.ColorIndex); Assert.AreEqual(0, p.Kills); }
+    [Test] public void Dye_SameColourEnemyInTheRunOn_StillDies_ButTheDyedOneDoesNot()
+    { var d = Dye(1, 1f); var e = L(d, E(0, 1f + GameplayTuning.PulsePassThrough * 0.5f)); var p = P(0);
+      Run(p, e); Assert.AreEqual(1, p.Kills); Assert.AreEqual(1, e.Count); Assert.AreSame(d, e[0]); Assert.AreEqual(0, d.ColorIndex); }
+    [Test] public void WrongColorIndex_IsTheColourAtFirstContact_EvenForADyeEnemy()
+    { var d = Dye(1, 1f); var p = P(0); Run(p, L(d)); Assert.AreEqual(1, p.WrongColorIndex); Assert.AreEqual(0, d.ColorIndex);
+      var p2 = P(0); Run(p2, L(E(2, 1f))); Assert.AreEqual(2, p2.WrongColorIndex);
+      var p3 = P(0); Run(p3, L()); Assert.AreEqual(-1, p3.WrongColorIndex); }
+    [Test] public void NonDyeKinds_NeverChangeColour()
+    { var b = E(1, 1f); var s = Splitter(1, 1f); var c = Charger(1, 1f);
+      Run(P(0), L(b)); Run(P(0), L(s)); Run(P(0), L(c)); Assert.AreEqual(1, b.ColorIndex); Assert.AreEqual(1, s.ColorIndex); Assert.AreEqual(1, c.ColorIndex); }
+
+    // Dyeing counts as a wrong colour, never as progress: a Miss unless the same pulse killed something.
+    [Test] public void Dye_ThenAKillInTheRunOn_IsNotAMiss()
+    { var e = L(Dye(1, 1f), E(0, 1f + GameplayTuning.PulsePassThrough * 0.5f)); var p = P(0);
+      Run(p, e); Assert.AreEqual(1, p.Kills); Assert.IsFalse(p.IsMiss); }
+    [Test] public void KillThenDye_IsNotAMiss()
+    { var e = L(E(0, 1f), Dye(1, 1.2f)); var p = P(0);
+      Run(p, e); Assert.AreEqual(1, p.Kills); Assert.IsFalse(p.IsMiss); }
+    [Test] public void DyeAndAnotherWrongColour_IsAMiss()
+    { var e = L(Dye(0, 1f), E(2, 1.2f)); var p = P(1);
+      Run(p, e); Assert.AreEqual(0, p.Kills); Assert.IsTrue(p.IsMiss); Assert.AreEqual(2, e.Count); }
+    [Test] public void FeverPulse_KillsADyeEnemy_NoMiss()
+    { var p = P(1, fever: true); Run(p, L(Dye(0, 1f))); Assert.AreEqual(1, p.Kills); Assert.IsFalse(p.IsMiss); }
 }

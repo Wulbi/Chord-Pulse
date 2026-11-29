@@ -131,7 +131,22 @@ FEATURE_PERC = [("WorldPerc/Cowbell2_Normal_v3_rr1_Mid.wav", 56, -21.8, 0.010, 0
                 ("Quirky/slapstick_rr1.wav", 84, -28.0, 0.007, 0.17),
                 ("Quirky/Main_SirenWhistle-005.wav", 71, -38.0, 0.012, 0.52),
                 ("Quirky/Main_SirenWhistle-002.wav", 72, -39.4, 0.008, 1.92),
-                ("Quirky/Anvil_Hit2_v3_rr1_Mid.wav", 86, -24.6, 0.010, 0.41)]
+                ("Quirky/Anvil_Hit2_v3_rr1_Mid.wav", 86, -24.6, 0.010, 0.41),
+                # 2026-11-29 wave 1 loops: western / shimmer percussion
+                ("Quirky/BrakeDrum1_Hammer_v3_rr1_Mid.wav", 53, -24.7, 0.010, 0.35),
+                ("Quirky/Ratchet1_Crank_rr1_Mid.wav", 58, -41.7, 0.012, 0.23),
+                ("Quirky/flexatone1.wav", 85, -41.4, 0.037, 3.39),
+                ("Quirky/Didgeridoo1_Bark1_Main_rr3.wav", 87, -18.2, 0.003, 0.25),
+                ("Quirky/Didgeridoo1_BarkDown2_Main.wav", 88, -29.6, 0.002, 1.87),
+                ("Quirky/Main_TrainMed_Short-001.wav", 78, -37.4, 0.033, 0.41),
+                ("Sparkle/HB_1.wav", 89, -35.8, 0.003, 0.95),
+                ("Sparkle/HB_2.wav", 90, -38.3, 0.003, 0.45),
+                ("Sparkle/Tamb1_Roll_v3_rr1_Mid.wav", 91, -37.5, 0.012, 8.25),
+                ("Sparkle/sleighbell1_shake1.wav", 92, -42.4, 0.047, 5.05),
+                # round-robin partners (pattern_feature.ROUND_ROBIN): a second take of the busiest hits
+                ("WorldPerc/Cowbell1_Hit_v4_rr1_Mid.wav", 94, -27.0, 0.012, 0.25),
+                ("WorldPerc/Claves2_Hit_v3_rr1_Mid.wav", 95, -41.9, 0.009, 0.29),
+                ("WorldPerc/Conga_HitFM_v2_rr1_Sum.wav", 96, -23.8, 0.001, 0.34)]
 
 # --- guest loops 19+ (2026-11-27): instruments that were unused candidates in SampleLibrary/ (sources in
 # sample-manifest.json). Roots measured (YIN + FFT cross-check; VSCO / DC / BrettTenor / MOHorn / tenortbn / mbira files
@@ -203,6 +218,98 @@ def pick(table, midi, max_pitch=15):
     return s, pitch
 
 
+# --- wave 1 loops (2026-11-29): more unused candidates, measured the same way ---
+FAT_SAW = [("Synth/AT700_FatSawLead_A3_v100.wav", 57, -12.9, 0.001, 1.58),
+           ("Synth/AT700_FatSawLead_E4_v100.wav", 64, -12.8, 0.001, 1.58),
+           ("Synth/AT700_FatSawLead_A4_v100.wav", 69, -11.7, 0.001, 1.60)]
+SYNTH_FLUTE = [("Synth/AT700_Flute_D4_v96.wav", 62, -8.4, 0.007, 1.58),
+               ("Synth/AT700_Flute_A4_v96.wav", 69, -8.9, 0.005, 1.56)]
+BREATH_FLUTE = [("Synth/ATFS1_BreathFlute_D4_v96.wav", 62, -10.3, 0.001, 1.81),
+                ("Synth/ATFS1_BreathFlute_A4_v96.wav", 69, -10.2, 0.001, 2.00)]
+HIGH_CHOIR = [("Synth/ATFS1_HighChoir_E4_v90.wav", 64, -11.3, 0.073, 4.14),
+              ("Synth/ATFS1_HighChoir_B4_v90.wav", 71, -10.5, 0.070, 4.09)]
+RESO_PLUCK = [("Synth/AT20V_ResoPluck_A3_v100.wav", 57, -11.7, 0.001, 0.26),
+              ("Synth/AT20V_ResoPluck_C4_v100.wav", 60, -11.7, 0.000, 0.23),
+              ("Synth/AT20V_ResoPluck_E4_v100.wav", 64, -11.7, 0.000, 0.20),
+              ("Synth/AT20V_ResoPluck_A4_v100.wav", 69, -11.8, 0.000, 0.16)]
+DI_GUITAR = [("Guitar/Thrum_DINote_E3_v100.wav", 52, -14.1, 0.001, 1.02),
+             ("Guitar/Thrum_DINote_A3_v100.wav", 57, -14.5, 0.002, 1.02),
+             ("Guitar/Thrum_DINote_E4_v100.wav", 64, -15.9, 0.003, 1.01)]
+
+# --- wave 1b / 2 / 3 (2026-11-29): measured like the tables above (FLAC drum kits decoded and MD5-checked) ---
+VIBE_MALLET = [("Synth/DeviceNTI_VibeMallet_C4_v100.wav", 60, -11.0, 0.001, 0.63),
+               ("Synth/DeviceNTI_VibeMallet_Eb4_v100.wav", 63, -13.1, 0.001, 0.88),
+               ("Synth/DeviceNTI_VibeMallet_G4_v100.wav", 67, -10.4, 0.000, 1.15)]
+# Tuned "cow" synth: the files sound an octave above their names and stop without a fade (play them short).
+COW_SYNTH = [("Synth/Cowsynth_tuned_g3.wav", 67, -10.5, 0.000, 4.18),
+             ("Synth/Cowsynth_tuned_a3.wav", 69, -9.4, 0.000, 13.18),
+             ("Synth/Cowsynth_tuned_c4.wav", 72, -11.4, 0.000, 6.52),
+             ("Synth/Cowsynth_tuned_d4.wav", 74, -9.2, 0.000, 7.18),
+             ("Synth/Cowsynth_tuned_e4.wav", 76, -9.6, 0.000, 7.51)]
+# Fuzz power chord A5: the A1 fundamental is 30 dB down, so it is heard as A2-E3-A3 (root 45).
+FUZZ_POWER = [("Guitar/Thrum_FuzzPowerA5_A1E2A2_v100.wav", 45, -13.3, 0.025, 2.32)]
+HARMONIC_BELL = [("Guitar/Thrum_HarmonicBell_E4_v100.wav", 64, -20.2, 0.001, 2.01),
+                 ("Guitar/Thrum_HarmonicBell_B4_v100.wav", 71, -16.3, 0.002, 1.72)]
+# Drum kits (General MIDI numbers, every sound at pitch 0): jazz = Virtuosity (mid mics), rock = BigRusty.
+JAZZ_KIT = [("AcousticDrums/JazzKit/Virtuosity_mid_kick_snoff_vl4_rr1.flac", 36, -21.3, 0.010, 0.40),
+            ("AcousticDrums/JazzKit/Virtuosity_mid_snare_crossstick_vl16.flac", 37, -31.6, 0.010, 0.23),
+            ("AcousticDrums/JazzKit/Virtuosity_mid_snare_center_vl36.flac", 38, -15.8, 0.011, 0.23),
+            ("AcousticDrums/JazzKit/Virtuosity_mid_snare_rimshot_vl12.flac", 40, -18.5, 0.010, 0.27),
+            ("AcousticDrums/JazzKit/Virtuosity_mid_ltom_center_vl16.flac", 43, -15.4, 0.009, 1.02),
+            ("AcousticDrums/JazzKit/Virtuosity_mid_hh_closed_vl4_rr1.flac", 42, -34.2, 0.008, 0.27),
+            ("AcousticDrums/JazzKit/Virtuosity_mid_hh_pedal_vl3_rr1.flac", 44, -36.0, 0.057, 0.22),
+            ("AcousticDrums/JazzKit/Virtuosity_mid_hh_open_vl4_rr1.flac", 46, -25.5, 0.008, 1.96),
+            ("AcousticDrums/JazzKit/Virtuosity_mid_htom_center_vl16.flac", 48, -17.5, 0.009, 0.39),
+            ("AcousticDrums/JazzKit/Virtuosity_mid_crash_crash_vl3_rr1.flac", 49, -26.0, 0.008, 3.08),
+            ("AcousticDrums/JazzKit/Virtuosity_mid_ride_ride_vl3_rr1.flac", 51, -41.9, 0.007, 5.11),
+            ("AcousticDrums/JazzKit/Virtuosity_mid_ride_bell_vl3_rr1.flac", 53, -34.7, 0.007, 2.59),
+            ("AcousticDrums/JazzKit/Virtuosity_mid_snare_roll_vl5.wav", 100, -18.0, 0.011, 9.92)]
+# Lo-fi kit (style 5, 2026-11-29): the Virtuosity kit's lo-fi mic for kick / snare / hat, the mid mics for the rest.
+LOFI_KIT = [("AcousticDrums/JazzKit/Virtuosity_lofi_kick_snoff_vl4_rr1.flac", 36, -30.6, 0.009, 0.52),
+            ("AcousticDrums/JazzKit/Virtuosity_mid_snare_crossstick_vl16.flac", 37, -31.6, 0.010, 0.23),
+            ("AcousticDrums/JazzKit/Virtuosity_lofi_snare_center_vl36.flac", 38, -19.1, 0.010, 0.28),
+            ("AcousticDrums/JazzKit/Virtuosity_lofi_hh_closed_vl4_rr1.flac", 42, -28.0, 0.008, 0.26),
+            ("AcousticDrums/JazzKit/Virtuosity_mid_hh_open_vl4_rr1.flac", 46, -25.5, 0.008, 1.96)]
+ROCK_KIT = [("AcousticDrums/RockKit/BigRusty_kick_k_vl14_rr1.flac", 36, -14.1, 0.001, 0.09),
+            ("AcousticDrums/RockKit/BigRusty_oh_sn_ss_vl4_rr1.flac", 37, -31.3, 0.003, 0.33),
+            ("AcousticDrums/RockKit/BigRusty_oh_sn_center_vl10_rr1.flac", 38, -24.1, 0.003, 0.33),
+            ("AcousticDrums/RockKit/BigRusty_oh_sn_rims_vl6_rr1.flac", 40, -23.2, 0.003, 0.29),
+            ("AcousticDrums/RockKit/BigRusty_cl_t22_vl7_rr1.flac", 41, -15.8, 0.000, 1.08),
+            ("AcousticDrums/RockKit/BigRusty_oh_ht_cl_vl6_rr1.flac", 42, -29.6, 0.002, 0.32),
+            ("AcousticDrums/RockKit/BigRusty_cl_t18_vl8_rr1.flac", 43, -13.9, 0.000, 0.31),
+            ("AcousticDrums/RockKit/BigRusty_oh_ht_open_vl6_rr1.flac", 46, -27.2, 0.002, 3.01),
+            ("AcousticDrums/RockKit/BigRusty_cl_t14_vl6_rr1.flac", 47, -18.0, 0.000, 0.59),
+            ("AcousticDrums/RockKit/BigRusty_oh_cr_vl5_rr1.flac", 49, -30.6, 0.001, 4.48),
+            ("AcousticDrums/RockKit/BigRusty_oh_rd_vl10_rr1.flac", 51, -30.7, 0.002, 2.97),
+            ("AcousticDrums/RockKit/BigRusty_oh_cn_vl5_rr1.flac", 52, -28.0, 0.002, 2.21),
+            ("AcousticDrums/RockKit/BigRusty_oh_rd_bl_vl4_rr1.flac", 53, -33.7, 0.002, 1.05)]
+# Chord samples (wave 2): one table per chord quality; a note's MIDI is the chord root it plays.
+CHIP_ARP_MAJOR = [("Chiptune/Chip_Arp_F.wav", 53, -6.4, 0.000, 0.45), ("Chiptune/Chip_Arp_G.wav", 55, -6.4, 0.000, 0.45),
+                  ("Chiptune/Chip_Arp_C.wav", 60, -6.4, 0.000, 0.45)]
+CHIP_ARP_MINOR = [("Chiptune/Chip_Arp_Am.wav", 57, -6.4, 0.000, 0.45)]
+ORGAN_POWER = [("Synth/DeviceNTI_SundayOrgan_F2C3F3_v100.wav", 41, -12.2, 0.000, 1.01),
+               ("Synth/DeviceNTI_SundayOrgan_C3G3C4_v100.wav", 48, -12.8, 0.001, 0.96)]
+HAMMER_MINOR = [("Synth/DeviceNTI_HammerStab_C3Eb3G3_v100.wav", 48, -13.5, 0.000, 0.58),
+                ("Synth/DeviceNTI_HammerStab_F3Ab3C4_v100.wav", 53, -13.1, 0.000, 0.62)]
+HORN_MINOR = [("Synth/DeviceNTI_HornSection_G3Bb3D4_v100.wav", 55, -12.3, 0.000, 1.05)]
+FUNK_TINE_MINOR7 = [("Synth/DeviceNTI_FunkTine_C3Eb3G3Bb3_v110.wav", 48, -13.2, 0.000, 1.09)]
+EM_STRUM = [("Guitar/Thrum_CleanChordEm_E2B2E3G3B3E4_v100.wav", 40, -20.6, 0.001, 1.59)]
+# Bass voices (wave 3, pattern_bed.BASS_VOICES): basses whose range covers the bed's F1..D3.
+FORMANT_BASS = [("SynthBass/ATFS1_FormantBass_E1_v100.wav", 28, -11.8, 0.001, 0.90),
+                ("SynthBass/ATFS1_FormantBass_A1_v100.wav", 33, -11.7, 0.000, 0.81),
+                ("SynthBass/ATFS1_FormantBass_E2_v100.wav", 40, -11.5, 0.000, 0.80)]
+DEEP_ROOT_BASS = [("SynthBass/AT303_DeepRoot_F1_v100.wav", 29, -25.3, 0.002, 0.30),
+                  ("SynthBass/AT303_DeepRoot_C2_v100.wav", 36, -12.2, 0.001, 0.69)]
+HOTBOX_BASS = [("SynthBass/AT303_HotBox_D2_v100.wav", 38, -14.7, 0.001, 0.36),
+               ("SynthBass/AT303_HotBox_A2_v100.wav", 45, -9.6, 0.001, 0.58)]
+SCREAMER_BASS = [("SynthBass/AT303_Screamer_A2_v127.wav", 45, -13.7, 0.001, 0.49),
+                 ("SynthBass/AT303_Screamer_E3_v127.wav", 52, -13.6, 0.001, 0.49)]
+# Transition effects (wave 3): a thunder roll, and a gong for fever's impact (it sounds C). (A rising sync sweep was
+# dropped on 2026-11-29: its "boing" at phrase ends came too often.)
+THUNDER = [("Synth/AT700_Thunder_C2_v100.wav", 36, -12.3, 0.009, 5.34)]
+GONG = [("Synth/DeviceNTI_HollowGong_C2_v100.wav", 24, -9.1, 0.064, 1.59)]
+
+
 # Fine tuning (cents the sample is measured sharp; negative = flat): instruments.py plays it that much lower, so these
 # guest-loop samples sit in tune with the bed. Measured with YIN (sample tables above) and checked by rendering every
 # note from the built bank (2026-11-27).
@@ -213,4 +320,9 @@ TUNE_CENTS = {
     "Woodwinds/DCClar_stac_D3_v3_rr1_sum.wav": -30, "Woodwinds/DCClar_stac_F3_v3_rr1_sum.wav": -37,
     "Woodwinds/DCClar_stac_A#3_v3_rr1_sum.wav": -8, "Woodwinds/DCClar_stac_D4_v3_rr1_sum.wav": -15,
     "Woodwinds/DCClar_stac_F4_v3_rr1_sum.wav": -12,
+    "Synth/AT20V_ResoPluck_A3_v100.wav": -16, "Synth/AT20V_ResoPluck_C4_v100.wav": -15,
+    "Synth/AT20V_ResoPluck_E4_v100.wav": -14,
+    "Synth/AT700_FatSawLead_E4_v100.wav": -11,
+    "SynthBass/AT303_HotBox_D2_v100.wav": -20, "SynthBass/AT303_HotBox_A2_v100.wav": -11,
+    "Guitar/Thrum_BaritoneNote_E2_v100.wav": 14,
 }

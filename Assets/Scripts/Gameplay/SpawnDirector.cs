@@ -17,16 +17,16 @@ public struct SpawnOrder
     /// This slot's colour is not its run's: one slot of another colour inside a run (SpawnStage.MixChance).
     public bool Mixed;
     /// Enemies of this slot, 1..GameplayTuning.MaxGroupSize: same colour and speed, from different directions.
-    /// Hidden / SecondColorIndex / Kind describe the first one only; the others are plain Basic enemies.
+    /// Hidden / SecondColorIndex / Kind describe the first one only; the others are plain Basic enemies (dyes for a dye slot).
     public int Count;
 
-    /// The order for the other enemies of the slot: same colour (a mixed slot's own) and speed, never gray, a chord pair or a special kind.
+    /// The order for the other enemies of the slot: same colour (a mixed slot's own) and speed, never gray or a chord pair; a dye slot's mates are dyes too, any other special kind gives plain Basic mates.
     public SpawnOrder Mate()
     {
         var mate = this;
         mate.Hidden = false;
         mate.SecondColorIndex = -1;
-        mate.Kind = EnemyKind.Basic;
+        if (mate.Kind != EnemyKind.Dye) mate.Kind = EnemyKind.Basic;
         mate.Count = 1;
         return mate;
     }
@@ -154,6 +154,10 @@ public sealed class SpawnDirector
         if (!hidden && secondColor < 0
             && stage.SplitterChance > 0 && _random.NextDouble() < stage.SplitterChance)
             kind = EnemyKind.Splitter;
+        // Dye: after the splitter draw, so a row without dyes (chance 0) leaves the random sequence alone.
+        if (!hidden && secondColor < 0 && kind == EnemyKind.Basic
+            && stage.DyeChance > 0 && _random.NextDouble() < stage.DyeChance)
+            kind = EnemyKind.Dye;
         // Mixing: one slot of another colour inside a run. Never the run's first or last slot, so a run still opens
         // and closes in its own colour (a chord pair bridges it, the next run differs from it). A breath phrase has none.
         // The slot's enemies still share one colour; gray / splitter / group size are drawn as for any slot.

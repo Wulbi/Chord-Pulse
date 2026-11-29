@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="MixerGroup" id="{73271081-6ce1-4167-aacc-673bc40ff603}">
+		<property name="volume">
+			<value>-8</value>
+		</property>
+		<property name="name">
+			<value>SFX</value>
+		</property>
+		<relationship name="effectChain">
+			<destination>{9eef32da-96e1-4726-924e-f807bfb22912}</destination>
+		</relationship>
+		<relationship name="panner">
+			<destination>{266be2c9-8413-4a94-8cd7-739e77905bbd}</destination>
+		</relationship>
+		<relationship name="output">
+			<destination>{af9d027a-3a1f-49a8-a9ef-4cbe20673632}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusEffectChain" id="{9eef32da-96e1-4726-924e-f807bfb22912}">
+		<relationship name="effects">
+			<destination>{65992bea-f23d-46b9-a75c-2f56c112e855}</destination>
+			<destination>{2c3bf9e8-600b-42ca-93dd-e5c4fa89440a}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{266be2c9-8413-4a94-8cd7-739e77905bbd}" />
+	<object class="LimiterEffect" id="{65992bea-f23d-46b9-a75c-2f56c112e855}">
+		<property name="ceiling">
+			<value>-3</value>
+		</property>
+		<property name="release">
+			<value>40</value>
+		</property>
+	</object>
+	<object class="MixerBusFader" id="{2c3bf9e8-600b-42ca-93dd-e5c4fa89440a}" />
+</objects>

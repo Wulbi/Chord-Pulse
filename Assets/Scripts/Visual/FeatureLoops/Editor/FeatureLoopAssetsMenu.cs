@@ -40,12 +40,6 @@ static class FeatureLoopAssetsMenu
             changes++;
         }
 
-        if (library.feverStyle == null && defaults.feverStyle != null)
-        {
-            library.feverStyle = Persist(defaults.feverStyle, saved);
-            changes++;
-        }
-
         var voices = library.voiceDefaults.ToList();
         foreach (var voice in defaults.voiceDefaults)
             if (!voices.Any(v => v.instrument == voice.instrument && v.style != null))
@@ -101,7 +95,7 @@ static class FeatureLoopAssetsMenu
 
     static void DestroyUnsaved(FeatureLoopLibrary defaults, HashSet<Object> saved)
     {
-        var temps = new HashSet<Object> { defaults, defaults.fallbackStyle, defaults.feverStyle };
+        var temps = new HashSet<Object> { defaults, defaults.fallbackStyle };
         foreach (var voice in defaults.voiceDefaults)
             temps.Add(voice.style);
         foreach (var data in defaults.loops)
